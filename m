@@ -1,64 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.67.36.66
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795809489;
-	b=JcgOIBAgd/eWXPqjJgR5AsVnqqx4Q64cE4FnGMj0xapGfcVQuAagh+bQGYsshicMQ0Jj
-	 AYfr9KsdiU9akF2qSRje/HVp4SrxM+D8K08Hb+cO3r70ghkCtAk5aQ3ziMuPUvbfXmzc/
-	 d9HfjU7NaqAlODknlVYFfXASE3+MntNN5bKsLrMRMVf/AAN3cmBaApH5/QvLJVAX0FOsV
-	 NNLKGs6YewKKsn9CKE1Y3PlDuyRCqnxPepqK2iivZjpYm8C58fK+lbsEhXw9B2SuGdfKx
-	 rY/MfNsJffuYpTGes2swdSIe1nHH21jmn3AaQ8A/xDgb+OrQcRqhcxmtONugVEYrBbA==
+	t=1795898141;
+	b=mccnlRbZRIX0fS399DzCvEjczxaB1sUfdAHA6o+gEEtjXC/0KeN5CN1h1ft9h44INfiD
+	 4gOwNZHvU2tdhN/22e5HLMajKOkaLAB+W1oDkD0DzaEzPydsEGWkXgJejiZXaCBK4S3TC
+	 oSZxs5kbirFiO6TXM/lpGwY7GdGzNJh2Tgd4kSlmFvC/kaNl6+MoiNBRzYz/Rz9oAPoNv
+	 xTYbXnGxn8MGGc55/krYmcDvVFhhkuQuo8nDlq99jSdm3CZ7VW9mNQE+ndFKuiM7ZC1pl
+	 bSzxecbIs9lkHPn2gwvGrQFu2dJsdW97x47rcm/7+CUvnjzvXN8ihWiuQdqON6EarQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795809489;
-	h=Received:DKIM-Signature:Received:Subject:From:In-Reply-To:References:
-	 X-PR-Tracked-List-Id:X-PR-Tracked-Message-Id:X-PR-Tracked-Remote:
-	 X-PR-Tracked-Commit-Id:X-PR-Merge-Tree:X-PR-Merge-Refname:
-	 X-PR-Merge-Commit-Id:Message-Id:Date:To:Cc;
-	bh=c627uwyuCvv0gyrqwOVnE1YiIWwwKHnqphHOednVnDk=;
-	b=hFko/5YXhzstMJl+OTOzyurTxBNMmYsvArjIi8B3j7oCWKRpyHkS/EKmZS9rYyTX2kDb
-	 0Dop0EVQBoC5Q/r8h+2GmXtSaSas5j9Fli9q/pVB7DBeq16pIH20ydr9OHvRY5TGSXwt+
-	 BB+FsjwJpp/Zqp4WGWceBtFILIaUqLlFWDyRht50z/lkmnoCoUFRidonsWclUeQJKp4es
-	 11+gBdJ3cEiqq5ZNTI571p1II28KXkAiP6e1ItatmbcGkdNytCVXkH9iuE/hSbAyjzbvI
-	 71hqCEX6P/3FSZmtNpdYN2zseivtvbsEg6BIC7fztDGyDY4WJOnBBGErdcVGojiOQwQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795898141;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:MIME-Version:Date:From:
+	 To:Cc:Subject:In-Reply-To:References:Message-ID:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=TQs8KeF3qOCZCKGNZC6BmMSUbHbh7n768vONY2+i758=;
+	b=UDp2mnBsVR0hdl1Er0hUQRTC1W34mhqPsNB5CdW/eW1pSq8i1Y5X5OxJ8HnpYdinZpUW
+	 ePaEz0CWYm2U81yKHmibvW0hfHwQ7t6jPaniQKEKVR8YAdfCCdxVqLV1+1VfQJ5MUS4LC
+	 6FFZDpprGGsYMQ0toutnhr1ebC/inae7HNmQ1sWiXsQ4WLRAcmADshBBFDidQ/V57jer8
+	 P6HGRJOVBELX7LR+QJ/8W2Q31QHBfLtlAy/s4gmZcGvUjC0+T3YO9VvBGeirSVTRgUFAh
+	 NRIaQoA9Ht1Xnh1gPT40EVdENPw+rNXuwGrSYzvKGs/AA0p55ocHC133dgRHBCoXkbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c4T1rFqR;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=posteo.de;
+	spf=pass smtp.mailfrom=posteo.de;
+	dkim=pass header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=a6ISksRX;
+	arc=none smtp.remote-ip=185.67.36.66
+Received: from mout02.posteo.de (mout02.posteo.de [185.67.36.66])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCE7F606A31C
-	for <linux-ide@vger.kernel.org>; Fri, 27 Nov 2026 19:58:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AA6F606A325
+	for <linux-ide@vger.kernel.org>; Sat, 28 Nov 2026 20:35:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8AA6F606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=posteo.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=posteo.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c4T1rFqR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B8CFE1F000C1;
-	Fri, 27 Nov 2026 19:58:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795809489;
-	bh=c627uwyuCvv0gyrqwOVnE1YiIWwwKHnqphHOednVnDk=;
-	h=Subject:From:In-Reply-To:References:Date:To:Cc;
-	b=c4T1rFqRIVcN8LWpeGHgR7WWqdIFYwfiuz7oI1RNElibX69IqKRtLFoFzDgIUj0ZF
-	 jOui3o3Z7FDrKll6ZVHfeftYSixwHBi09ihv3ICO9na+GvgjnhE4hQZbUk0vc5rRSU
-	 nHZ3tmKbnJxl3gHOIdV8jrxhuuSuaex/t39aIimhKwTvw13vy5USVFZCp2MmNXE5Z0
-	 iveYUW9qQZbvX0Ms8aUkZ/y+G48HGBznPotOwQD+ibPGK3Fyw51TvEzneUAbrhL/ox
-	 3OuDxRAse4HnhuF75GYVunTn5PBtcKP+ATYIl/lA4JR66lRi3sd4UoF+n2FjdMC8Y8
-	 WMBvheCrU8t3w==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id AE971392705F;
-	Fri, 27 Nov 2026 19:58:09 +0000 (UTC)
-Subject: Re: [GIT PULL] ata fix for 7.4-rc5
-From: pr-tracker-bot@kernel.org
-In-Reply-To: <20261127103310.3005442-1-cassel@kernel.org>
-References: <20261127103310.3005442-1-cassel@kernel.org>
-X-PR-Tracked-List-Id: <linux-ide.vger.kernel.org>
-X-PR-Tracked-Message-Id: <20261127103310.3005442-1-cassel@kernel.org>
-X-PR-Tracked-Remote: git://git.kernel.org/pub/scm/linux/kernel/git/libata/linux tags/ata-7.4-rc5
-X-PR-Tracked-Commit-Id: eca06bf5923526338291ef62501b359596d2ac9d
-X-PR-Merge-Tree: torvalds/linux.git
-X-PR-Merge-Refname: refs/heads/master
-X-PR-Merge-Commit-Id: 35a0b61ac2f0cbbbc14756d3d2e20e3ab04d0f79
-Message-Id: <179580948828.1663999.4722437392476245400.pr-tracker-bot@kernel.org>
-Date: Fri, 27 Nov 2026 19:58:08 +0000
-To: Niklas Cassel <cassel@kernel.org>
-Cc: Linus Torvalds <torvalds@linux-foundation.org>, linux-ide@vger.kernel.org, Damien Le Moal <dlemoal@kernel.org>, Niklas Cassel <cassel@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=a6ISksRX
+Received: from submission (posteo.de [185.67.36.169]) 
+	by mout02.posteo.de (Postfix) with ESMTPS id F04BE240105
+	for <linux-ide@vger.kernel.org>; Sat, 28 Nov 2026 21:35:31 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=posteo.de;
+	s=1984.8680eb; t=1795898131;
+	bh=TQs8KeF3qOCZCKGNZC6BmMSUbHbh7n768vONY2+i758=;
+	h=MIME-Version:Date:From:To:Cc:Subject:Message-ID:Content-Type:
+	 Content-Transfer-Encoding:From;
+	b=a6ISksRXxvR4fCepOkifuyL7qkAEfnYaoD1BUwrYxsVa+lyq0Ie0svSMrusoRBKN5
+	 uZm/k8JblNLcKO+cBQp+mGXtXVpsmhULa5lAgDQRURzXOvUnF9wV+1cNHG39GCB5bs
+	 atxKNERAVeGMS2+hBYOfsfTzFGYfdqPCsMCDOjaI6NpXP+BbVw5dB/B85sLT2jzr1+
+	 Hgn89FO4BUuZiXgtDtGJSkzNzxK/CBTxt5oKzsc2hNbym+2gfIFVk39puWIgeQ/kqF
+	 l4IS3slsIoRGXX/T44BJe5jTnOwxOIKdCI0rJhdbE7YieWt0Uxc2yCRi/XmECDQbd9
+	 ceMtLE+cZvoHA==
+Received: from customer (localhost [127.0.0.1])
+	by submission (posteo.de) with ESMTPSA id 4jcMVT0FZhz9rxD;
+	Sat, 28 Nov 2026 21:35:29 +0100 (CET)
 X-Mailing-List: linux-ide@vger.kernel.org
 List-Id: <linux-ide.vger.kernel.org>
 List-Post: <mailto:linux-ide@vger.kernel.org>
@@ -67,16 +58,89 @@ List-Subscribe: <mailto:linux-ide+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-ide+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ide+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Date: Sat, 28 Nov 2026 20:35:31 +0000
+From: Tobias Laas <tobias.laas@posteo.de>
+To: 70sp <70sp@protonmail.com>
+Cc: Laurence Oberman <loberman@redhat.com>, Bart Van Assche
+ <bvanassche@acm.org>, Lu Baolu <baolu.lu@linux.intel.com>, Jason Gunthorpe
+ <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>, Thorsten Leemhuis
+ <regressions@leemhuis.info>, Damien Le Moal <dlemoal@kernel.org>, Jens Axboe
+ <axboe@kernel.dk>, regressions@lists.linux.dev, linux-block@vger.kernel.org,
+ linux-ide@vger.kernel.org, iommu@lists.linux.dev,
+ linux-kernel@vger.kernel.org, David Woodhouse <dwmw2@infradead.org>, Will
+ Deacon <will@kernel.org>, Niklas Cassel <cassel@kernel.org>
+Subject: Re: [REGRESSION] DMAR fault by Intel H97 SATA controller since
+ "block: Increase =?UTF-8?Q?BLK=5FDEF=5FMAX=5FSECTORS=5FCAP=22=20=28=36=2E?=
+ =?UTF-8?Q?=31=37-rc=31=29?=
+In-Reply-To: <l7ImnFzOgVkMzGhZoxCBcI1dAbMnO2NlsstuK-4sh3CyOpWhWAC1RqFIr4CW82iTy3FZe2r1k4EFFtecv5PClmy_mvh10vI9W_W5Z5p-jlo=@protonmail.com>
+References: <5ad27a97aafbc08a8702d5b90d09cd59@posteo.de>
+ <awSs5Cw3hFkf4O4T@ryzen>
+ <ec36d13e-e4c2-4bfb-8b50-69d4a1628839@leemhuis.info>
+ <87b1bbd8-8113-4890-8623-738b19a9cc7b@leemhuis.info>
+ <a0ff3156-add0-4f7d-8373-09f95bd7036b@acm.org>
+ <2adaf0ef9e1a2fa18590f7d8dbf203c0f7de2be7.camel@redhat.com>
+ <uJluFNYGCCrdvnYT3MatN_4Om8UczTJX_dzxumJxyCAC7F-Ubrekb7LPwlRxhCW0J91UBf-TqeRoJQfgYIYBRvMsPmE-Qs1eAg5zbDP0s58=@protonmail.com>
+ <0edb9525-5068-42e6-b6c3-a1dcebcbcea7@acm.org>
+ <f323c3d62265dfe90fa71514028af4d35f6e2420.camel@redhat.com>
+ <e_efhbm0Vxq0FxO3-QqPkyhGrjzTvBDYmUOsGgmebVSyd0qsXXxYFXwC9sSjRAP06gcpsttHunBLtc0Mmt0cIjEI_0sDXL61lnxHhmuaxWs=@protonmail.com>
+ <l7ImnFzOgVkMzGhZoxCBcI1dAbMnO2NlsstuK-4sh3CyOpWhWAC1RqFIr4CW82iTy3FZe2r1k4EFFtecv5PClmy_mvh10vI9W_W5Z5p-jlo=@protonmail.com>
+Message-ID: <8af3946c0809f007bf0669ec82f701ec@posteo.de>
+Content-Type: text/plain; charset=UTF-8;
+ format=flowed
+Content-Transfer-Encoding: quoted-printable
 
-The pull request you sent on Fri, 27 Nov 2026 11:33:10 +0100:
+Am 27.11.2026 14:57 schrieb 70sp:
+> Hi all,
+>=20
+> I have taken a look at the patches and the entire problem much more in
+> depth, and there probably isn't a significantly better variant to do
+> this.
+>=20
+> In the state before the regression, the kernel was assigning smaller
+> page sizes for some cases, so it wasn't ideal as I thought. I also
+> haven't found a better place for the quirk to belong as there are
+> already exemptions for specific platforms in the code (I thought there
+> weren't). This one is probably fine.
+>=20
+> I am sorry to Bart and Laurence who had to handle this. I thought my
+> patch was bad, so I thought the same about Barts, but it looks like
+> it's the correct way to approach it.
+>=20
+> I was told to repost my patch formally by Lu Baolu (
+> https://lore.kernel.org/regressions/d931a389-c143-4a6a-931c-bc7025bcefb9@=
+linux.intel.com/
+> ), probably because it fixes at least my case.
+Hi =C5=A0imon,
 
-> git://git.kernel.org/pub/scm/linux/kernel/git/libata/linux tags/ata-7.4-rc5
+thanks for the update. I highly appreciate your high standards.
 
-has been merged into torvalds/linux.git:
-https://git.kernel.org/torvalds/c/35a0b61ac2f0cbbbc14756d3d2e20e3ab04d0f79
+I see that your patch sets intel_iommu_superpage=3D0 similarly to the=20
+sp_off command line parameter on Haswell desktop&mobile, whose=20
+datasheets (volume 1) all say: "IGD Intel VT-d engine does not support=20
+superpage and BIOS should disable superpage in default Intel VT-d engine=20
+when iGFX is enabled." I just wonder whether one can use superpages in=20
+the default VT-d engine when the iGFX is disabled. If this was the case,=20
+an additional check whether the iGFX is enabled similarly to Bart's=20
+patch (or by checking bit 4 of the DEVEN register, see section 3.1.14 of=20
+volume 2 of the datasheets) would be great.
 
-Thank you!
+> I think we should wait for confirmation from Tobias and if it's
+> positive, we can send out the final patch closing both cases.
+ From what I can tell, the patch is highly likely to fix the issue,=20
+because it automatically sets intel_iommu_superpage=3D0 similarly to the=20
+sp_off command line parameter that I tested, which resolved the problem.=20
+I am afraid I have only limited access to the system at the moment, and=20
+other than my question above, I don't want to delay the process, because=20
+the patch works correctly on your Haswell system as far as I have=20
+understood, and because setting intel_iommu_superpage=3D0 with your patch=
+=20
+is the same for all Haswell systems.
 
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/prtracker.html
+Best regards,
+Tobias Laas
+
+> Thank you for listening to me.
+>=20
+> Best regards,
+> =C5=A0imon Posp=C3=ADchal
