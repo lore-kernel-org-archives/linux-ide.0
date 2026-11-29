@@ -1,56 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.28
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795922515;
-	b=XJf2hUYnA0Dta86bpn4iYkAepHn6sbUJGoNNRaG1R6F0ENYQb24GEAlliEAGhVSuakbY
-	 rlMV6h+FOJfA0cXZ7OzbR/IKoTfkbJ6X7QS2VEqDh/6lDP/gIM4tNIHHRky5CFSqfoZ0h
-	 SSpol2epnq0Q7b5My29yCgQW6PhYgkcpzFnpLsX2zANnf6ZJr4RFQrPkhWFysbW4RW7/K
-	 jmmjlwte1pua6haWL19YiXPRHogQ8VrWISqPtcvYmpkLDbihKxSHjyCSz8/Y4AxCZPJYV
-	 wc8Go1GZoZn4v2WCjcLV7P/aTwtOV3Ar716M6k+c5cct0/9iGmG/uHpDgmMff9+MtrQ==
+	t=1795971402;
+	b=2/DhgcA3iemrn3AvMjT7eeMdv/Zi7BA09VZb1elaMeOB6YelPQzWOx7lg6CgIbEPihjJ
+	 NAFqmu32eVrarbDyT+zL/8WoO0GgvJGQ3f9Jm4oV3JPV4opAKy1TBETXxGwNmeU1Kms1R
+	 yhkmSaSwL/PpH14zixCdWaDAE3EhQ8REXj58f3m8fYJ6jhYRgIXk1gW7fsm5pZ+50mfRe
+	 PpuF6KzfRCp7gSmRBumzCB055UX2JQq6MegkffgkGx6eTB39cU8V7hEZBRaEsf+vh+lfF
+	 lb7l0xpvco3UelnXckBlQdYjbExcsQ0K6lWDloBkSvE5rQ60tvYO8eWS5bi5SbWxR3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795922515;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=kc61DdkOTy9nWI7AOj8gpFCyMjyrjOpfMJVMmSONXyM=;
-	b=XrktjKG5Sd3skYpplc5zQnguU4pGJicDBhVkjMXRDcJC+xT12KAB4l475bsuv+Db5jdR
-	 /wy4wuAoaG6sKKKjdFQhGRGY6tRqmBwfK4Tdh5HGT78OKsgMsfv8Onm/XTTtTySfPe6Hl
-	 z3LGCQQsWYpe6qc3fqNol65AgR5/8A+n4sfEtOf64vqE+YcFLZaIIHCbi/OGZQL0DocMy
-	 FH9AIJUjuyvZfoFGSaak8wRfK19PuMVbEe/5XrVh9Q3EcPAYYHntM4HVSjLlS7yq2ftGX
-	 XrZAgoB887N5cGic5NBaukgamxGtMzbVWXFGsWdFEHu01eEFK/UzUG9x8M3f/k+MJsA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795971402;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=nD5EvpaF1mdH7HV+Lx433zBiVBPy3A4ns4jG5XB2n3U=;
+	b=ni9S2973XNA16GqhENQyxHk25/crWfXtSaIXxHbGypVZn7WGHCa1cX/iqtkHfl4NsDfi
+	 ETsA+xccfPWE/yxUF/fB5k2VJjbxQiO+fLi+GeqrdjLaLs+YXqrOpIupRGqeX3r7iYl7x
+	 /ZK0Yr/YewbeulbWpQpVm50fzmdwEV/edEdf1IATAFOL/WsKudUXAMDqGfz0K3lyE7a1c
+	 k/59tUBoCz9lJTQvXIP4LkZRraGN/T8kPjFwdfiaL8M0j0fp7BlQHvMCR6X2yy3b5Sb8R
+	 kZXK/Wcfr/grwAGmW4aDWeKSJZ2hFK39XnfPuwg1xV1nUNJGeKBKP543Q7/2l/icWoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZJ+MDliL;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=protonmail.com;
+	spf=pass smtp.mailfrom=protonmail.com;
+	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=Be1S5wGW;
+	arc=none smtp.remote-ip=109.224.244.28
+Received: from mail-24428.protonmail.ch (mail-24428.protonmail.ch [109.224.244.28])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18229606A31C
-	for <linux-ide@vger.kernel.org>; Sun, 29 Nov 2026 03:21:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33A11606A31C;
+	Sun, 29 Nov 2026 16:56:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33A11606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZJ+MDliL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 66CC51F00896;
-	Sun, 29 Nov 2026 03:21:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795922514;
-	bh=kc61DdkOTy9nWI7AOj8gpFCyMjyrjOpfMJVMmSONXyM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ZJ+MDliLakpqEbZ/9IolWRDB1Bix6uk5OFlWlnly4u7euvO1SPQ8NiWNfX+JZ07+D
-	 LiOY7i3JrG9RM9Ed6oMw/6icz5KP/aZxMHFKv6SEtx/BbxR3B9sc+/TVk90bPZc1vw
-	 oFr1yb0D+UwXg4otSZ6BiDtuc64ihDcp7M/lCb0vzAMk0Z7Ifke9+pQ8x/0+rzsaaQ
-	 cukvzWLhYw2POioMeJhr1yVmeOxxSUPCrgospC9urhgNYfl60oHbuOGX6lROsOG2Cx
-	 KCIEF10S0n24Ub+y2/6kb3ZJNyOY+xPpTcWyiN1JNQh6WgMcO1tquGnHC7eWIb6fMK
-	 +MgQ6IXwmZsgg==
-Message-ID: <sashiko-outbox-239294@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] ata: libata-core: Do not use pcim_enable_device() on
- PCI resume
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Weidong Wang" <weidongw@illinois.edu>
-Cc: linux-ide@vger.kernel.org, dlemoal@kernel.org, cassel@kernel.org
-In-Reply-To: <20261128-kbug-l080-v1-1-90f7309990ea@illinois.edu>
-References: <20261128-kbug-l080-v1-1-90f7309990ea@illinois.edu>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sun, 29 Nov 2026 03:21:53 +0000
+	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=Be1S5wGW
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+	s=protonmail3; t=1795971399; x=1796230599;
+	bh=nD5EvpaF1mdH7HV+Lx433zBiVBPy3A4ns4jG5XB2n3U=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=Be1S5wGWtwOlRW1I5cJEy7qnduOPCKo/oQ71R4kB9qpU6IdvJpV5x2XrRNMDjslfY
+	 WzwrTUdo+ZZ/uZxLc0TgkyzN8wDl6sJrEqlj0Q/p/khaotTWZVO/DM5wxDnWHm1cvm
+	 3fyUOU/IxhikZhOeHdZSydGQYLcYUDYSh0VL2auDXnvCIPsVsYTxP+SfwKN2k4/AL6
+	 3u2xZpaGZ9ch0JX+BwGcWQUx+k0TT20oof8eeKNd7ibpyTX284nJhHo0NZoV6oNCyz
+	 M+Mq3Xp3cjmjno8HEODGjYHE4xODKHniRSGUbXOX581/QeyyYR0z5o1zqLhMSIM0MW
+	 mJLaxZs+x6PPQ==
+Date: Sun, 29 Nov 2026 16:56:32 +0000
+To: Tobias Laas <tobias.laas@posteo.de>
+From: 70sp <70sp@protonmail.com>
+Cc: Laurence Oberman <loberman@redhat.com>, Bart Van Assche <bvanassche@acm.org>, Lu Baolu <baolu.lu@linux.intel.com>, Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>, Thorsten Leemhuis <regressions@leemhuis.info>, Damien Le Moal <dlemoal@kernel.org>, Jens Axboe <axboe@kernel.dk>, regressions@lists.linux.dev, linux-block@vger.kernel.org, linux-ide@vger.kernel.org, iommu@lists.linux.dev, linux-kernel@vger.kernel.org, David Woodhouse <dwmw2@infradead.org>, Will Deacon <will@kernel.org>, Niklas Cassel <cassel@kernel.org>
+Subject: Re: [REGRESSION] DMAR fault by Intel H97 SATA controller since "block: Increase BLK_DEF_MAX_SECTORS_CAP" (6.17-rc1)
+Message-ID: <q2-gzKUAywuOpFe0uOGmqk1m4ShU6YealA4TdH-gm4TU3kdaiWOTiSDo7VeDWL9XQPB7I9LqvA1_1yVUhWNfZTC6I1OrxnNhJ-MhtPgyERY=@protonmail.com>
+In-Reply-To: <8af3946c0809f007bf0669ec82f701ec@posteo.de>
+References: <5ad27a97aafbc08a8702d5b90d09cd59@posteo.de> <a0ff3156-add0-4f7d-8373-09f95bd7036b@acm.org> <2adaf0ef9e1a2fa18590f7d8dbf203c0f7de2be7.camel@redhat.com> <uJluFNYGCCrdvnYT3MatN_4Om8UczTJX_dzxumJxyCAC7F-Ubrekb7LPwlRxhCW0J91UBf-TqeRoJQfgYIYBRvMsPmE-Qs1eAg5zbDP0s58=@protonmail.com> <0edb9525-5068-42e6-b6c3-a1dcebcbcea7@acm.org> <f323c3d62265dfe90fa71514028af4d35f6e2420.camel@redhat.com> <e_efhbm0Vxq0FxO3-QqPkyhGrjzTvBDYmUOsGgmebVSyd0qsXXxYFXwC9sSjRAP06gcpsttHunBLtc0Mmt0cIjEI_0sDXL61lnxHhmuaxWs=@protonmail.com> <l7ImnFzOgVkMzGhZoxCBcI1dAbMnO2NlsstuK-4sh3CyOpWhWAC1RqFIr4CW82iTy3FZe2r1k4EFFtecv5PClmy_mvh10vI9W_W5Z5p-jlo=@protonmail.com> <8af3946c0809f007bf0669ec82f701ec@posteo.de>
+Feedback-ID: 144929603:user:proton
+X-Pm-Message-ID: 8642df8d1346ddf243d8284041e262de9aa3b2e8
 X-Mailing-List: linux-ide@vger.kernel.org
 List-Id: <linux-ide.vger.kernel.org>
 List-Post: <mailto:linux-ide@vger.kernel.org>
@@ -59,67 +63,68 @@ List-Subscribe: <mailto:linux-ide+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-ide+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ide+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] ata: pata_triflex: unbalanced pci_enable_device() on resume
---
+Hello Tobias,
 
-commit ec840bfcc0d665f55fd42682dab5f06844d5702d
-Author: Weidong Wang <weidongw@illinois.edu>
+> thanks for the update. I highly appreciate your high standards.
 
-ata: libata-core: Do not use pcim_enable_device() on PCI resume
+Thank you.
 
-This commit switches ata_pci_device_do_resume() from pcim_enable_device()
-to pci_enable_device() so that resume does not register a duplicate
-devres disable action, and open-codes cs5520_reinit_one() to avoid an
-enable count imbalance on pata_cs5520.
+> I see that your patch sets intel_iommu_superpage=3D0 similarly to the
+> sp_off command line parameter on Haswell desktop&mobile, whose
+> datasheets (volume 1) all say: "IGD Intel VT-d engine does not support
+> superpage and BIOS should disable superpage in default Intel VT-d engine
+> when iGFX is enabled." I just wonder whether one can use superpages in
+> the default VT-d engine when the iGFX is disabled. If this was the case,
+> an additional check whether the iGFX is enabled similarly to Bart's
+> patch (or by checking bit 4 of the DEVEN register, see section 3.1.14 of
+> volume 2 of the datasheets) would be great.
 
-> diff --git a/drivers/ata/libata-core.c b/drivers/ata/libata-core.c
-> index f41ab71fc9e2b..587a393d27535 100644
-> --- a/drivers/ata/libata-core.c
-> +++ b/drivers/ata/libata-core.c
-> @@ -6622,7 +6622,13 @@ int ata_pci_device_do_resume(struct pci_dev *pdev)
->  	pci_set_power_state(pdev, PCI_D0);
->  	pci_restore_state(pdev);
-> =20
-> -	rc =3D pcim_enable_device(pdev);
-> +	/*
-> +	 * Balance the pci_disable_device() done on suspend. The devres action
-> +	 * registered by pcim_enable_device() at probe time is still in place,
-> +	 * so do not use pcim_enable_device() here or one more disable action
-> +	 * would be added on every resume.
-> +	 */
-> +	rc =3D pci_enable_device(pdev);
->  	if (rc) {
->  		dev_err(&pdev->dev,
->  			"failed to enable device after resume (%d)\n", rc);
+Superpages should theoretically work as expected when the iGPU is disabled.=
+ I haven't tested it though.
 
-[Severity: Medium]
-Does this leave pdev->enable_cnt unbalanced on pata_triflex after
-suspend and resume?
+Bart's patch is more universal than what I sent out in my regression thread=
+, after all, as I already said, I generated that one just to test it. I'd l=
+ike to take a deeper look at possible approaches to this.
 
-Like pata_cs5520, pata_triflex does not disable the PCI device on
-suspend, but still uses ata_pci_device_resume() ->
-ata_pci_device_do_resume() for resume:
+> > I think we should wait for confirmation from Tobias and if it's
+> > positive, we can send out the final patch closing both cases.
+>  From what I can tell, the patch is highly likely to fix the issue,
+> because it automatically sets intel_iommu_superpage=3D0 similarly to the
+> sp_off command line parameter that I tested, which resolved the problem.
+> I am afraid I have only limited access to the system at the moment, and
+> other than my question above, I don't want to delay the process, because
+> the patch works correctly on your Haswell system as far as I have
+> understood, and because setting intel_iommu_superpage=3D0 with your patch
+> is the same for all Haswell systems.
+>=20
+> Best regards,
+> Tobias Laas
 
-drivers/ata/pata_triflex.c:triflex_ata_pci_device_suspend() {
-	...
-	/*
-	 * We must not disable or powerdown the device.
-	 * APM bios refuses to suspend if IDE is not accessible.
-	 */
-	pci_save_state(pdev);
+Since the "intel_iommu=3Don,sp_off" kernel parameter fixed your issue, I ag=
+ree that it is highly likely that the patch will do the same. The only diff=
+erence in the patch are the checks compared to just using the kernel parame=
+ter. I wanted to double check just in case something unbeknownst to us was =
+going on.
 
-	return 0;
-}
+I would really like to work on the final patch, but I sadly cannot do so un=
+til Friday. I am not going to have access to the affected machine or enough=
+ time for this until then.
 
-With pci_enable_device() here, each resume of pata_triflex increments
-pdev->enable_cnt without a matching disable on suspend or devres action
-on detach, so the single probe-time pcim_disable_device() action no
-longer brings enable_cnt to zero on driver unbind or module unload and
-leaves the PCI device enabled.
+So to conclude, if anybody makes a patch, feel free to send it here and I'l=
+l test it when I can.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261128-kbug-l080-=
-v1-1-90f7309990ea@illinois.edu?part=3D1
+It's also possible to use any of the patches that were already sent out her=
+e, but right now I cannot evaluate which one would be the best or how we co=
+uld alter them to make them better.
+
+If Bart or anyone else wants to submit their patch for review, there=
+=E2=80=99s no need to wait for me.
+
+Thanks to everybody.
+
+Best regards,
+=C5=A0imon Posp=C3=ADchal
