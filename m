@@ -1,55 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.67.36.66
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795898141;
-	b=mccnlRbZRIX0fS399DzCvEjczxaB1sUfdAHA6o+gEEtjXC/0KeN5CN1h1ft9h44INfiD
-	 4gOwNZHvU2tdhN/22e5HLMajKOkaLAB+W1oDkD0DzaEzPydsEGWkXgJejiZXaCBK4S3TC
-	 oSZxs5kbirFiO6TXM/lpGwY7GdGzNJh2Tgd4kSlmFvC/kaNl6+MoiNBRzYz/Rz9oAPoNv
-	 xTYbXnGxn8MGGc55/krYmcDvVFhhkuQuo8nDlq99jSdm3CZ7VW9mNQE+ndFKuiM7ZC1pl
-	 bSzxecbIs9lkHPn2gwvGrQFu2dJsdW97x47rcm/7+CUvnjzvXN8ihWiuQdqON6EarQQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795898141;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:MIME-Version:Date:From:
-	 To:Cc:Subject:In-Reply-To:References:Message-ID:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=TQs8KeF3qOCZCKGNZC6BmMSUbHbh7n768vONY2+i758=;
-	b=UDp2mnBsVR0hdl1Er0hUQRTC1W34mhqPsNB5CdW/eW1pSq8i1Y5X5OxJ8HnpYdinZpUW
-	 ePaEz0CWYm2U81yKHmibvW0hfHwQ7t6jPaniQKEKVR8YAdfCCdxVqLV1+1VfQJ5MUS4LC
-	 6FFZDpprGGsYMQ0toutnhr1ebC/inae7HNmQ1sWiXsQ4WLRAcmADshBBFDidQ/V57jer8
-	 P6HGRJOVBELX7LR+QJ/8W2Q31QHBfLtlAy/s4gmZcGvUjC0+T3YO9VvBGeirSVTRgUFAh
-	 NRIaQoA9Ht1Xnh1gPT40EVdENPw+rNXuwGrSYzvKGs/AA0p55ocHC133dgRHBCoXkbg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=posteo.de;
-	spf=pass smtp.mailfrom=posteo.de;
-	dkim=pass header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=a6ISksRX;
-	arc=none smtp.remote-ip=185.67.36.66
-Received: from mout02.posteo.de (mout02.posteo.de [185.67.36.66])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1795922017;
+	b=PUFKed9j5Xm+NJesill9G18mu0qXsEqKFnvlJwDZ8E9VQJpEyySFj8lDZR5TfN0LAivI
+	 mmzraNjMLZI6ytFn/1nVbz3Uh8dr4isX4kzorOzUlODt+hPg2zCFgrycNaP06UXaBl1mF
+	 /6obPfLtVTy5do+0yBy5peIvWITfmO1Jfb4wDe1XlpfjTg+0VXYv7OHdCfRrN+RTIrRt0
+	 Tx/BG9VmheV5aw4Ev/7b5ot2hLEWPNm/Ex2rdpninB62b5QApJU7f2DsyxWOvehkKOVTX
+	 MJad87Bnza0VG/WROVGPmItfOLr2PDymeBdQVOtHqTFIbvYDzJ+PPq1WPtJ8bG6Lisg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795922017;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=KdKnv7f1PLkCfMr4fHGhQgHneXHUphcnh99JKIgV2OM=;
+	b=hC4XgkfeU50Q9u267Cj4xA4gFz8+Zn74jDO3zARXOUSEbRen4FYyhFTeSH/DwQ697Bh4
+	 UhYF3/V/WwKzdEk5EFa1hNlucapVO36/VBC5sIShKwemdIit725Vhmizhwd9LnxLEIFKu
+	 hU148dK4uNIB5gqHta9LGlPEpyG2w/u75BvuuzDkgUeYW0idka4/oo5UoUlr5F/fFGiSx
+	 JjBoWoiAh+1STmEQp6xNNuwdWxGrHp56lE26/axSjUKAGWWGCgdIfCWlzFcbio+8L9Dms
+	 VeJ/VfFZjpR16o/25yz/psrLGHYDBxylMRjRM8z08/TDvIpXG53yL7CpVd8P+N/nN9A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kM8tLOBI;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67C53606A31C;
+	Sun, 29 Nov 2026 03:13:37 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kM8tLOBI
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1795922017;
+	b=iiliWYSec+cG8JYdrOUFOCebDLqxbej+0o0ckAymiCa+btn08w1RMRrkkf+FYoqbAq6l
+	 w2RlwVS8vKC5rcYH904Cbt9Qwtq4dzhT4yybPrylfUlrzPoVYLvjhd0PI3xb03EnxQnLO
+	 8Yt9OsZw7tK+9kyIT6Uh09Gn2VF4X3m+0i3D4NCUrMNZa/jnKVjyWQQ0cQCoMLKb7CgcK
+	 38lCdi+6gsYkGLEbN2s2LolcS+YGDD0IhmteGUxn5eAHlEGptw61exvnytWbApWRYYzuy
+	 X2A3MWWzrbuCv3J49VsgcjBcVB/r8+B5DHotTrcDQ7nnkua3dPJ9jaCnu3vHH6lgEAg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1795922017;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=KdKnv7f1PLkCfMr4fHGhQgHneXHUphcnh99JKIgV2OM=;
+	b=vp8PcKWRAjXJSxPPZUUsEyoKS1eXS3qNfQMwnJCay7LQcO1rcL9pWu/Qi8Xi3rQH1iPK
+	 9rkeOlddMZ2sZIt54loNMj+zyIuaM5a4PSwDEXvT2xEn1Vg2tAIApE5JNiR1vd7ZuJpnu
+	 BPEXG0ZJoiEOMTAB1dpQFTG3ngJB5NHRM6PM7SGNPaFQbXFaICdGPONnEB20gdtWASXtd
+	 M4KikrCs239iwOPEhL0ygm+WIqiW7z+Ckq//7e5UU0Z9T0GSttbuwIVQcIDfJWtKgY1sg
+	 5v9NxrTjL3OgD5fJWeBRg/u1zCC+tgodeOcw2V4RDS8EYjXv+5aBg5WWMkXCf0yIJlg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AA6F606A325
-	for <linux-ide@vger.kernel.org>; Sat, 28 Nov 2026 20:35:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8AA6F606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=posteo.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=posteo.de
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=a6ISksRX
-Received: from submission (posteo.de [185.67.36.169]) 
-	by mout02.posteo.de (Postfix) with ESMTPS id F04BE240105
-	for <linux-ide@vger.kernel.org>; Sat, 28 Nov 2026 21:35:31 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=posteo.de;
-	s=1984.8680eb; t=1795898131;
-	bh=TQs8KeF3qOCZCKGNZC6BmMSUbHbh7n768vONY2+i758=;
-	h=MIME-Version:Date:From:To:Cc:Subject:Message-ID:Content-Type:
-	 Content-Transfer-Encoding:From;
-	b=a6ISksRXxvR4fCepOkifuyL7qkAEfnYaoD1BUwrYxsVa+lyq0Ie0svSMrusoRBKN5
-	 uZm/k8JblNLcKO+cBQp+mGXtXVpsmhULa5lAgDQRURzXOvUnF9wV+1cNHG39GCB5bs
-	 atxKNERAVeGMS2+hBYOfsfTzFGYfdqPCsMCDOjaI6NpXP+BbVw5dB/B85sLT2jzr1+
-	 Hgn89FO4BUuZiXgtDtGJSkzNzxK/CBTxt5oKzsc2hNbym+2gfIFVk39puWIgeQ/kqF
-	 l4IS3slsIoRGXX/T44BJe5jTnOwxOIKdCI0rJhdbE7YieWt0Uxc2yCRi/XmECDQbd9
-	 ceMtLE+cZvoHA==
-Received: from customer (localhost [127.0.0.1])
-	by submission (posteo.de) with ESMTPSA id 4jcMVT0FZhz9rxD;
-	Sat, 28 Nov 2026 21:35:29 +0100 (CET)
+	by smtp.kernel.org (Postfix) with ESMTPS id 5EDC21F00896;
+	Sun, 29 Nov 2026 03:13:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795922016;
+	bh=KdKnv7f1PLkCfMr4fHGhQgHneXHUphcnh99JKIgV2OM=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=kM8tLOBIRDg5Pl2yUS++sj9sNwPc3gAqTuAV+7hkLzxMKm/RiHNJQrXNNwBaai6g9
+	 +6ZTmMrA9nSGsAUo1J2ni37Ie/iPDWKCfG/8uUAWzKB5ZVGuFMaaArBQcrqrJdvnBt
+	 niIC4yzw4hc4SJid4a6xua7vm/IeleEfkZSZP6o021IkiDs4hp9g1d0xhZ37jYLhF3
+	 gizVBH3tCXpPXXwCugvp6U6nk+ObH0sOnLpXGTLE5lW+I8o4nOQjQTdacxnfhZExbW
+	 dDX071aYp8dBKykEOxzOl5Qk9w3rH1s4CMVYFQiak0Y8SOzzz9ExQ548g2Q0jvZ5TK
+	 1bbniH4aC6+hA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id B2FB04E30C;
+	Sun, 29 Nov 2026 03:13:35 +0000 (UTC)
+From: Weidong Wang via B4 Relay <devnull+weidongw.illinois.edu@kernel.org>
+Date: Sat, 28 Nov 2026 21:11:28 -0600
+Subject: [PATCH] ata: libata-core: Do not use pcim_enable_device() on PCI
+ resume
 X-Mailing-List: linux-ide@vger.kernel.org
 List-Id: <linux-ide.vger.kernel.org>
 List-Post: <mailto:linux-ide@vger.kernel.org>
@@ -59,88 +83,156 @@ List-Unsubscribe: <mailto:linux-ide+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ide+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 28 Nov 2026 20:35:31 +0000
-From: Tobias Laas <tobias.laas@posteo.de>
-To: 70sp <70sp@protonmail.com>
-Cc: Laurence Oberman <loberman@redhat.com>, Bart Van Assche
- <bvanassche@acm.org>, Lu Baolu <baolu.lu@linux.intel.com>, Jason Gunthorpe
- <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>, Thorsten Leemhuis
- <regressions@leemhuis.info>, Damien Le Moal <dlemoal@kernel.org>, Jens Axboe
- <axboe@kernel.dk>, regressions@lists.linux.dev, linux-block@vger.kernel.org,
- linux-ide@vger.kernel.org, iommu@lists.linux.dev,
- linux-kernel@vger.kernel.org, David Woodhouse <dwmw2@infradead.org>, Will
- Deacon <will@kernel.org>, Niklas Cassel <cassel@kernel.org>
-Subject: Re: [REGRESSION] DMAR fault by Intel H97 SATA controller since
- "block: Increase =?UTF-8?Q?BLK=5FDEF=5FMAX=5FSECTORS=5FCAP=22=20=28=36=2E?=
- =?UTF-8?Q?=31=37-rc=31=29?=
-In-Reply-To: <l7ImnFzOgVkMzGhZoxCBcI1dAbMnO2NlsstuK-4sh3CyOpWhWAC1RqFIr4CW82iTy3FZe2r1k4EFFtecv5PClmy_mvh10vI9W_W5Z5p-jlo=@protonmail.com>
-References: <5ad27a97aafbc08a8702d5b90d09cd59@posteo.de>
- <awSs5Cw3hFkf4O4T@ryzen>
- <ec36d13e-e4c2-4bfb-8b50-69d4a1628839@leemhuis.info>
- <87b1bbd8-8113-4890-8623-738b19a9cc7b@leemhuis.info>
- <a0ff3156-add0-4f7d-8373-09f95bd7036b@acm.org>
- <2adaf0ef9e1a2fa18590f7d8dbf203c0f7de2be7.camel@redhat.com>
- <uJluFNYGCCrdvnYT3MatN_4Om8UczTJX_dzxumJxyCAC7F-Ubrekb7LPwlRxhCW0J91UBf-TqeRoJQfgYIYBRvMsPmE-Qs1eAg5zbDP0s58=@protonmail.com>
- <0edb9525-5068-42e6-b6c3-a1dcebcbcea7@acm.org>
- <f323c3d62265dfe90fa71514028af4d35f6e2420.camel@redhat.com>
- <e_efhbm0Vxq0FxO3-QqPkyhGrjzTvBDYmUOsGgmebVSyd0qsXXxYFXwC9sSjRAP06gcpsttHunBLtc0Mmt0cIjEI_0sDXL61lnxHhmuaxWs=@protonmail.com>
- <l7ImnFzOgVkMzGhZoxCBcI1dAbMnO2NlsstuK-4sh3CyOpWhWAC1RqFIr4CW82iTy3FZe2r1k4EFFtecv5PClmy_mvh10vI9W_W5Z5p-jlo=@protonmail.com>
-Message-ID: <8af3946c0809f007bf0669ec82f701ec@posteo.de>
-Content-Type: text/plain; charset=UTF-8;
- format=flowed
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261128-kbug-l080-v1-1-90f7309990ea@illinois.edu>
+X-B4-Tracking: v=1; b=H4sIAN+XC2sC/yXM0QpAMBSA4VfRubbaRhteRS5mDg5CG1Ly7obLr
+ /7+Czw6Qg9FdIHDgzwtc4CII7C9mTtk1ASD5FIJITM21nvHJp5xppXROlEy56mF0K8OWzq/V1n
+ 99ns9oN3eAdz3A/pOkcttAAAA
+X-Change-ID: 20261128-kbug-l080-76a77362904c
+To: Damien Le Moal <dlemoal@kernel.org>, Niklas Cassel <cassel@kernel.org>
+Cc: linux-ide@vger.kernel.org, Philipp Stanner <pstanner@redhat.com>, 
+ Bjorn Helgaas <bhelgaas@google.com>, 
+ =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
+ Weidong Wang <weidongw@illinois.edu>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1795922015; l=5152;
+ i=weidongw@illinois.edu; s=20261108; h=from:subject:message-id;
+ bh=+PekEe/DCS+Da0lseHP312Y4/SnPNRazxK36WfbL9kk=;
+ b=FT9gJnJM0cz1FC51BTxIolpZtxsj5uVN3/2DjEtNgX8k/vwVtU2mnVCRKlM7B+jZmku6Dbo7Q
+ u/bSex2iVLoDeHFee2PXCpb/pTH/rj8/UIeiE6ML493Y7ZTV16QwHTR
+X-Developer-Key: i=weidongw@illinois.edu; a=ed25519;
+ pk=DR2S1xPEa5sELrWPfOpvUphJQ2VHC+MDc/wJavE/ifg=
+X-Endpoint-Received: by B4 Relay for weidongw@illinois.edu/20261108 with
+ auth_id=1449
+X-Original-From: Weidong Wang <weidongw@illinois.edu>
+Reply-To: weidongw@illinois.edu
+Content-Transfer-Encoding: 7bit
 
-Am 27.11.2026 14:57 schrieb 70sp:
-> Hi all,
->=20
-> I have taken a look at the patches and the entire problem much more in
-> depth, and there probably isn't a significantly better variant to do
-> this.
->=20
-> In the state before the regression, the kernel was assigning smaller
-> page sizes for some cases, so it wasn't ideal as I thought. I also
-> haven't found a better place for the quirk to belong as there are
-> already exemptions for specific platforms in the code (I thought there
-> weren't). This one is probably fine.
->=20
-> I am sorry to Bart and Laurence who had to handle this. I thought my
-> patch was bad, so I thought the same about Barts, but it looks like
-> it's the correct way to approach it.
->=20
-> I was told to repost my patch formally by Lu Baolu (
-> https://lore.kernel.org/regressions/d931a389-c143-4a6a-931c-bc7025bcefb9@=
-linux.intel.com/
-> ), probably because it fixes at least my case.
-Hi =C5=A0imon,
+From: Weidong Wang <weidongw@illinois.edu>
 
-thanks for the update. I highly appreciate your high standards.
+ata_pci_device_do_suspend() drops the enable reference taken at probe
+time with pci_disable_device(), and ata_pci_device_do_resume() takes it
+back with pcim_enable_device().
 
-I see that your patch sets intel_iommu_superpage=3D0 similarly to the=20
-sp_off command line parameter on Haswell desktop&mobile, whose=20
-datasheets (volume 1) all say: "IGD Intel VT-d engine does not support=20
-superpage and BIOS should disable superpage in default Intel VT-d engine=20
-when iGFX is enabled." I just wonder whether one can use superpages in=20
-the default VT-d engine when the iGFX is disabled. If this was the case,=20
-an additional check whether the iGFX is enabled similarly to Bart's=20
-patch (or by checking bit 4 of the DEVEN register, see section 3.1.14 of=20
-volume 2 of the datasheets) would be great.
+Since commit f748a07a0b64 ("PCI: Remove legacy pcim_release()"),
+pcim_enable_device() adds a new pcim_disable_device() devres action on
+every call instead of reusing a single devres entry. The action
+registered at probe time is not removed by the pci_disable_device() on
+suspend, so each suspend/resume cycle leaves one more disable action on
+the device while the enable count stays at one.
 
-> I think we should wait for confirmation from Tobias and if it's
-> positive, we can send out the final patch closing both cases.
- From what I can tell, the patch is highly likely to fix the issue,=20
-because it automatically sets intel_iommu_superpage=3D0 similarly to the=20
-sp_off command line parameter that I tested, which resolved the problem.=20
-I am afraid I have only limited access to the system at the moment, and=20
-other than my question above, I don't want to delay the process, because=20
-the patch works correctly on your Haswell system as far as I have=20
-understood, and because setting intel_iommu_superpage=3D0 with your patch=
-=20
-is the same for all Haswell systems.
+When the driver is then detached (unbind, module unload, hot-unplug),
+every action calls pci_disable_device(). The first one drops the enable
+count to zero; each further one triggers
+
+  WARNING: disabling already-disabled device
+
+in pci_disable_device() and makes the enable count negative. With a
+negative count, a later bind of the device no longer disables it on
+detach, as pci_disable_device() only does so when the count reaches
+exactly zero.
+
+Use pci_enable_device() in ata_pci_device_do_resume(). It balances the
+pci_disable_device() of ata_pci_device_do_suspend() and leaves the
+probe time devres action as the only one.
+
+pata_cs5520 is the one user of ata_pci_device_do_resume() whose suspend
+callback does not disable the device. It was only balanced because
+every resume added both an enable reference and a disable action. Open
+code its resume without the enable call so that its enable count does
+not grow with the change above. As the count was already above zero
+there, the enable call did not touch the hardware, so this does not
+change what is done to the device.
+
+This does not cover a detach while the device is still disabled, that
+is after a failed ata_pci_device_do_resume() or a removal before the
+resume callback ran. The probe time action then still calls
+pci_disable_device() with a zero enable count. Before the commit below,
+pcim_release() checked pci_is_enabled() for that; pcim_disable_device()
+does not, and libata cannot cancel that action. This needs a change in
+drivers/pci/devres.c and is left for a separate patch.
+
+Found by code inspection with an automated source scanner. Reproduced
+in QEMU with ata_piix: after two suspend/resume cycles with pm_test set
+to "devices", unbinding the driver triggers the warning above and
+leaves the enable count at -2. With this patch the unbind is clean and
+the count is 0. The pata_cs5520 change is compile tested only.
+
+The fix and this changelog were drafted with AI assistance (Claude Code,
+with a second review by OpenAI Codex), then reviewed by the submitter.
+
+Fixes: f748a07a0b64 ("PCI: Remove legacy pcim_release()")
+Cc: stable@vger.kernel.org
+Signed-off-by: Weidong Wang <weidongw@illinois.edu>
+---
+The case of a detach while the device is still disabled (failed resume)
+is left out, see the commit message: it would need a pci_is_enabled()
+check in pcim_disable_device(). I can send that as a separate patch if
+the PCI side agrees.
+
+pata_mpiix never enables the device at probe but uses these helpers;
+that older imbalance is not touched here.
+
+Testing:
+- Compile-tested on x86_64 (allmodconfig, W=1):
+  drivers/ata/libata-core.o drivers/ata/pata_cs5520.o; no new warnings.
+- checkpatch.pl --strict: no errors or warnings.
+---
+ drivers/ata/libata-core.c |  8 +++++++-
+ drivers/ata/pata_cs5520.c | 12 ++++++++----
+ 2 files changed, 15 insertions(+), 5 deletions(-)
+
+diff --git a/drivers/ata/libata-core.c b/drivers/ata/libata-core.c
+index f41ab71fc9e2..587a393d2753 100644
+--- a/drivers/ata/libata-core.c
++++ b/drivers/ata/libata-core.c
+@@ -6622,7 +6622,13 @@ int ata_pci_device_do_resume(struct pci_dev *pdev)
+ 	pci_set_power_state(pdev, PCI_D0);
+ 	pci_restore_state(pdev);
+ 
+-	rc = pcim_enable_device(pdev);
++	/*
++	 * Balance the pci_disable_device() done on suspend. The devres action
++	 * registered by pcim_enable_device() at probe time is still in place,
++	 * so do not use pcim_enable_device() here or one more disable action
++	 * would be added on every resume.
++	 */
++	rc = pci_enable_device(pdev);
+ 	if (rc) {
+ 		dev_err(&pdev->dev,
+ 			"failed to enable device after resume (%d)\n", rc);
+diff --git a/drivers/ata/pata_cs5520.c b/drivers/ata/pata_cs5520.c
+index 3163c8d9cef5..4337db7f9359 100644
+--- a/drivers/ata/pata_cs5520.c
++++ b/drivers/ata/pata_cs5520.c
+@@ -225,11 +225,15 @@ static int cs5520_reinit_one(struct pci_dev *pdev)
+ {
+ 	struct ata_host *host = pci_get_drvdata(pdev);
+ 	u8 pcicfg;
+-	int rc;
+ 
+-	rc = ata_pci_device_do_resume(pdev);
+-	if (rc)
+-		return rc;
++	/*
++	 * The device was not disabled on suspend, so do not enable it again
++	 * as ata_pci_device_do_resume() would: that would leave the enable
++	 * count unbalanced.
++	 */
++	pci_set_power_state(pdev, PCI_D0);
++	pci_restore_state(pdev);
++	pci_set_master(pdev);
+ 
+ 	pci_read_config_byte(pdev, 0x60, &pcicfg);
+ 	if ((pcicfg & 0x40) == 0)
+
+---
+base-commit: 3391ac405dca60fb78c1ae129240848b631b11eb
+change-id: 20261128-kbug-l080-76a77362904c
 
 Best regards,
-Tobias Laas
+--  
+Weidong Wang <weidongw@illinois.edu>
 
-> Thank you for listening to me.
->=20
-> Best regards,
-> =C5=A0imon Posp=C3=ADchal
+
