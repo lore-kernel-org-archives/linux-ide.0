@@ -1,60 +1,122 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.28
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795971402;
-	b=2/DhgcA3iemrn3AvMjT7eeMdv/Zi7BA09VZb1elaMeOB6YelPQzWOx7lg6CgIbEPihjJ
-	 NAFqmu32eVrarbDyT+zL/8WoO0GgvJGQ3f9Jm4oV3JPV4opAKy1TBETXxGwNmeU1Kms1R
-	 yhkmSaSwL/PpH14zixCdWaDAE3EhQ8REXj58f3m8fYJ6jhYRgIXk1gW7fsm5pZ+50mfRe
-	 PpuF6KzfRCp7gSmRBumzCB055UX2JQq6MegkffgkGx6eTB39cU8V7hEZBRaEsf+vh+lfF
-	 lb7l0xpvco3UelnXckBlQdYjbExcsQ0K6lWDloBkSvE5rQ60tvYO8eWS5bi5SbWxR3w==
+	t=1796020589;
+	b=Qz48NOsSHnTYGqYh+0VdoIqIFlzTI3yDBLFd+ktTdzq97dzawD1RydBCKJ4OCzDpUSH8
+	 zg00XV41wrRsq89VNBP33RdA9c0Vi7TvBbo3HxBHgW8Cxxf3Jo+FmrC64IE+GB/rC2q1Z
+	 9nxgIQtqsDsdiMeTcNVb19QA6gkNmmiOMqtWEz6kIMtHcrkT8mjxpcHh3r3MKx7mVyS5E
+	 kL+9hbyMeGzYa97Qf+Ulppdn8VI3mWKfb+zAbUcBKhb8OOjnJwJ7is4JoqMym0ErsI+oq
+	 xiGbJhUXxPx00JpfdySWEI8YR16xzrVosSVRgyhZjWh831wv4DPaKjE4ygfDEtBMNpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795971402;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=nD5EvpaF1mdH7HV+Lx433zBiVBPy3A4ns4jG5XB2n3U=;
-	b=ni9S2973XNA16GqhENQyxHk25/crWfXtSaIXxHbGypVZn7WGHCa1cX/iqtkHfl4NsDfi
-	 ETsA+xccfPWE/yxUF/fB5k2VJjbxQiO+fLi+GeqrdjLaLs+YXqrOpIupRGqeX3r7iYl7x
-	 /ZK0Yr/YewbeulbWpQpVm50fzmdwEV/edEdf1IATAFOL/WsKudUXAMDqGfz0K3lyE7a1c
-	 k/59tUBoCz9lJTQvXIP4LkZRraGN/T8kPjFwdfiaL8M0j0fp7BlQHvMCR6X2yy3b5Sb8R
-	 kZXK/Wcfr/grwAGmW4aDWeKSJZ2hFK39XnfPuwg1xV1nUNJGeKBKP543Q7/2l/icWoQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796020589;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=2tNdEmf8xIs7oa0sQeL2Xv+WGUIGMINppK3Xjkx/YB4=;
+	b=z2GFnBMDzdQcmCNVZQMYHsvEkveD92mpe2YbQ/WuesW0NmZWiPXQHC+r7s68q6KL8zvi
+	 R4uI0yp45+/865lRhIEUKtLLH8aI2ZNvQ5aeEILvD2lQirEKyn5VpYdGCJxKI/PbmBZtB
+	 jGwFd4ybsLtQdRcfIGvoohun/wwQ+faz5MIo0gOjk1Wkz9qDisPhCBvFEIbUhF++MA1HM
+	 pxTCgxcfG9ai0EWQj/UhNjfnoYliEyNojZJy2MhqjeCI5fcUCGn1vwCX2dwjiwnoAeANc
+	 +kXngdIB2B4PAId/Ds6BJKOGggesxbdzQZw+js+FTDKl6OOZQS1pW/7sbRi1zN2IMeQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=protonmail.com;
-	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=Be1S5wGW;
-	arc=none smtp.remote-ip=109.224.244.28
-Received: from mail-24428.protonmail.ch (mail-24428.protonmail.ch [109.224.244.28])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xIIOwaJw;
+	arc=none smtp.remote-ip=209.85.214.176
+Received: from mail-pl1-f176.google.com (mail-pl1-f176.google.com [209.85.214.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33A11606A31C;
-	Sun, 29 Nov 2026 16:56:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33A11606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA41C606A320
+	for <linux-ide@vger.kernel.org>; Mon, 30 Nov 2026 06:36:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA41C606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=Be1S5wGW
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1795971399; x=1796230599;
-	bh=nD5EvpaF1mdH7HV+Lx433zBiVBPy3A4ns4jG5XB2n3U=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=Be1S5wGWtwOlRW1I5cJEy7qnduOPCKo/oQ71R4kB9qpU6IdvJpV5x2XrRNMDjslfY
-	 WzwrTUdo+ZZ/uZxLc0TgkyzN8wDl6sJrEqlj0Q/p/khaotTWZVO/DM5wxDnWHm1cvm
-	 3fyUOU/IxhikZhOeHdZSydGQYLcYUDYSh0VL2auDXnvCIPsVsYTxP+SfwKN2k4/AL6
-	 3u2xZpaGZ9ch0JX+BwGcWQUx+k0TT20oof8eeKNd7ibpyTX284nJhHo0NZoV6oNCyz
-	 M+Mq3Xp3cjmjno8HEODGjYHE4xODKHniRSGUbXOX581/QeyyYR0z5o1zqLhMSIM0MW
-	 mJLaxZs+x6PPQ==
-Date: Sun, 29 Nov 2026 16:56:32 +0000
-To: Tobias Laas <tobias.laas@posteo.de>
-From: 70sp <70sp@protonmail.com>
-Cc: Laurence Oberman <loberman@redhat.com>, Bart Van Assche <bvanassche@acm.org>, Lu Baolu <baolu.lu@linux.intel.com>, Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>, Thorsten Leemhuis <regressions@leemhuis.info>, Damien Le Moal <dlemoal@kernel.org>, Jens Axboe <axboe@kernel.dk>, regressions@lists.linux.dev, linux-block@vger.kernel.org, linux-ide@vger.kernel.org, iommu@lists.linux.dev, linux-kernel@vger.kernel.org, David Woodhouse <dwmw2@infradead.org>, Will Deacon <will@kernel.org>, Niklas Cassel <cassel@kernel.org>
-Subject: Re: [REGRESSION] DMAR fault by Intel H97 SATA controller since "block: Increase BLK_DEF_MAX_SECTORS_CAP" (6.17-rc1)
-Message-ID: <q2-gzKUAywuOpFe0uOGmqk1m4ShU6YealA4TdH-gm4TU3kdaiWOTiSDo7VeDWL9XQPB7I9LqvA1_1yVUhWNfZTC6I1OrxnNhJ-MhtPgyERY=@protonmail.com>
-In-Reply-To: <8af3946c0809f007bf0669ec82f701ec@posteo.de>
-References: <5ad27a97aafbc08a8702d5b90d09cd59@posteo.de> <a0ff3156-add0-4f7d-8373-09f95bd7036b@acm.org> <2adaf0ef9e1a2fa18590f7d8dbf203c0f7de2be7.camel@redhat.com> <uJluFNYGCCrdvnYT3MatN_4Om8UczTJX_dzxumJxyCAC7F-Ubrekb7LPwlRxhCW0J91UBf-TqeRoJQfgYIYBRvMsPmE-Qs1eAg5zbDP0s58=@protonmail.com> <0edb9525-5068-42e6-b6c3-a1dcebcbcea7@acm.org> <f323c3d62265dfe90fa71514028af4d35f6e2420.camel@redhat.com> <e_efhbm0Vxq0FxO3-QqPkyhGrjzTvBDYmUOsGgmebVSyd0qsXXxYFXwC9sSjRAP06gcpsttHunBLtc0Mmt0cIjEI_0sDXL61lnxHhmuaxWs=@protonmail.com> <l7ImnFzOgVkMzGhZoxCBcI1dAbMnO2NlsstuK-4sh3CyOpWhWAC1RqFIr4CW82iTy3FZe2r1k4EFFtecv5PClmy_mvh10vI9W_W5Z5p-jlo=@protonmail.com> <8af3946c0809f007bf0669ec82f701ec@posteo.de>
-Feedback-ID: 144929603:user:proton
-X-Pm-Message-ID: 8642df8d1346ddf243d8284041e262de9aa3b2e8
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xIIOwaJw
+Received: by mail-pl1-f176.google.com with SMTP id d9443c01a7336-2f046b0adc0so57045275ad.1
+        for <linux-ide@vger.kernel.org>; Sun, 29 Nov 2026 22:36:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796020588; x=1796625388; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=2tNdEmf8xIs7oa0sQeL2Xv+WGUIGMINppK3Xjkx/YB4=;
+        b=xIIOwaJwN5e3HzOjdqCd71Q+04SMUMBNgguLenqJNwbH0Jp7LnkJseLUuQvso+pVgU
+         SsEFH+HFumdQ7yq3z2zWzLUutx4DSK49n9FC68IEJ0Twr5NqDBBlabiTwg5kEfi/EqxS
+         cosyjHtZLp25OHBczMeBGn9//xLEnnR6dGZCmekJZ0uuA9hQhLR1wxoh87kUcdpo/ReI
+         18L6nrUKN8UGQsck28auFP8DxvL63ggmiOpavN7fnhoHDy35TfrReUkMybH26psNqBUZ
+         n0W2gH3DXFEmJFHkHbX+AXYXIACnn/dL62hDoT3V+RrYfppcaEm8UDR2I31MiqLVl2Uz
+         BKzQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796020588; x=1796625388;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=2tNdEmf8xIs7oa0sQeL2Xv+WGUIGMINppK3Xjkx/YB4=;
+        b=kuRhaintjnfgo+79AmoCbBCAKuga8GmSKpPgw8AJtKcaUbYxKh/AulHC4jxbJmIWBN
+         vE1b9/ajfLIkQDpfLhOYNFyHM+Cp0/JB0cF7wpH0tljwEkOWSF6+7GoDdTIXXlmqD33V
+         Jo02eGhjmfxNFOVxWGJZpfi/5DMPWOOCllhzOc6KbLaGaQBnY8OYecBT1HraLHU7Xiur
+         /DLOasGrUfiEVcH6AXrPhwErptCxLFWknaShBx4ZU1zUpcAEXZeA6J6H6VS4WwqNwANh
+         ptV/EH/yTlD0MGkSi7mlwS1waOhMtt4JcRvW2IRJgIcS+TcmYLUZLzmWnBsNjsTruVUr
+         QLkA==
+X-Forwarded-Encrypted: i=1; AL+hErGthfCvDmZBnRb5CM6SC6EaqMvrIxOS1lyej9Yf38xmcYLXEAIsxLOmdIHwqe07GTvxIoyz1o8VQFA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/C6qORarcwZDCN8fUlcmc+aKTJDk6KESbNlQBHUhZHypcP9vio
+	BbvIhODolEEAQOdv7R7QxxrsY/K2+UUsJwSbqr6XMzL4pK/U8q9hLUey
+X-Gm-Gg: AZFdTZc9jbfHJaJowxWl8ykBf88M/Cq71uiF+5BuuqARugJi0KLXBIuSVvp7kW0M9ZW
+	V0XgBhXCeW3g29NzSESQclWC9wqaLrpfIT9B2C68Yc1tP3fGoIpVvlEn2F+53eja0BhUVXMZKd2
+	1utSqDjfPQgstSoNQjXZgpwwF67gZnDIn5MzjnnHjnWezaSJ3ApTyqYDYELEPpXG/90kYl01/OE
+	ARw2hxNTj7vU5hPKbCoOvUWNVXLp8nsJUY5xysO1mprD9G6AjN5MVoZU3VrPMwIVtT2OCk/mqXJ
+	7JXE9stMx4pstmYKZqKDPS5aspXFOtm75unvsgYs8gs0+33Lbcy4gZ2WDCRgjeLQPX9oOqQkSdV
+	REpmhjgbAhRu2l9lKpkcsNveI3V4i3e4vth4KYEmIpz8PiGqgJvkAw69hLgWpCIte2D3gBbVmCh
+	RJEdPgirzrCtkh1dXHbb81z9/9xqWey6O4Y2RMqzWGv9RsMD7vAb3xhhEYuts279r1CHQ8i7AdR
+	3CO4+NLyxAmRHImqwm4/djqH4LS6T6om0jIwXbaAk10jjTeTLeL4DXbevTz7up/shygzMftATpi
+	RkkwE8zyLMGi+FMRYm7kunoNJbw=
+X-Received: by 2002:a17:903:b0e:b0:2ef:f9a6:1e5f with SMTP id d9443c01a7336-2f03f144747mr304774725ad.27.1796020588198;
+        Sun, 29 Nov 2026 22:36:28 -0800 (PST)
+Received: from localhost ([2001:19f0:8000:4ce8:5400:7ff:fe0e:e6b2])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f03f1215e2sm160816995ad.63.2026.11.29.22.36.27
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 22:36:27 -0800 (PST)
+From: Inochi Amaoto <inochiama@gmail.com>
+To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Damien Le Moal <dlemoal@kernel.org>,
+	Niklas Cassel <cassel@kernel.org>,
+	Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	Aksh Garg <a-garg7@ti.com>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Vinod Koul <vkoul@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Vladimir Oltean <olteanv@gmail.com>,
+	Rhys Tumelty <rhys@tumelty.co.uk>,
+	Inochi Amaoto <inochiama@gmail.com>,
+	Qiang Yu <qiang.yu@oss.qualcomm.com>,
+	Manikandan K Pillai <mpillai@cadence.com>,
+	"vladimir.oltean@nxp.com" <vladimir.oltean@nxp.com>,
+	Hans Zhang <18255117159@163.com>,
+	Yao Zi <me@ziyao.cc>
+Cc: linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-ide@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-pci@vger.kernel.org,
+	linux-phy@lists.infradead.org,
+	Yixun Lan <dlan@gentoo.org>,
+	Longbin Li <looong.bin@gmail.com>
+Subject: [PATCH v6 0/8] phy: core: Add phy bulk helpers support
+Date: Mon, 30 Nov 2026 14:35:59 +0800
+Message-ID: <20261130063607.294823-1-inochiama@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-ide@vger.kernel.org
 List-Id: <linux-ide.vger.kernel.org>
 List-Post: <mailto:linux-ide@vger.kernel.org>
@@ -64,67 +126,134 @@ List-Unsubscribe: <mailto:linux-ide+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ide+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-Hello Tobias,
+As discussed in [1], some drivers may do not care the difference between
+phys. Instead, they only need to treat them as a group and operate them
+together. This means a bulk operation is needed.
 
-> thanks for the update. I highly appreciate your high standards.
+Add some bulk helper functions for phy core by referencing the design of
+clock/reset subsystem. This can relieve the driver owners' life who needs
+to handle many phys, as well as each phy error reporting.
 
-Thank you.
+The example consumer driver is at [2], with the following function used:
+- phy_bulk_init
+- phy_bulk_exit
+- phy_bulk_power_on
+- phy_bulk_power_off
+- devm_of_phy_bulk_get_all
+The devm_phy_bulk_get_all() is also added as a simple wrapper of
+devm_of_phy_bulk_get_all().
 
-> I see that your patch sets intel_iommu_superpage=3D0 similarly to the
-> sp_off command line parameter on Haswell desktop&mobile, whose
-> datasheets (volume 1) all say: "IGD Intel VT-d engine does not support
-> superpage and BIOS should disable superpage in default Intel VT-d engine
-> when iGFX is enabled." I just wonder whether one can use superpages in
-> the default VT-d engine when the iGFX is disabled. If this was the case,
-> an additional check whether the iGFX is enabled similarly to Bart's
-> patch (or by checking bit 4 of the DEVEN register, see section 3.1.14 of
-> volume 2 of the datasheets) would be great.
+This patch set also includes another two porting for cadence PCIe driver,
+and the the IMX SATA driver, as I have the document of these two device
+so I can verify the PHY timing requirement. However, since I have no real
+board, the driver is not well tested. Only the Specemit K3 PCIe driver
+[2] is tested with this patch set.
 
-Superpages should theoretically work as expected when the iGPU is disabled.=
- I haven't tested it though.
+Note:
+1. The patch still uses -EOPNOTSUPP for dummy blob. Instead, I send
+   a new patch [3] for fixing the left function.
+2. libahci_platform.c is not ported, as its getter require additional
+   check on the DT so it can no be handled by a simple bulk get.
 
-Bart's patch is more universal than what I sent out in my regression thread=
-, after all, as I already said, I generated that one just to test it. I'd l=
-ike to take a deeper look at possible approaches to this.
+[1] https://lore.kernel.org/linux-pci/ak9KzNFF26B0Kttz@ashevche-desk.local/
+[2] https://lore.kernel.org/linux-pci/20261125041523.242588-1-inochiama@gmail.com/
+[3] https://lore.kernel.org/linux-phy/20260929084739.467082-1-inochiama@gmail.com/
 
-> > I think we should wait for confirmation from Tobias and if it's
-> > positive, we can send out the final patch closing both cases.
->  From what I can tell, the patch is highly likely to fix the issue,
-> because it automatically sets intel_iommu_superpage=3D0 similarly to the
-> sp_off command line parameter that I tested, which resolved the problem.
-> I am afraid I have only limited access to the system at the moment, and
-> other than my question above, I don't want to delay the process, because
-> the patch works correctly on your Haswell system as far as I have
-> understood, and because setting intel_iommu_superpage=3D0 with your patch
-> is the same for all Haswell systems.
->=20
-> Best regards,
-> Tobias Laas
+Changed from v5:
+- https://lore.kernel.org/linux-phy/20261125043639.249525-1-inochiama@gmail.com/
+1. Apply Vladimir's tag to patch 6,7,8
+2. Add test state in the cover letter
+patch 4:
+1. Move affected function to patch 5 to fix compile warning.
+patch 6:
+1. Fix wrong spell.
+patch 7:
+1. Fix spell error at title
+patch 8:
+1. Remove unneed error information in imx8_sata_probe().
+2. Add comment for why this change is possible.
 
-Since the "intel_iommu=3Don,sp_off" kernel parameter fixed your issue, I ag=
-ree that it is highly likely that the patch will do the same. The only diff=
-erence in the patch are the checks compared to just using the kernel parame=
-ter. I wanted to double check just in case something unbeknownst to us was =
-going on.
+Changed from v4:
+- https://lore.kernel.org/linux-phy/20260923023304.78428-1-inochiama@gmail.com/
+1. rebased to v7.4-rc1
+2. Apply Andy's tag to patch 1, 2.
+patch 3:
+1. Add this patch as Andy's request for simpler bulk api handling.
+patch 4:
+1. Add reversed recovery operation in phy bulk operator APIs like the
+   reset subsystem.
+2. Use int instead unsigned int to simplifiy the error check.
+3. Fix wrong error handling in phy_bulk_get()
+4. Fix document of the existed bulk API.
+patch 5:
+1. Remove unnecessary num_phys and device node check in the bulk getter
+   API. Now it expects user will give a valid input.
+2. Add devm_phy_bulk_get() and related helper function
+3. Add devm_phy_bulk_put_all() for future porting
+4. Make all dummy handler follows the same semantics in other subsystem.
+patch 6:
+1. Add missing doc of the all function
+patch 7,8:
+1. Add these two patches as an example for phy bulk API.
 
-I would really like to work on the final patch, but I sadly cannot do so un=
-til Friday. I am not going to have access to the affected machine or enough=
- time for this until then.
+Changed from v3:
+- https://lore.kernel.org/linux-phy/20260923023304.78428-1-inochiama@gmail.com/
+patch 5:
+1. Fix spell error in the document.
 
-So to conclude, if anybody makes a patch, feel free to send it here and I'l=
-l test it when I can.
+Changed from v2:
+- https://lore.kernel.org/linux-phy/20260904083709.425893-1-inochiama@gmail.com/
+patch 1:
+1. Add Andy's tag
+2. Update comment for phy_add_device_link
+patch 2:
+1. Add Andy's tag
+2. Update comment for changed function
+patch 3:
+1. Remove all unused function and make the dependency as static things.
+2. Update comments for struct phy_bulk_data and left functions
+patch 4:
+1. Remove all unused function and make the dependency as static things.
+patch 5:
+1. Add phy document for these newly added apis.
 
-It's also possible to use any of the patches that were already sent out her=
-e, but right now I cannot evaluate which one would be the best or how we co=
-uld alter them to make them better.
+Changed from v1:
+- https://lore.kernel.org/linux-phy/20260831025319.94886-1-inochiama@gmail.com/
+patch 1:
+1. Update document.
+patch 2:
+1. Fix document format.
+2. Fix several document description.
+patch 3:
+1. Split into two patches: one for non devm helpers, one for devm helpers.
+2. All the bulk helper now use unsigned int for counts.
+3. Fix multiple the while loop statement.
+4. Rename of_phy_get_parent_count() to of_phy_get_count().
+5. Fix some 80 line function problems.
+6. Use PTR_ERR_OR_ZERO() to simplify the error handle.
+7. Fix zero value in the document
+8. Use two separate release function for devm helpers.
 
-If Bart or anyone else wants to submit their patch for review, there=
-=E2=80=99s no need to wait for me.
+Inochi Amaoto (8):
+  phy: core: Add common helper to add phy phandle device link
+  phy: core: Add common helper for get phy phandle by index
+  phy: core: Make phy_put() ignore NULL and error pointers
+  phy: core: Add phy bulk data helper functions
+  phy: core: Add managed phy bulk data helper functions
+  doc: phy: Document some bulk helper functions
+  PCI: cadence: Use phy bulk data api to simplify the logic
+  ata: ahci_imx: Use bulk PHY APIs for calibration PHYs
 
-Thanks to everybody.
+ Documentation/driver-api/phy/phy.rst          |  40 ++
+ drivers/ata/ahci_imx.c                        |  54 +-
+ drivers/pci/controller/cadence/pcie-cadence.c |  62 +-
+ drivers/pci/controller/cadence/pcie-cadence.h |   2 +-
+ drivers/phy/phy-core.c                        | 546 ++++++++++++++++--
+ include/linux/phy/phy.h                       |  69 +++
+ 6 files changed, 644 insertions(+), 129 deletions(-)
 
-Best regards,
-=C5=A0imon Posp=C3=ADchal
+--
+2.56.1
+
