@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796020597;
-	b=LO9391QvAOjjo1u5KVZTkcyZb25AEljPF9ccya2rECGgD5ALyRgtm7+d4YvRDbBP7Owi
-	 98fVjQD1VxC3nyxpGcPhrOw6FY4w6cyF3MocchpDy7r+iopr0HJTdg37g/XoZUtiDjUIh
-	 JU/6XU6eUyjBubXYpwsignKN3BtvfBFOtysa9mt0/1i6vjJgMtKfrZN2w+6CwUjLBeLvE
-	 /TVzTeXW4ySn3KJvO2QRkhbQPiOYSnJXbRBAOPfVrBm6xj6B3hjT3S/sSonpKjnxnvYH4
-	 gsnipLOLwIk7BzI+Xn9NRSHdTziUgipPwIlPhPJbZqCTt1N89pWnFutfLBCjMyRROlg==
+	t=1796020600;
+	b=art2eH0w5vtZpJTq1CMxUue6/WxhXLCr10Zbq5Rro13pbnrAsuttfWd7UKFyPr5KSJ/U
+	 2fI+EpMIrpfK2BReVHLKUiacJ3SmraXde80bo4BBCcjopT70jWlcQh5Ek4NerwZYaU5fp
+	 EY2YhGDZfOA1hYoW/iKfnAy2tTVBrlFeNO6A1iprnbQgqHqjp1u0gt5y83oM01brXRR3n
+	 fQI5lLxBzMHjcNR0W7buPHeIWo+ejoW9aMe5pZ0mVg+nOSSlFpSkxMbgrl94hTPOzgpRE
+	 OyPvSFgQCCKkt18QmY2dTwZlVCrhIfM16/BZ8BgTVRpcRr1XoI0meXfX4ZwEaj5ALQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796020597;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796020600;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=qTrL4/9jM8t7yAmF2IG8ye/8M/WX8AYVFJWYbaSsj7w=;
-	b=NdZF1bBWsydI8Ke9rGWLTPgwMoC8j5qHmIuiezVk/ptFGaMTD53uHkXdmgF042iR00BG
-	 qhwP+35haY8zkzNvUkwn1WWEGK4w1qfzktrBlOKqupbAEBYEvElTYIZzBwq3hbQOHgItx
-	 Hp+Nt8m9Wq0/fXHZ/XTL8ZGXnN8EpStp7K/+RaMFo5mf0AB1vkxFqtFabQgll8QHZ4nS3
-	 85ZeaNLM5hIL1wAcGU6lsiQUXZm5TbT9L6tCKsKHV4BKaQkSXxmE0/km3ViQZhDh2+t+m
-	 yLHdN3PjMixAcwgW2ig4xHhzrJsnlUd4bHDYp+dpEBr2y3KUFGQGLw85N2wrWkcTs5g==
+	bh=37Yw/Yh5Rz5Fzq741ubEI/Rr+lL1nn4+JbSz5DFAcwM=;
+	b=lXLuWzYMjqVLK+DLIIVHEVKkxj9tP0boDlDIlmvyOC9oosj2bUNxt0rapvoxeIhQvxrg
+	 3bGqEnAVNtMtNERbuuQT1TDO+4SJ890OrvWUAdB3agls+TTzi4JpSCRE0w4OqC4VJJ+we
+	 obvqBofkcWcSb91G8wmZOUTRweZsVIin9V22V6ewin02+jXDu8bWVXuV0W/VAl3LF/BSJ
+	 TLsqT+1b/2+VnwKluPvxz3WByGmqR0xsgWQTLJm40btSCeWuNHl0B9GbyIrhpmxp8PapP
+	 1OghnB9WWyvrnouXPd2T8LUejZCfKFliQkYTs+iw5X6UDLw3V5CpsgnjdRxWX/BE4cQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SXpXLjPh;
-	arc=none smtp.remote-ip=209.85.215.170
-Received: from mail-pg1-f170.google.com (mail-pg1-f170.google.com [209.85.215.170])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FgYdMJa5;
+	arc=none smtp.remote-ip=209.85.215.178
+Received: from mail-pg1-f178.google.com (mail-pg1-f178.google.com [209.85.215.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6282B606A68D
-	for <linux-ide@vger.kernel.org>; Mon, 30 Nov 2026 06:36:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6282B606A68D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDDB8606A6A0
+	for <linux-ide@vger.kernel.org>; Mon, 30 Nov 2026 06:36:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DDDB8606A6A0
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SXpXLjPh
-Received: by mail-pg1-f170.google.com with SMTP id 41be03b00d2f7-cdb2893531bso5322185a12.1
-        for <linux-ide@vger.kernel.org>; Sun, 29 Nov 2026 22:36:36 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FgYdMJa5
+Received: by mail-pg1-f178.google.com with SMTP id 41be03b00d2f7-cdb1199bfd8so4626496a12.1
+        for <linux-ide@vger.kernel.org>; Sun, 29 Nov 2026 22:36:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796020596; x=1796625396; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796020599; x=1796625399; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=qTrL4/9jM8t7yAmF2IG8ye/8M/WX8AYVFJWYbaSsj7w=;
-        b=SXpXLjPhPwGNhYVF0ZbGcp9wro8+Fj4TCcEwo2FVHHpZbYaQNwYyh5MIjwqW8db0EP
-         GHBoaNx/XjRVp2PkNySiZRJ56tpxHdWN6CAEMPW3zkxzFWA6UjJ5INiwSxAs7FVd3tEs
-         SdRnibw0U6tArG1lvdkHVfKQSFwQZlOg1FoI6cb1z13A/m8pesrKXKiDalDQGyVOEk+s
-         qMubh9NGmT8umgzzDKx5jd7yhzVIQfd5xL32GRbtCZZxMooYPGN8aHCZXKpRpAkiXfCA
-         WD1gQfvdV9y8WfObjanbR5FBsl+mHaiD/s38p+wBsYUIU6Ps3LA0gVW9JlRwnc1G1mTz
-         3ZYQ==
+        bh=37Yw/Yh5Rz5Fzq741ubEI/Rr+lL1nn4+JbSz5DFAcwM=;
+        b=FgYdMJa5pyiQzWpEgX0lCj9/E7rz8gJlEqU9wwWZpRU9IF5fM+McdzbkVRm6asEeeD
+         QUccAjl9kDxJptrEiFmxC6tcWRXWI/V2MvQoCGPPnVFRO/Gm0V/xlkc4ZA1uT36HIHqu
+         RXZD/HSDAEfpClas2EYqK+i/ylcffOeSfRSursOo8GFJMMemOnk5XTgI7X/nUFVyYVCf
+         0X4U+GuPu7rYJq2jB2FfawZBbhZbqbYTsFED3nfTAL5ZZDtYH6wu93ccV7MKAF5gAVN7
+         JvxXgco865WVU4R8MiW2isTW7hy4172hUybaKeFsTGHuBo1mf5OE+UDhHw54f9A8ozCQ
+         Zz2g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796020596; x=1796625396;
+        d=1e100.net; s=20260707; t=1796020599; x=1796625399;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=qTrL4/9jM8t7yAmF2IG8ye/8M/WX8AYVFJWYbaSsj7w=;
-        b=LpupymhxU+ND4MAP7x9L2qCyuD3dJKrwUqBi0EoYSuCsxQoBWYDJ0vqxNGA8TkpfzX
-         EZc3mQUfWXR442yMwnz07NKihYtDKemC2w6B8wSLjhqz0iCyzXZ8N0GCI7zlYnyf6JV5
-         nJkdx+URpy4/QP7aDpeLgXl3RpM4ymP3p8ihFjuxbPod3iZjCSXZFxFB0rP4AVfaNL0X
-         UxGbBCahJXiIvS0RHRWZwwbA8mwJntBt911XD34mos/yey+Re0MoMG0WyWo0cZTyCDWS
-         KjsjhASRinHgsUP1cFcJjwYYNRKpBpBRa7D9EA1InWouBTDs1+6LNnDUkWrAVUMogRTO
-         +zAA==
-X-Forwarded-Encrypted: i=1; AL+hErG910PMSYST2Q0BRhdShLV5rRoebbIfv4eyvgj14ldNo/NFejAbhU5Hs7y/g0dL96JXHmTmLkMNvAc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8rPZMxQuDm6vyZAj59dqStRqI/+ICyLf5vyIK5JDJu/AYoVlfS
-	26YweLvDZXDvXCEQGQbBL9aXLLzjE+kxjMH9E+Uet1b/C+kKTQRLZVcG
-X-Gm-Gg: AZFdTZe3QPvV8wYk2X5JZIQTT3d2agq06L3hnNabKBTh0HU7Itrzi29QxbBmnsXiaeL
-	CNwa1O2Z8KFb4sz6cqwjNT2hVTJYsznR4lTnvXL6o2cFHfmakEF7sblCQNy7APCXpXLCCuOhMZn
-	MWZrGpVAH7Dpo5APiBiBwyYWq2RlRj1HqDCS5+cI7CR3PkLDgIPcMQQBwL5XnDJrTjeHuJGtSqg
-	R4lzmd3SkK5hlcUiv+WaUf0ND3kz+Hqv2iA6eS9NlFbRcAsWw67FOAq4cWPHHTL1v3AS2wyctrC
-	Am43HAkqHaxLY4sZUcs1a+HuhqaBkpgdispY4YG+m+Mi2bhlJIdaQhNZfEElUYn/FOrJ9Gaz7nJ
-	BS69utCZp1XpWFByHU1JVukJjuAWvL8gQNe9f8Wh74yZ/wuCKa0xN8n0CrUOH6k6+V+9AkRG6G/
-	ZofJ7PE9v8hxSd2xmR16583YA8ySeIxHURl03A+nW69PeOIbfikQSXMr8/MvMo4SBM1hcclZIMJ
-	32XVnxw6xzn6l6WBQ3DibMGuUPMNQw5y/h3IW/7u/t7ZjBYKD2rtz2MaW72uXGEME8Pb/hgOREg
-	UVcHtZzmkJwLRW33e9pBfGkfiAQ=
-X-Received: by 2002:a05:6a21:7d05:b0:3e2:13d6:812c with SMTP id adf61e73a8af0-4014c94a647mr34096636637.32.1796020595631;
-        Sun, 29 Nov 2026 22:36:35 -0800 (PST)
+        bh=37Yw/Yh5Rz5Fzq741ubEI/Rr+lL1nn4+JbSz5DFAcwM=;
+        b=uA+QLAxuoA/gn46p7OnOVTIa50PZK3S/vx9mDl1URDAYJ9b55p/sGKXhdzVsoJpGjd
+         TiixUvmZa5nLVmHXO/j3OM1B8hsHQ4W4D9AZhVTPkpIbJ58U7nU+4SzJt+GRZKA4wr+e
+         BhF84hhScVgOcZSpJ2dZkPeSJN+cgfd0HMDv0xbZF7LWwZyJGToxJRcDcO+1ORaryjD/
+         8yekCIb0hWV1ANOTE3lgbzOiDw5YiGdHu6FDrEk8GwINv766AJuEWKa5Nniiz7Px+3Dj
+         LciqWeuEQCiIEMi3kuBZStHoUkNq8F1u7TyhQoDjLEtI+1ef55KjDwh/Sl7E8yCSA9vL
+         aq5g==
+X-Forwarded-Encrypted: i=1; AL+hErGEFrpzCbav/rWUtDBIWgJEqj1eBZXcSC9ixwvxXyPbJicROCePCse3KXFLt56GNqSRh1HPddbyn2w=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/twi8haMfxkjCbav4eu5W20CgV00GVQWcM8qxclDwFwZNhdh6S
+	8G8DLEssBI8e8llABZ8+YSy9sS25bYpdg+gzmQ64owf3SCd0E5ROXtHm
+X-Gm-Gg: AZFdTZePn7r/9QQ73oEtdmUT1Pmhnv+9pq9K26Dp1GRJ3hr1CJurtn8JorucaxPerV6
+	E+B1lxEVIRkNnady7DijaVE/2U/mV+ysxPQttpOx/vVYG0aRVsVpVOVShcB0NpEY4Lvd0TNCBzj
+	m0XKzuOiF2YNqgrg0YwvZsaiu9BJKtsLNVETIpiXAGK/smcQxO9ylCVgzfDE8eNGqq8BRNPe461
+	zaB9NyY3wzz8QuIz+ahpt32hA2axKqAv+1nZKHs66JVKDJZZZF2LxHthaZr1x2PdZCzx1gsSJYK
+	7sNYX3MFDFyOsp84BZkz0bAfGskykSZjamFfa6lvTdVXClCwV98Web420nc6nOxV6oJRRjb2Kdd
+	G3BCQBxncZRCwv/H7qGjMGPN1MkkbxxruhgoqHrCIc+ghuQKWYe+MMCkzTLl8xUAoqGnVlFzYGk
+	iR6IOgYYVLD2KYdbGID9WP8pwSNJRo3edourUBpe/ClKtmkJbB2dD3ipp2Locme9JSaeR3goaHr
+	sjb6k2Uq3ruB2vUhUIfYPCU13Yu4UoDuoFHjYjMX6xSxQbMRiq5EFrgYYGLgxNE+uN4zLlMf+7m
+	8CPOQzUjV0aw+u7QVq22kwl+qIM=
+X-Received: by 2002:a17:90b:17cd:b0:3b0:bc3c:3e7 with SMTP id 98e67ed59e1d1-3b41c8ffaaamr30984592a91.10.1796020599191;
+        Sun, 29 Nov 2026 22:36:39 -0800 (PST)
 Received: from localhost ([2001:19f0:8000:4ce8:5400:7ff:fe0e:e6b2])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c87285c14fsm17025929b3a.15.2026.11.29.22.36.34
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b40578d771sm52540533a91.1.2026.11.29.22.36.38
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 22:36:35 -0800 (PST)
+        Sun, 29 Nov 2026 22:36:38 -0800 (PST)
 From: Inochi Amaoto <inochiama@gmail.com>
 To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
 	Jonathan Corbet <corbet@lwn.net>,
@@ -114,9 +114,9 @@ Cc: linux-doc@vger.kernel.org,
 	linux-phy@lists.infradead.org,
 	Yixun Lan <dlan@gentoo.org>,
 	Longbin Li <looong.bin@gmail.com>
-Subject: [PATCH v6 2/8] phy: core: Add common helper for get phy phandle by index
-Date: Mon, 30 Nov 2026 14:36:01 +0800
-Message-ID: <20261130063607.294823-3-inochiama@gmail.com>
+Subject: [PATCH v6 3/8] phy: core: Make phy_put() ignore NULL and error pointers
+Date: Mon, 30 Nov 2026 14:36:02 +0800
+Message-ID: <20261130063607.294823-4-inochiama@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261130063607.294823-1-inochiama@gmail.com>
 References: <20261130063607.294823-1-inochiama@gmail.com>
@@ -131,112 +131,29 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Two phy helpers use index to get phy phandle of a device node,
-add a common function for the future reuse.
+Add NULL and error pointer check to the phy_put(), so it can ignore
+any bad and empty pointer, this will simplify the release handler
+of the bulk data API.
 
 Signed-off-by: Inochi Amaoto <inochiama@gmail.com>
-Reviewed-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
 ---
- drivers/phy/phy-core.c | 57 ++++++++++++++++++++++++------------------
- 1 file changed, 33 insertions(+), 24 deletions(-)
+ drivers/phy/phy-core.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/drivers/phy/phy-core.c b/drivers/phy/phy-core.c
-index b7550ca37e66..efbd7e139dce 100644
+index efbd7e139dce..5004d28b167a 100644
 --- a/drivers/phy/phy-core.c
 +++ b/drivers/phy/phy-core.c
-@@ -697,38 +697,55 @@ static struct phy *_of_phy_get(struct device_node *np, int index)
- 	return phy;
- }
- 
-+/**
-+ * _of_phy_get_by_index() - lookup and obtain a reference to a phy using a
-+ * device_node by index.
-+ * @np: device_node for which to get the phy
-+ * @index: index of the phy from device's point of view
-+ *
-+ * Returns: the phy device, after getting a refcount to it; or
-+ * -ENODEV if there is no such phy. The caller is responsible for
-+ * calling of_phy_put() to release that count.
-+ */
-+static struct phy *_of_phy_get_by_index(struct device_node *np, int index)
-+{
-+	struct phy *phy;
-+
-+	phy = _of_phy_get(np, index);
-+	if (IS_ERR(phy))
-+		return phy;
-+
-+	if (!try_module_get(phy->ops->owner)) {
-+		phy = ERR_PTR(-EPROBE_DEFER);
-+		return phy;
-+	}
-+
-+	get_device(&phy->dev);
-+
-+	return phy;
-+}
-+
- /**
-  * of_phy_get() - lookup and obtain a reference to a phy using a device_node.
-  * @np: device_node for which to get the phy
-  * @con_id: name of the phy from device's point of view
-  *
-- * Returns: the phy driver, after getting a refcount to it; or
-+ * Returns: the phy device, after getting a refcount to it; or
-  * -ENODEV if there is no such phy. The caller is responsible for
-  * calling of_phy_put() to release that count.
+@@ -780,6 +780,9 @@ EXPORT_SYMBOL_GPL(of_phy_put);
   */
- struct phy *of_phy_get(struct device_node *np, const char *con_id)
+ void phy_put(struct device *dev, struct phy *phy)
  {
--	struct phy *phy = NULL;
-+	struct phy *phy;
- 	int index = 0;
- 
- 	if (con_id)
- 		index = of_property_match_string(np, "phy-names", con_id);
- 
- 	mutex_lock(&phy_provider_mutex);
--
--	phy = _of_phy_get(np, index);
--	if (IS_ERR(phy))
--		goto out_unlock;
--
--	if (!try_module_get(phy->ops->owner)) {
--		phy = ERR_PTR(-EPROBE_DEFER);
--		goto out_unlock;
--	}
--
--	get_device(&phy->dev);
--
--out_unlock:
-+	phy = _of_phy_get_by_index(np, index);
- 	mutex_unlock(&phy_provider_mutex);
++	if (IS_ERR_OR_NULL(phy))
++		return;
 +
- 	return phy;
+ 	device_link_remove(dev, &phy->dev);
+ 	of_phy_put(phy);
  }
- EXPORT_SYMBOL_GPL(of_phy_get);
-@@ -1001,20 +1018,12 @@ struct phy *devm_of_phy_get_by_index(struct device *dev, struct device_node *np,
- 		return ERR_PTR(-ENOMEM);
- 
- 	mutex_lock(&phy_provider_mutex);
--	phy = _of_phy_get(np, index);
-+	phy = _of_phy_get_by_index(np, index);
- 	if (IS_ERR(phy)) {
- 		devres_free(ptr);
- 		goto out_unlock;
- 	}
- 
--	if (!try_module_get(phy->ops->owner)) {
--		devres_free(ptr);
--		phy = ERR_PTR(-EPROBE_DEFER);
--		goto out_unlock;
--	}
--
--	get_device(&phy->dev);
--
- 	*ptr = phy;
- 	devres_add(dev, ptr);
- 
 -- 
 2.56.1
 
