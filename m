@@ -1,100 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796302069;
-	b=OnPcv3t8q3o12UGfuo2wVJ0HAPwfoclGP9TMFegbhd5SjGRifH7f2tthMOPJIdAbLLO8
-	 iM/2U2XZWLnT42/hIrodalKk+5XKVxjEIW2+/xVQnRlGzfgQUYTSVhNQwLfYUhFWFnwSw
-	 LA2EF2MtQqBFful0gnEXO7UiK38FtdQls8xImXk+vTts3ZZKbgsgcovhOR1h0TyHQGk8a
-	 eZSxa2oGyTE0mP4gfE+62F6lpSvWUMDh8aFh1DuMFHhEKDPex6OtFoQmxchbSDTljST6W
-	 vqKSUifA6jx5Q9JLETcxAIwdcUROIex2uwwAw+FqwndATGQEqW83fjdlSpDNGGXaDxQ==
+	t=1796304473;
+	b=o0i+kASCcUqMZ4ph/mp3JJq0CIHjNbHDdfh87IyydbrqdzklEQiHB3F2ppR9f8AQbwu7
+	 gamhaPb4L6nRBknVR2yQzKsl5ttmRWtAFk1I/lkKDKPhzdQU0hYkvvdFCzFWeLub+kMrD
+	 HJnaxaVJ44SdwKMcdd2vmYa76O8JIkQ1RUZYEbIOuI8+P8Rr6+cWPPhgW/QtMiXlW0VqQ
+	 ch4XHqPVGS2VVTVLWiyos8ibPrOpN19fNieEDQ/MbG4ZF84ZYsnLMYDB8oOz6M0+5HVnM
+	 NJjro5pS/RtmWmivsUh50ydhiE0XenmXoATWxWhGP6nqTn9dxk5I+otQgcUU2qiBYew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796302069;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=m4x9r7MLZ3P6K7CElqHLa2Izsc2ENLKUalb2ucyK22s=;
-	b=3WmbJcbj26vaMvmjFvZD31+nUG92bdbih2UJqwYfol59uvY3d3+g4VQFMzuAxr1UHwO6
-	 Kh2JSeM4humaQCWKEi1Sdjc4qRmXg3m9nj1UwEx6yefnYNy5eGKqFEFCWXQAX1zFn43xO
-	 w5VIcDTfeGb665JDI2r2rC6GM0sb9KArQgUTBN/81OO5JTC0Sb9CPXAe2Kr/BlooE3QQF
-	 r0Acmoi0eEqxLWmhlcj4b8SE42RT1AzylL/pVNmezV5KU2Ljk3rpi2YjA+uEKbwDfFP3l
-	 O6didGA8bOf6fopRc/QasXxiJiGcFeTSH1pSgozjcyL8EWZDQifvT48NEI3hIPe2hxQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796304473;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=V3rZ9xmOSsa6yLhanB5UTYHaBD/cF1qlGnKppDmAli4=;
+	b=4h/TghJDU2uEM4L/mBCy47Xrf/9N04+cWjUSyJrnlO08BIa2JAgj7j4jM/wgc/fEVKsZ
+	 XNpU/CQIp1tOMGKKrd/X7uvDUksouSW2ckPogpPPNNTWz8jkgbBA6nQRxPIdsmtonV+60
+	 Xvym5OJwSZagtOW93tg9u9cpRKJpUUkuaCudLHmK4SkOkg1DWaG1CsNraEdM4Tb9YHgiQ
+	 PBAz/nKVudMOCYYGqnxJvJEW/oncPlmjzs6y0QPWMRFNMTnuFGX0opHAli35bT00tZKbn
+	 52KsiVfWDaiuVFEsAkgcNXLKnw2GAAiUhVGJPdB+W8qYIgIqIec9eIpjjFveGb/f7Ww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tIORR64W;
-	arc=none smtp.remote-ip=209.85.215.172
-Received: from mail-pg1-f172.google.com (mail-pg1-f172.google.com [209.85.215.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WStiv5Yr;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F24A2606A337
-	for <linux-ide@vger.kernel.org>; Thu,  3 Dec 2026 12:47:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F24A2606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0C47606A322;
+	Thu,  3 Dec 2026 13:27:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tIORR64W
-Received: by mail-pg1-f172.google.com with SMTP id 41be03b00d2f7-cd6028ff33fso7380633a12.0
-        for <linux-ide@vger.kernel.org>; Thu, 03 Dec 2026 04:47:48 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796302068; x=1796906868; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=m4x9r7MLZ3P6K7CElqHLa2Izsc2ENLKUalb2ucyK22s=;
-        b=tIORR64Wdh63MydbpQGxbO9mRgKCSRZv+5AB1WPclv/yB3UNWvNIBHFly4ZMAnXcUQ
-         o0X4sugbYlQZKDGOsg+gV+mdlVuYmwMtDiOzzueGdVeh1gCVa5B5ohE3869mrkSHwsjQ
-         H6TLFTxq+CJZmbEWa8sNkUY5i45QQTPTdXDxnNItFfd5EzxdaoGBNRNaRTASMj5iRu0V
-         YnzDUg6S9+vpbiZSZeS7YPkMOt6SLXAQ0xjgmrw1N0x0Xujf3KRWJ4EKlhuWUH1AWheH
-         mfxNrIPpJ28yYuTtOC7dnQM991dahOIjAoRaGss3hNUIgOPQVMuWHaotR9T/1KnOihQ0
-         wLIw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796302068; x=1796906868;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=m4x9r7MLZ3P6K7CElqHLa2Izsc2ENLKUalb2ucyK22s=;
-        b=fwiP3jm+nFSj2feTFsu5cAs69guENFJp3AyEt/Og7AgxTKj7g9DFwV2N9rQh/0o8QC
-         V4v4Hnm6itTaqJ6w71Q3zDyoI/FL/u0ddO5xy/i26A8Ta6kRR8tn3TLOuZo0e/TlPPGN
-         LeKbmpWk1WC+nLxEIzU00/7MYVknryHdEPsAFb2DvWq1vruKBA7kL+R/RyHcrOc493WV
-         GjfukBRW9FTmtKhNPMC/Rh4dzoDhi0jF6IcpJDG1PoFGZyYWbuhSLr+PYikSBW76v/4b
-         FugEZeQEzmdil/vfXQOyqfOjJZRey3uxEMyXJnPG+IC0vhl6o8nW/cAcaUeYsFslaI91
-         nUzA==
-X-Forwarded-Encrypted: i=1; AL+hErEHsrm8vfROI8+eIk2tiNGvK/Gsedh3SC19gqMOmj9kg4F5Gvli3unLojORTFz2QF3tVW0MjvCTA/8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/Cyh2lsLT4ymvej5JEQP78o/XG00h3q9Hod38J0fK/1Wy6Te3T
-	2SVrg6BEKjCU255fyCoXtiRN+eKm4/h2MowoUvob0+1Swbn1y3mMS8mOesRGRABg
-X-Gm-Gg: AZFdTZf43doLaXH1wnpXfTJ6sHX97+v2HP3UaB9YQJrqwGNNvwhOaQgZPNGRsTPrQTh
-	3qucxmS9a7/6L7ReWxxN/kUr2RUNQcBTTBTun8YUc9QAeO/3TykyaXwBIrF0SISYYC3TTO4GAjS
-	Umjwlh7+crWLYiG/kKzXaf11j6BeLkpbwy5/nPkw0Zq9qgNzShbmOZB7dICjPyrgP50X0tN3UJZ
-	v5Rzxiwxg3FHwc+V7/HKYh57izn0+LWoS3EZhB9k/qDFcqyjn8yu0tnZuoRkcmuhtZ3BDabjEDu
-	9O1Q8gVd8hsp0gDGNJZy9+AymG3Frh7Ud0wdtUkt57D4QWRpDjdbKvKwTzWS8ZM3Uwr5lRtUy52
-	dOlQ78ruzzs34E0EtsbFlU9MSumdwef2EQ0+Y2YRHblVYhCkk+BN5N+LsIT9dtWOPlXe4dhyIhr
-	VV6C2UxPf85JkD+heDaImA7UUZjhXsOlHxTUEVEuSvj0A52QfT2VAv9Q7GxSwThwqYa3pcgSwje
-	x8RpZTcDTeEpNCK7AT09aGonijJqu2bc/6r2CTGkDQaeW2M8MWoiCnxChD3wXY+4XUe7HZVkGhi
-	EloATCZppPdsRP+d6nHj0waWEwI=
-X-Received: by 2002:a17:90b:5346:b0:3b0:9976:c1c6 with SMTP id 98e67ed59e1d1-3b41c9bbe00mr41221824a91.66.1796302068221;
-        Thu, 03 Dec 2026 04:47:48 -0800 (PST)
-Received: from localhost ([2001:19f0:8000:4ce8:5400:7ff:fe0e:e6b2])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-cde6cfebdbasm23853022a12.13.2026.12.03.04.47.47
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 04:47:47 -0800 (PST)
-Date: Thu, 3 Dec 2026 20:47:41 +0800
-From: Inochi Amaoto <inochiama@gmail.com>
-To: Niklas Cassel <cassel@kernel.org>, Hongxing Zhu <hongxing.zhu@nxp.com>
-Cc: Frank Li <frank.li@nxp.com>, Vladimir Oltean <vladimir.oltean@nxp.com>, 
-	Damien Le Moal <dlemoal@kernel.org>, "linux-ide@vger.kernel.org" <linux-ide@vger.kernel.org>, 
-	"imx@lists.linux.dev" <imx@lists.linux.dev>, Inochi Amaoto <inochiama@gmail.com>
-Subject: Re: [PATCH v6 8/8] ata: ahci_imx: Use bulk PHY APIs for calibration
- PHYs
-Message-ID: <axFk2I8qqzLxQXI6@inochi.infowork>
-References: <20261130063607.294823-1-inochiama@gmail.com>
- <20261130063607.294823-9-inochiama@gmail.com>
- <173fe224-6ec9-4f40-b63c-b2d88887901f@kernel.org>
- <aw0oMxRItHlSB_Da@inochi.infowork>
- <aw1a76ZPBh5EA8N2@ryzen>
- <GV2PR04MB1201951A2671E277C885BA5EF8C4D2@GV2PR04MB12019.eurprd04.prod.outlook.com>
- <axFjRdXuahpGEI3A@ryzen>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WStiv5Yr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 996AC1F000C1;
+	Thu,  3 Dec 2026 13:27:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796304473;
+	bh=V3rZ9xmOSsa6yLhanB5UTYHaBD/cF1qlGnKppDmAli4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=WStiv5YrkPPyLyNpHB2zVI9SGfALFzmN+63GyMJG1l9Y05ISGT+Au6uTN6EqQlzSF
+	 8D/719Z67Q5WHCU++WTLw4Cub8el+PODKTVtrPDFcS5MA+ndgWJUvDySvKKXLZYFeF
+	 WPUB+LfHzlqstbWKSCfFVFJ/CY0jpQ/tDgzQk7I1SYEZLn5vnCEKma26oYXoxV6iVD
+	 lOdPyo0s06BYLTM4LfU6YO2551Xc1JM84BcCZKewc8KtlzegsqLadyTfdac//hy62C
+	 yF4KpmFFFmVvrTc4GSmvtneSyIX16QH6MVTb4WfEozoB2KAStsUCxk3XcMffPumico
+	 8SwaDLxn0mP8w==
+Date: Thu, 3 Dec 2026 14:27:48 +0100
+From: Niklas Cassel <cassel@kernel.org>
+To: Weidong Wang <weidongw@illinois.edu>
+Cc: "pstanner@redhat.com" <pstanner@redhat.com>,
+	Damien Le Moal <dlemoal@kernel.org>, linux-ide@vger.kernel.org,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] ata: libata-core: Do not use pcim_enable_device() on PCI
+ resume
+Message-ID: <axFuVO4jACEk5HT3@ryzen>
+References: <022e98e0c153e1e306fd06bf9198c25f32645389.camel@redhat.com>
+ <20261201201504.1308278-1-weidongw@illinois.edu>
 X-Mailing-List: linux-ide@vger.kernel.org
 List-Id: <linux-ide.vger.kernel.org>
 List-Post: <mailto:linux-ide@vger.kernel.org>
@@ -106,36 +63,47 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <axFjRdXuahpGEI3A@ryzen>
+In-Reply-To: <20261201201504.1308278-1-weidongw@illinois.edu>
 
-On Thu, Dec 03, 2026 at 01:40:37PM +0100, Niklas Cassel wrote:
-> On Tue, Dec 01, 2026 at 07:02:06AM +0000, Hongxing Zhu wrote:
-> > > -----Original Message-----
-> > > From: Niklas Cassel <cassel@kernel.org>
-> > > Sent: Monday, November 30, 2026 7:16 PM
-> > > To: Frank Li <frank.li@nxp.com>; Vladimir Oltean <vladimir.oltean@nxp.com>;
-> > > Hongxing Zhu <hongxing.zhu@nxp.com>
-> > > Cc: Damien Le Moal <dlemoal@kernel.org>; linux-ide@vger.kernel.org;
-> > > imx@lists.linux.dev; Inochi Amaoto <inochiama@gmail.com>
-> > > Subject: Re: [PATCH v6 8/8] ata: ahci_imx: Use bulk PHY APIs for calibration
-> > > PHYs
-> 
-> (snip)
-> 
-> > > it would be nice if we could get a Tested-by from someone with HW.
-> > Hi Niklas:
-> > I run the tests on i.MX8QM MEK board based on v7.4-rc1 plus this patch-set.
-> > Tested-by: Richard Zhu <hongxing.zhu@nxp.com> on i.MX8QM MEK with v7.4-rc1
-> 
-> Thank you Richard!
-> 
-> Since we have confirmation that this does not break i.MX boards,
-> feel free to take this patch via the PHY tree, since it depends
-> on the bulk API addition:
-> 
-> Acked-by: Niklas Cassel <cassel@kernel.org>
+Hello Weidong,
 
-Thanks for the test and ack.
+On Tue, Dec 01, 2026 at 02:15:04PM -0600, Weidong Wang wrote:
+> On Mon, 2026-11-30 at 14:00 +0100, Philipp Stanner wrote:
+> 
+> Most of them suspend through ata_pci_device_suspend(), which disables
+> the device, so the enable on resume matches it. The exceptions are
+> drivers whose suspend leaves the device enabled: pata_cs5520,
+> pata_triflex, and the broken-suspend path of ata_piix. ata_piix already
+> skips ata_pci_device_do_resume() there and uses pci_reenable_device().
+> I missed pata_triflex (sashiko pointed it out); v2 will handle it the
+> same way as pata_cs5520.
+> 
+> > That change looks suspicious. I would expect it to be unnecessary if
+> > all that were changed in ATA were replacing the pcim_ functions with
+> > the pci_ ones.
+> 
+> pata_cs5520 does not disable the device on suspend, so any resume path
+> that calls pci_enable_device() raises the enable count without a
+> matching disable, whether probe used pcim_ or pci_. That is why its
+> resume must not go through ata_pci_device_do_resume().
+> 
+> Moving all of libata to the unmanaged API would touch the probe and
+> remove paths of every PCI ATA driver, so I kept the fix to the resume
+> path. Damien, Niklas, let me know if you would prefer that instead.
 
-Regards,
-Inochi
+Philipp is the author of f748a07a0b64 ("PCI: Remove legacy pcim_release()"),
+so I trust his judgement.
+
+But to me it makes sense to make libata consistent, either fully use the
+pci_* APIs or fully use the pcim_* APIs.
+
+Without looking at the patches, it is hard to know if it is more wise to
+convert everything to pci_* or to convert everything to pcim_*.
+
+(I assume that there was some weird corner case that caused someone to mix
+the APIs in the first place... So personally I would prefer the solution
+which untangles this mess with the most logical/beautiful end result.)
+
+
+Kind regards,
+Niklas
