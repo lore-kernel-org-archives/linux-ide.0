@@ -1,59 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796305715;
-	b=EmqiPlX5VScvdoMJ3KfGMp2VmmKXYJfO9Kwo+3FQEbJr+yoXTwFcqU/feglgu/fVPfNt
-	 4eXSPOkMVLxAqa7ZqZq7bxIWTp5bLlaMmgyApue6ZTbiv3L+lJFIGDdXP3jQPXFVpeXpo
-	 b2b6LLO4eQvnOX3rbbTtUnjrtdTpY1O+zRqc5zVpZ26vOqdMU6xC9A1xyVAnetCh1a+WV
-	 9KhZFJcl54HkbLddz3iZqfI4/swl6gLOlR/pzvuscMhJpiqfSYODuV5R0mBIKXa52F7RS
-	 OJEeKyrfHqoRlv7vTbNzT1hpbtucWd1vOoYjHm4IVQDOjFzhOCUVvi7jrNrTEoKWawg==
+	t=1796307111;
+	b=tAUq3nfdWilaQkOS1Eg2cTwS8fB/qXh3jImtF6bcYT4Xqbs/aeeqgOPfszPDTWkpGipK
+	 pr+x130AvdVPUhzgPL9pjwKf+BmpR3EPLC9PjjMWkR97daZm+nAxKVpC/hFYRTlKM6MFh
+	 Tj6oCq+V4RzcGsQ/IGTdoQAhVgN869QAueAuDz+KeuDPxcgbM4YBsJpR8T42mTQc0YhOp
+	 CRf2wDI+Q8rzT8o9P6zgWq+1Op+fpD6pODu3zXtarLiKGcLgORUGbc640UvRgYxeIxdVM
+	 b0Wih/F8gtze15FFwsGx9BN/lsmssbBtPw0gDpWuN3ktWy3/JT50E2DXV2v9bL25bVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796305715;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=yk7/As+vNqwBQHx3CEy+RLydaDB+CdoWPjr3A/Vm3DQ=;
-	b=QzVhFOSDTZtX5J7q5smjxPeVcwRDhl2cXyLZKyLy8W+siiF7B3Mg9kzsvjeBvDv1XQrY
-	 eFVoCoonWls5fGqSrevIYpPVHfdvMftdvcyzeqwuFFdJXisHgW1d03s5nFcmcEzsb059+
-	 X8HEAMfkZqVts5cttgYkAS5ikz1BjF8v3gPCTwpfIbs7TR3yxlgq+Ka3Mp5nJvaqmiqUc
-	 2WGoTwQEBZokNzZWD8hCYc6q3LiRxwm3jOdswGZVpot0vBU9LTuxI0lP4v/dfcH/nKWxK
-	 q133yvd0mB7bfiZ9M0PD9L8Z9tSCR4FvmI0mc1pIxjgOr3rQ6kICPy1KC6L/nJEBYOg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796307111;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:X-Developer-Signature:X-Developer-Key:
+	 Content-Transfer-Encoding;
+	bh=tE6Ccg9DdwjF0d9q6FBnvWL5eJ0uB9diUvS2zfPrMpc=;
+	b=fmZP1xKmoaaWecA4vqONYvyEFsxoOf3Dwmc7Mr7nTD9AWpH3syDyiLARXiyB8rCEbMvW
+	 lWGh47O46Ht8t7I72HbI6DNNvbEzOPQYRwZEkC71PPUs4UeK/yBIYkiI7iNg0bMYz+KU9
+	 UVgLtokW4ioNsDsq/RXHR6WE5XRVdrBXI9xwv8lY/lmH0dzTenshZlNPxDlblx0UWjSFb
+	 iQGkMLpDVVYvwMG0TBp3zJmIm/CGzwgqLly4Q7HH03G9bWw+vPPJ2JPLP0/LIp+6xfNg6
+	 I+pyHaRJaXUkMqXxcPOJtvTa/Vm3th57tMAvz4XWcbsxuIeo0No1wDXxRv41YXy8xVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eEaSUy6f;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VSYdJMkI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95D08606A322;
-	Thu,  3 Dec 2026 13:48:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 861F8606A322;
+	Thu,  3 Dec 2026 14:11:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eEaSUy6f
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C62421F00898;
-	Thu,  3 Dec 2026 13:48:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VSYdJMkI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 13CC51F00898;
+	Thu,  3 Dec 2026 14:11:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796305715;
-	bh=yk7/As+vNqwBQHx3CEy+RLydaDB+CdoWPjr3A/Vm3DQ=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=eEaSUy6fApA7LyyJs6i8C1zXQR5CBxy1yKs9/3FS7e1eVctZGULl1X/soj6j6Hcl2
-	 5mm1L7NQKiorGu1F2FpuHQAXIVZAKtJTttWCwxJ3F1AzHwLo5tlZFHCOiSCD8f+hpj
-	 NYQjueVkDBnAhB3SObaessFPAAH4ovI4omcYyJ5yUYd6CChhBTMOBJd1e6LK7NL6Nd
-	 RvlFMfPvX5u2K5PSgOliqVVZq4B0tCho7HgvVaMyh4Z+6ZIQyqJ2ofA6PpKYnEn5Nd
-	 4iPqs90eLwrUVaEvYEEZyBYhYTAZDrf9V4MPrlEgcPz6mnJbWVQY4TOfdWfjUe645M
-	 /CWI3UvFI8CyA==
-Date: Thu, 3 Dec 2026 14:48:31 +0100
+	s=k20260515; t=1796307111;
+	bh=tE6Ccg9DdwjF0d9q6FBnvWL5eJ0uB9diUvS2zfPrMpc=;
+	h=From:To:Cc:Subject:Date;
+	b=VSYdJMkI/mDgdxO+18pbiyyrxlhP5Q/TjCNL0rTJPYfDuU1jYwmhqvSHRE/V1+G89
+	 AltXHUeDzWZqIiNv+/DOWY5dg0cV/R2VLTBxr+PG2Et/WfxFjxu1MhUpz/BYWwaumV
+	 u1pcNcKEB+H2oaGQhgBYqS4+S/7ZGR8qB7PrAYIR9m4EJY5lGYXvE08yXZ6PPAW25N
+	 dyyPg/1wF+9C3WjWzKK0fH9uBW6ee5+25iCNgODF4iUhisNgc83qZ+IdYaCWqWGLxW
+	 fknVVYQnaOD07ZLyUaBWOaetlPzwSjHGSr3yCauTi+5vzgBmxREqVM0qux3w8l9kGf
+	 cC6XCTeuwRFjw==
 From: Niklas Cassel <cassel@kernel.org>
-To: Weidong Wang <weidongw@illinois.edu>
-Cc: "pstanner@redhat.com" <pstanner@redhat.com>,
-	Damien Le Moal <dlemoal@kernel.org>, linux-ide@vger.kernel.org,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH] ata: libata-core: Do not use pcim_enable_device() on PCI
- resume
-Message-ID: <axFzLxiaXfvAMAiK@ryzen>
-References: <022e98e0c153e1e306fd06bf9198c25f32645389.camel@redhat.com>
- <20261201201504.1308278-1-weidongw@illinois.edu>
- <axFuVO4jACEk5HT3@ryzen>
- <axFxCrHJjy2RELqR@ryzen>
+To: Damien Le Moal <dlemoal@kernel.org>,
+	Niklas Cassel <cassel@kernel.org>,
+	John Garry <john.garry@linux.dev>,
+	Johannes Thumshirn <johannes.thumshirn@wdc.com>,
+	"Martin K. Petersen" <mkp@kernel.org>,
+	Hannes Reinecke <hare@suse.de>
+Cc: keyborad hero <xiaoshifeng521@gmail.com>,
+	stable@vger.kernel.org,
+	Jens Axboe <axboe@kernel.dk>,
+	linux-ide@vger.kernel.org
+Subject: [PATCH] ata: libata-core: Quirk INTEL SSDSC2KB480G8 max_sectors
+Date: Thu,  3 Dec 2026 15:11:41 +0100
+Message-ID: <20261203141140.1480089-2-cassel@kernel.org>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-ide@vger.kernel.org
 List-Id: <linux-ide.vger.kernel.org>
 List-Post: <mailto:linux-ide@vger.kernel.org>
@@ -63,32 +64,61 @@ List-Unsubscribe: <mailto:linux-ide+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ide+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axFxCrHJjy2RELqR@ryzen>
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2266; i=cassel@kernel.org; h=from:subject; bh=XtLBWQWpUDk3FmHswRSN8147nymWL6LRAdOHZbnsJXM=; b=owGbwMvMwCV2MsVw8cxjvkWMp9WSGLIFK+b8uKtuLXna/CjzniNuCy6ylZmskYpL3Za0vV6+8 vLLmZIcHaUsDGJcDLJiiiy+P1z2F3e7TzmueMcGZg4rE8gQBi5OAZiIyjNGhk0XhAOVtkS2/rl/ eEbYvEPRFX2nGpnsDUru5HAc3td/exYjw+/nxqKe7LHdSX8Z56zdKL9t9e3VibeOPZ3WuOEmR0T Dd24A
+X-Developer-Key: i=cassel@kernel.org; a=openpgp; fpr=5ADE635C0E631CBBD5BE065A352FE6582ED9B5DA
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 03, 2026 at 02:39:26PM +0100, Niklas Cassel wrote:
-> On Thu, Dec 03, 2026 at 02:27:53PM +0100, Niklas Cassel wrote:
-> > 
-> > But to me it makes sense to make libata consistent, either fully use the
-> > pci_* APIs or fully use the pcim_* APIs.
-> > 
-> > Without looking at the patches, it is hard to know if it is more wise to
-> > convert everything to pci_* or to convert everything to pcim_*.
-> > 
-> > (I assume that there was some weird corner case that caused someone to mix
-> > the APIs in the first place... So personally I would prefer the solution
-> > which untangles this mess with the most logical/beautiful end result.)
-> 
-> Untangling a mix of APIs because of some weird corner case, sounds like a
-> perfect job for an LLM, since they are good at finding the weird corner
-> cases by being able to follow the call chain of all the libata drivers.
+Commit 9b8b84879d4a ("block: Increase BLK_DEF_MAX_SECTORS_CAP") increased
+the default max_sectors_kb from 1280 KiB to 4096 KiB.
 
-See e.g.:
-https://lore.kernel.org/linux-ide/20261201-s2p-d104-v1-1-df4a9ef2b79d@mbzuai.ac.ae/
+INTEL SSDSC2KB480G8 with FW rev XCV10120 times out when sending I/Os of
+size 4096 KiB:
 
-which seemed to look at pata_macio only.
+  ata1.00: exception Emask 0x0 SAct 0x7fdcf806 SErr 0x0 action 0x6 frozen
+  ata1.00: failed command: READ FPDMA QUEUED
+  ata1.00: cmd 60/00:08:00:70:5c/20:00:01:00:00/40 tag 1 ncq dma 4194304 in
+           res ... Emask 0x4 (timeout)
+  ata1: hard resetting link
 
+INTEL SSDSC2KG480G8 with the same FW rev has the same problem, and is
+already quirked with ATA_QUIRK_MAX_SEC, with value 8191 (sectors).
 
-Kind regards,
-Niklas
+Instead of adding new entries, extend the existing SSDSC2KG480G8 entries
+to also match the SSDSC2KB480G8. The SSDSC2KB480G8 keeps
+ATA_QUIRK_ZERO_AFTER_TRIM, which it previously got from the "INTEL*SSD*"
+entry.
+
+Reported-by: keyborad hero <xiaoshifeng521@gmail.com>
+Closes: https://lore.kernel.org/linux-ide/CA+Yw5V+C-Ok0OHWV-9AfbSf+EejH54Z=0aSQgmmcGKjie5KM6w@mail.gmail.com/
+Fixes: 9b8b84879d4a ("block: Increase BLK_DEF_MAX_SECTORS_CAP")
+Cc: stable@vger.kernel.org
+Signed-off-by: Niklas Cassel <cassel@kernel.org>
+---
+ drivers/ata/libata-core.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/ata/libata-core.c b/drivers/ata/libata-core.c
+index d234c83e0463..cf574da88c7d 100644
+--- a/drivers/ata/libata-core.c
++++ b/drivers/ata/libata-core.c
+@@ -4203,7 +4203,7 @@ static const struct ata_dev_quirk_value __ata_dev_max_sec_quirks[] = {
+ 	{ "LITEON CX1-JB*-HP",		NULL,		1024 },
+ 	{ "LITEON EP1-*",		NULL,		1024 },
+ 	{ "DELLBOSS VD",		"MV.R00-0",	8191 },
+-	{ "INTEL SSDSC2KG480G8",	"XCV10120",	8191 },
++	{ "INTEL SSDSC2K[BG]480G8",	"XCV10120",	8191 },
+ 	{ "INTEL SSDSCKKB240G8",	"XC311102",	8191 },
+ 	{ },
+ };
+@@ -4472,7 +4472,7 @@ static const struct ata_dev_quirks_entry __ata_dev_quirks[] = {
+ 
+ 	{ "Micron*",			NULL,	ATA_QUIRK_ZERO_AFTER_TRIM },
+ 	{ "Crucial*",			NULL,	ATA_QUIRK_ZERO_AFTER_TRIM },
+-	{ "INTEL SSDSC2KG480G8", "XCV10120",	ATA_QUIRK_ZERO_AFTER_TRIM |
++	{ "INTEL SSDSC2K[BG]480G8", "XCV10120",	ATA_QUIRK_ZERO_AFTER_TRIM |
+ 						ATA_QUIRK_MAX_SEC },
+ 	{ "INTEL*SSDSC2CT*",		NULL,	ATA_QUIRK_ZERO_AFTER_TRIM |
+ 						ATA_QUIRK_NO_FUA },
+-- 
+2.56.1
+
