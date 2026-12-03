@@ -1,51 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796307344;
-	b=u2ulnD49MF5/svzb8pnKjfFjXsGNg5cvFQpHMHUlp/CWhI1mThgFM0gIHN++kGzMTx8Y
-	 0mRblSL/TRFsbxGNMkSucbnY5I2OEYiOhy7rJnQjVsOHIOvvqkBCB0Y+NsFt3d0oAwjC6
-	 YQXvIaHs+4l47xI1lkbPmPiQWlS2+1TRanJVwYa1rQ5zLfcFCnDaTFTsaT8YEEapXR5su
-	 h4IOfXfRvZ92QXtZT9fT7tCaMRY9fyTHU37XbwoT7QA5vPjkSGVaVkQFFJm7HAlkkDwSD
-	 SUEsS3Ic/SSCR5zYplEEeCmJ/KU574zN9X1mnFBAHn00tStrj90+NYUQu4P5UAKzUFg==
+	t=1796313612;
+	b=x5UP4JHqjfUlh4mV8R7KsdN/8zfIHzbuuqCSHAHn1ihnt6nNmJu0iG4fRK8gKetnWwZ/
+	 ujxp2l1w3A75avWMCPnW40FrXaRtMvUn4SsNgzRX0H5ydTBWLP8bRC5Hw011jiGxBtAik
+	 5y8QbpxSeGLwUVx+DNY3PQffPDlzTrQQwrId0GIbLeTczLZ+tI30ZhIpC6/AdOedD1TV6
+	 woQjcgehG1S0nDqeNH+0dm0ZuQ2iBSaDhFY9rIgQYe2QlQudTt+F6xARbhrpjGCXQ4Rfl
+	 FqLdspdhuQdcc3iJUuq6UTgtwQujeeaf7IV5MAqQhVU5yQqfQ5Crrj+oMJUyb00Hf6A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796307344;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796313612;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=UFc7fzde+kZACins5qSyhdVmmFxbZBHOmWeEKcnQxuE=;
-	b=amnmuAqaQ/5CrctZd7ZJWIW760I7OGTuidvcEB1zbrLQfdyA/8DAldNjAQI8QSEVtprV
-	 0JyYpmcj+EUMXv0cX2PQCg6C+aR68MZa0vqhfMETvVv+bNlsf5mP/26BRBSU82ZjQFVPK
-	 NKLoLfB/IgUQ/kX8p2J2mPdn5EZy42a7Leb8DgYXoYvbjbUfzCl1qL24vXTwsX1sQqtqv
-	 AoJ+trwVaWB1/WGx/AarC0DEmv9gqYGNyG3KR4oVmVDFCSSC38K7J6GIHCXcaofsil1FB
-	 Qg6OowI3EYzgDCdu8hsIZM62+whxYYBNvRMRlijdm4+yQe7LOFr6Ax2PYDkSE7bEuIA==
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=LEZ4Gk6+MTMVkPlk0atZ9ZFFcSGG57HqUuwzGdwYTLM=;
+	b=zGf4wNJKC0SKbft4PXD76JMsWZMZ26qajxfT9dTjwr99H3PyvzxM0kQ9/dMjouClJ/fr
+	 NMxE8Ac2x3sq0z+zEyFL6DYKrNjcB5AkY4/BAyvChk1KttpJSjaINMuzNP1xSsSqPl51O
+	 +ZRVvFb8DIVHb5BQSMljGD3M+ZlGxP6O9w8LhfJUsvs5Ed/ER6PeB3oSV5/IhNDrHOMEn
+	 HuF/edtcG++asiWUBGc3TdQpXhhLzYbHVNI4lQ7GHgjJp0MkpQ1MNeG2heb/yFR40Yc8b
+	 pWV2ikTcDxERUSG81BUE9xMqAehFUfM7qB4HDlGpG/4G7O5Wu7LNMlj/gOVbRX21Smg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IeICfbz9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZiLbNbN9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED298606A322
-	for <linux-ide@vger.kernel.org>; Thu,  3 Dec 2026 14:15:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23954606A322;
+	Thu,  3 Dec 2026 16:00:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IeICfbz9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F31501F00893;
-	Thu,  3 Dec 2026 14:15:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZiLbNbN9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 488841F00898;
+	Thu,  3 Dec 2026 16:00:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796307343;
-	bh=UFc7fzde+kZACins5qSyhdVmmFxbZBHOmWeEKcnQxuE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=IeICfbz90uhKY7GT1RSstNQkuNFwo8Bs67wS98taMdm/bDh9wXgmMu06TR4GQhw5c
-	 eQbvFrlpGvru92fhyT8M4f+xpM32URqQVvZolivBvl53NtxfySh04uWdQzxDdV4T6i
-	 xn4se6qosCyYJU4My9NgbSiDfJbnOMpuEzSbunBVlRZHKGGjZYCh9Tn+xWfI+xTRly
-	 DDCXKg7cJqaNr/XbnQDS+8gsk1NOfbZx397ALaVDZKgLG1TfDfmrKSrPIgAqAVfGIw
-	 W66AycrYRVNlVx8mu+RayIQkcJ2E6wIPu9lDokUEgVS39o0/Xq+9a8uEbRsDvYai72
-	 Bqy3K+yrEYe6A==
-Date: Thu, 3 Dec 2026 15:15:40 +0100
-From: Niklas Cassel <cassel@kernel.org>
-To: keyborad hero <xiaoshifeng521@gmail.com>
-Cc: linux-ide@vger.kernel.org, 1120831@bugs.debian.org
-Subject: Re: ata: SSDSC2KB480G8 (XCV10120) also hits the 4 MiB timeout
-Message-ID: <axF5jKBClWniF7dB@ryzen>
-References: <CA+Yw5V+C-Ok0OHWV-9AfbSf+EejH54Z=0aSQgmmcGKjie5KM6w@mail.gmail.com>
+	s=k20260515; t=1796313611;
+	bh=LEZ4Gk6+MTMVkPlk0atZ9ZFFcSGG57HqUuwzGdwYTLM=;
+	h=Date:From:To:Cc:Subject:In-Reply-To;
+	b=ZiLbNbN9CeRZwYoo5PRPwVvLN62rvcNMGxbs7QBXcCwXIEnWlfU8S6pFpGdW3TNTH
+	 7maYzs8F2ijNOVonMfb9HfqyCjV4X/VMRH9+LZkOud2361Mc1J4uZlsaxiGFojAApQ
+	 zW6NDHKRajQN4MOxYLHLfku3n0ThnfDjX45FR/BezeICiiuSwOx8M29mbiYcKHCRQ0
+	 8L8eAPlbxsDhBE7gQn+F1MLz4/W6/0kUwfULzs1On6uCP6j4EcgZdpXgR+edyNvixQ
+	 neqLbWi8Qp0h5wwAo5Z5QYBl39C54v1v836eAtF6zWpj9Mb5qXuMwXllTBbkZgInVh
+	 /j8meYMO9KhRw==
+Date: Thu, 3 Dec 2026 10:00:10 -0600
+From: Bjorn Helgaas <helgaas@kernel.org>
+To: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+Cc: Damien Le Moal <dlemoal@kernel.org>, Niklas Cassel <cassel@kernel.org>,
+	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Philipp Stanner <phasta@kernel.org>, linux-ide@vger.kernel.org,
+	linux-kernel@vger.kernel.org, Weidong Wang <weidongw@illinois.edu>,
+	linux-pci@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
+	Vaibhav Gupta <vaibhavgupta40@gmail.com>
+Subject: Re: [PATCH] ata: pata_macio: Do not disable the PCI device on suspend
+Message-ID: <20261203160010.GA809615@bhelgaas>
 X-Mailing-List: linux-ide@vger.kernel.org
 List-Id: <linux-ide.vger.kernel.org>
 List-Post: <mailto:linux-ide@vger.kernel.org>
@@ -57,63 +62,89 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <CA+Yw5V+C-Ok0OHWV-9AfbSf+EejH54Z=0aSQgmmcGKjie5KM6w@mail.gmail.com>
+In-Reply-To: <20261201-s2p-d104-v1-1-df4a9ef2b79d@mbzuai.ac.ae>
 
-Hello XZY,
+[+cc Vaibhav]
 
-On Thu, Dec 03, 2026 at 07:02:19PM +0800, keyborad hero wrote:
-> (Replying outside the thread; original patch:
->  https://lore.kernel.org/all/a293512b-dac6-46d8-b9fc-6dd6433816a2@kernel.org/)
+On Tue, Dec 01, 2026 at 11:17:11PM +0400, Arina Kharlamova wrote:
+> pata_macio_suspend() disables the PCI device with pci_disable_device(),
+> and pata_macio_reset_hw() enables it again on resume with
+> pcim_enable_device(). Since commit f748a07a0b64 ("PCI: Remove legacy
+> pcim_release()") every pcim_enable_device() call adds a
+> pcim_disable_device() devres action, so each suspend and resume leaves
+> one more action behind. On unbind they all run, and every one after
+> the first warns about disabling an already disabled device.
 > 
-> Hi Niklas,
+> The device is enabled with pcim_enable_device() in probe and stays
+> managed until unbind, so the driver should not disable and enable it by
+> hand. On suspend, clear only the bus master bit, which is all that
+> pci_disable_device() did on this hardware, and set it again on resume
+> without enabling the device.
 > 
-> The -KG/XCV10120 max_sectors quirk looks incomplete: the 2.5" part with the
-> same firmware fails identically.
+> Fixes: f748a07a0b64 ("PCI: Remove legacy pcim_release()")
+> Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+> ---
+> I found this while checking the other drivers that call
+> pcim_enable_device() again on resume, after the discussion of the t7xx
+> fix:
+> https://lore.kernel.org/all/20261201-s2p-d64-v1-1-c9147b2eedb0@mbzuai.ac.ae/
 > 
->   model      INTEL SSDSC2KB480G8   (2.5" SATA, not the M.2 -KG SKU)
->   firmware   XCV10120
->   host       Intel 9 Series PCH AHCI (Z97), 6.17.13, iommu=pt
->   link       6.0 Gbps, SError clean, CRC_Error_Count stable at 4
+> Weidong Wang's patch for ata_pci_device_do_resume() fixes the same
+> problem in libata core by switching resume to pci_enable_device():
+> https://lore.kernel.org/all/20261128-kbug-l080-v1-1-90f7309990ea@illinois.edu/
+> Philipp replied there that a driver should either use only pcim_ and
+> never undo it, or use only the pci_ functions. This patch takes the
+> first way, so the device is no longer disabled on suspend.
 > 
-> Symptom, right after the 1280 -> 4096 KiB default bump:
+> With the help of an AI coding assistant (Claude); I reviewed the
+> analysis and the fix. Not triggered at runtime. Compile-tested only
+> (powerpc pmac32_defconfig), not tested on hardware.
+> ---
+>  drivers/ata/pata_macio.c | 12 ++----------
+>  1 file changed, 2 insertions(+), 10 deletions(-)
 > 
->   ata1.00: exception Emask 0x0 SAct 0x7fdcf806 SErr 0x0 action 0x6 frozen
->   ata1.00: failed command: READ FPDMA QUEUED
->   ata1.00: cmd 60/00:08:00:70:5c/20:00:01:00:00/40 tag 1 ncq dma 4194304 in
->                     res ... Emask 0x4 (timeout)
->   ata1: hard resetting link
-> 
-> Four resets per boot, ~2 min of unresponsive userspace (udev settle blocks
-> ifupdown2-pre, box comes up without a bridge).
-> 
-> Drive error log is empty and CRC does not move, so the command is accepted
-> and then never completes in firmware -- not a transport problem.
-> 
-> Deterministic repro, read-only against the root disk, 16x
-> `dd bs=4M iflag=direct`, 32 iterations each:
-> 
->   max_sectors_kb=4096  -> 127 s, 75 timeout events
->   max_sectors_kb=2047  -> 4.5 s, 0 events
->   sequential throughput 383 vs 388 MB/s, i.e. the cap is free
-> 
-> Consistent with the same 8191-sector boundary; 8192 sectors is enough to
-> wedge it. 2047 KiB has been clean in production since.
-> 
-> If you agree, the table entry would be:
-> 
->   { "INTEL SSDSC2KB480G8", "XCV10120", 8191 },
->   ATA_QUIRK_MAX_SEC
-> 
-> A udev rule pinning queue/max_sectors_kb=2047 is the current stopgap.
-> 
-> Thanks,
-> XZY
+> diff --git a/drivers/ata/pata_macio.c b/drivers/ata/pata_macio.c
+> index a11a1eae2ae8..ba946a4116c3 100644
+> --- a/drivers/ata/pata_macio.c
+> +++ b/drivers/ata/pata_macio.c
+> @@ -788,16 +788,8 @@ static void pata_macio_reset_hw(struct pata_macio_priv *priv, int resume)
+>  
+>  	/* If resuming a PCI device, restore the config space here */
+>  	if (priv->pdev && resume) {
+> -		int rc;
+> -
+>  		pci_restore_state(priv->pdev);
+> -		rc = pcim_enable_device(priv->pdev);
+> -		if (rc)
+> -			dev_err(&priv->pdev->dev,
+> -				"Failed to enable device after resume (%d)\n",
+> -				rc);
+> -		else
+> -			pci_set_master(priv->pdev);
+> +		pci_set_master(priv->pdev);
+>  	}
+>  
+>  	/* On Kauai, initialize the FCR. We don't perform a reset, doesn't really
+> @@ -898,7 +890,7 @@ static int pata_macio_do_suspend(struct pata_macio_priv *priv, pm_message_t mesg
+>  	 */
+>  	if (priv->pdev) {
+>  		pci_save_state(priv->pdev);
+> -		pci_disable_device(priv->pdev);
+> +		pci_clear_master(priv->pdev);
+>  	}
+>  
+>  	/* Disable the bus on older machines and the cell on kauai */
 
-Please test:
-https://lore.kernel.org/linux-ide/20261203141140.1480089-2-cassel@kernel.org/
+This driver uses legacy PCI power management, i.e.,
+pci_driver.suspend() and .resume().  If converted to generic power
+management (pci_driver.driver.pm hooks), it probably wouldn't need any
+of the pci_save_state() and related gunk because the PCI core would
+take care of it.
 
-And reply with your Tested-by: tag if it solves your problem.
+For example:
 
+  d5376026f926 ("gpio: bt8xx: use generic power management")
+  892bb0740b02 ("firewire: ohci: use generic power management")
+  0aeddbd0cb07 ("via-agp: convert to generic power management")
 
-Kind regards,
-Niklas
+Bjorn
