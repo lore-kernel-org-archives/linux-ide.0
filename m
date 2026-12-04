@@ -1,98 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.138
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796411207;
-	b=P/37wXYi+RzYO2S3BWMIHbGTUbWdeR2eSPq9ZlW8rHDCT0gXeDEIga69idf95qovv+VA
-	 YMnXu5XZ1/FwZVp1lEZmg0/Hv88ulcCfF8Rr36rE71Tz+leP4jed1ZI6bOWOvNlQBMWCx
-	 laHv7YKIE82ns5jENSZMV9Wp1PNXsSp8E7DgW8kRf6EbXkrmUg0JhfU3+SJbdS5rmk7o7
-	 IxgukoUNlfizxLw8k+taYbOxd9ufL3/V6It830qb8PkJ/gmcl5twlRJveaFI63bp9AHSM
-	 Na3QuWrJ2Ablk/sSsaYoHOwFD+xw/S+DrZtnJLytN2LVyvQKpaQO/y4tHmkUAXNXMEg==
+	t=1796418575;
+	b=UVsgsXpArpzALS2I1c5xpNwyCvQkxC8Y1UUkeTrO+Ly8Whm2WSlUO6HZ7aWQOIThf+rL
+	 L7ylff6U5Rs1usdyRGACnj7xDXsI1d/o2aSZZMnaKCJQt7HtCT37gwVdSexCtVbXSQYH+
+	 pgf4Fhv1PdfFTlSWVQasesKMOlSsgiruj+2umRsn+xNfHyrBQeLrJ5YHdkeych1VL1Oa6
+	 nJHbaYIAujDxXVU/h7jV3Bk1OstOKZZ0rv10bO2WTSN2ssvpoePu35Tx1XZAU+3RemZlY
+	 W0IOeg38g4IV7O7HHtjhvo+XZjvMM5frkVKzoUBUsPun3g3M1cyFW1eNJ8bg9ThITiA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796411207;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=UAC0/P7uJLwbh8/pJIyvKOB8QBEyof6Z7m7K+NaeOVo=;
-	b=vJoiEv78Fl7//cw4qIt7m6rnWjyvF31Yjoaf7fMkMUeSnZP0xbpIMPPS4BvwCZI/nvo4
-	 fk+6tAI3mvVRJJfkIw8/wVbANKObmQzbUuCeekDAAeNjLKJXzesLlkwjq4SRagx0WLtwD
-	 E6ffwY3GCibCvdnEqqOObq/eGFK8etXbjwq7xMbxftT9l6806Ga2YwOHMG8kNNLp9lP5n
-	 cfTTK7Qo9n22vtHsPsFCmf2M2sFotluV8UJ73+uoVDy2O08zYTq+Hen/HH3U6TVASbtPe
-	 vyLdJoKQjcBEMfZQOgs7ThSC6SGNh/VHd2RDBeOcbk3CBm/ZeWdnD8z41ltJAUy6ybA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796418575;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=K/SOvWw7vvmx9sMGOYtQBiU2fIzA1El9vB1zh831JvY=;
+	b=VhQoC/kgKzWssdGDzr7geELh6urgSsXRokf+6X7NCoRfhluXD3G+IPhaGtDB+3XFgLJG
+	 CIw+ynR3X2Dp+7UqUOBdRu8bHvjnWtT7BiJnXCksQY7NtlAySzn896kYAqgvtbA9QvKmU
+	 qbX+6HdqbEmhFD1vD1JulSjPY0bwj5JyBGW9QxDNrezdFq7+esdETtzTVmC3gp3X0w+CY
+	 lU1Q0q0Zy5MAu9iXpCgFNd+VWmv8FvsZp+KqsMxrTDAALLmyqlJuc4SjNkw0o2UF2/uZ3
+	 3XqWI6UVvkENwFjT2eboFvRyAP48wvfYuC+/vKZS1QjONIxCI1lMERH+YkZ9kDJ8csA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
+	dmarc=fail header.from=illinois.edu;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ztbAeFGk;
-	arc=none smtp.remote-ip=209.85.221.53
-Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
+	arc=none smtp.remote-ip=74.125.231.138
+Received: from mail-oo2-f10.google.com (mail-oo2-f10.google.com [74.125.231.138])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E46D606A32D
-	for <linux-ide@vger.kernel.org>; Fri,  4 Dec 2026 19:06:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E46D606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01FBD606A334
+	for <linux-ide@vger.kernel.org>; Fri,  4 Dec 2026 21:09:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01FBD606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=illinois.edu
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ztbAeFGk
-Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-48dfc0421d9so1117484f8f.1
-        for <linux-ide@vger.kernel.org>; Fri, 04 Dec 2026 11:06:47 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796411206; x=1797016006; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=UAC0/P7uJLwbh8/pJIyvKOB8QBEyof6Z7m7K+NaeOVo=;
-        b=ztbAeFGknF9gtY3DiQADsxsk1oigOoql0oSRhnkZkmQ4yPRGXc6dbj0EMakUG9NAt7
-         qdAQoobDiNViF1petWn1MUCt3lL4vQDBYi+PuzxlMiMKXDmLPMaZXCy5B+CwgnAP2RWd
-         bJfh56jzBQOHG9SIG4B6whg5akrW6f/u24rVe2+xZk9R+P38SSeR0HzYLk2PIvQGjRc0
-         SGBmBRs1x68IlzNOsgrAXi5uZJR1yjGdAH26lPWJiLIXa46DJzDWfIldTOp4v/0bQUIQ
-         5Fu21ORQOJENNDyiauss/nKCBT6h4oMnR5Mf7gJzxjscSh3hTh6wMAClezzGOGQjAFO1
-         y3pQ==
+Received: by mail-oo2-f10.google.com with SMTP id 46e09a7af769-862aa241d77so580914a34.0
+        for <linux-ide@vger.kernel.org>; Fri, 04 Dec 2026 13:09:34 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796411206; x=1797016006;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
+        d=1e100.net; s=20260707; t=1796418574; x=1797023374;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=UAC0/P7uJLwbh8/pJIyvKOB8QBEyof6Z7m7K+NaeOVo=;
-        b=IOjneuQNVYghk+LnAISH0Pg0jaK0SbqlFw5H48hGFzFnB8lLEE0DS3UJGyBGbqPSC/
-         QYMgbaSDOj21c/wJDdZF6MIjiIkyNUiYMvZMJ+eRrTSzbQysgmyh87XP3N7wGVNsAaLV
-         4WaWZ3k3UzBsCporbB0M/FnDTkVoovxFl8F7XMe8QZcLkrbTh//BDEBntlGfgH2JZuxL
-         mwJUtJgbeVjHG99COsL+t1LujnEocKH+2dKHDGyMqgSG2ysPy1sWhYmVWj0GP8g208nD
-         5/tFTCMUCHdsappd5j4jvltYq/R8iFsh/rfijX9OQC5UP+LF0jA9DveUBFd7RAuA3UFO
-         E7Mw==
-X-Forwarded-Encrypted: i=1; AL+hErF01efFyM3XHt23d+1B95y5Oc4Zi8oTZQXYmwbeMlOZuYGmIfCkP15Sv2LIewC9rXY3CpJslCGjn40=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFYU3qRkE1Ysq+HUTEMx91RZ0zgdx+d2fBxCsb8fJZl0MUo3vjH
-	s7mRd0hQEpXblp7eE4P68WqO2NJfeRlRsBapCA8jI5MId1yCBTPq5y5p
-X-Gm-Gg: AZFdTZfNJxUNMc3u05VvPM0hnsrwde2NQrXlQ+VdzOfU8JaTAuqKer1Ba4R5Pd8ZNgB
-	smhpuSgmFI/1mtiMTJksz/GIg/HV3uw7NiTgGZYGrsWm+qnSGj/4l3CcRJrAGWAmzJEKdCgKJ96
-	bBK5+E/3dWzYiaJ+9admVg0QP/2AzksM7wzXbk3EMjDhc2yVbn5iXW2j3O1UIkHKi/6oX8jj8eo
-	Mnt+sNccsE1ChA7lKrEXCaoZ+x0jwOfBuTSv5uJfcwjsY8X01Xz8tcG55GurKpHmqVLofA8ihPY
-	kA3b8zpMjV3aXqZDxXlTQU00TswAC/caC/4A6ZLQVUiP08aFs0F1CrtKkF3tYPNo68rJL1DvGI+
-	J55Ig+35vEzDArtuMfFn4Zn0Xu/vyL99QjBBAD/xLc9YKKNATEdst6x4j9uTvgBJozRhuCbxVat
-	IAWEGcSgmJawtztCWFwKy/mEnJ+eDNKqf1M0ebPJ8X7YMrgN7ARQGkwgxpQovWaRfnf5HtsP4WK
-	NqwOmthDkRhzeFu/7vkZafRJK/Wie/iY3HViVSNt0uEMy7T5o0eerMAZ2PQVwhssGGxd/HRP14L
-	CciEtn5RIafgIZJa0nC7u4MdArSXff7x4MbVARfbu9I7pVkkygDDIW2bqcLc1D7EzciWEg==
-X-Received: by 2002:a05:6000:2085:b0:4ae:e824:1fa8 with SMTP id ffacd0b85a97d-4d1e8db7b23mr6180472f8f.9.1796411205637;
-        Fri, 04 Dec 2026 11:06:45 -0800 (PST)
-Received: from gmail.com (mob-194-230-144-43.cgn.sunrise.net. [194.230.144.43])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d174d08d42sm6352196f8f.55.2026.12.04.11.06.44
+        bh=K/SOvWw7vvmx9sMGOYtQBiU2fIzA1El9vB1zh831JvY=;
+        b=QrVDv/JcqwiggaDGoI5jz5UjDLtmDYllcW9kLGWiAOalnYKCFVDzMgkzCoevb8mBDJ
+         EKTQUYVjvplYaPzonZz/ftwoErP8mSBiyOmT+Di5SQZaMwGVKgOnUe4HiFqwBZmpUu5Z
+         N5NgyYa2Yy1jvK+agj6HosRtmKgmvQAPo5xKh6fIf5ccXkvepY0lkQfWMyu18BALUD9/
+         BRfVX3c0bDEQDKi75RfYsFoTlyCoiMfMc8kwiLJkyg4c3Aew6COhEdqxespnRontbG29
+         f21JmE3RpTHLufrW2+3U+HeAVK/APsJ/pV0b3G6hciGFWCBkqR41cOEhn1nsyBFJ4dqN
+         /e+g==
+X-Forwarded-Encrypted: i=1; AL+hErGUcr15q6jS1NbCt5M5M4qz6zJZt+bnl3Q+EzDr5RyDbfVmmZKCND78E5BtNk8EQW1IS3BPw94+BlE=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/D/RO/kpaUV522/vClYOTQUTCBhVSlQw9TmhQv7E5kUBNvREqo
+	t44yMRijYfYnGJord3FfCAsV1mC/CSMMrn/LW2su+cKmPQhLBf0SqKK2
+X-Gm-Gg: AZFdTZfHanAQuzKW5AZsYUNCc2SCwgmbvCaN2xfdYa8Jcq8x28fSrPubvfjyyeXq923
+	Wv/4Ksvp183vCdRSZqwSM1FU+YD0LNvhfjbZLF//BNER/gyastqKWXb31m5NKhUfY5WZszh2wqZ
+	utgcw/P1F/Vt8ycVNTq8b7cBBPDIbVGRL0YKRmBe4CEm8KzM3Ad9AdWSsbZeXlPx5qR6sQjHH4d
+	Vo4ym6lBiW0Znr1klZa3XuG1mhnIKFhM4vdjmB9o/xrjZ6nSY74P/qXxOPDeFJYeRShJHCIrjLN
+	5pZgPjP/wsGvUT3ynfTShfdPiwpdXyug4bM5qj1lU05rL5VgnF+omiIu09XQsVq1z8EL1EZRpFf
+	ESIJTxMakZ6hgfF2wvB7C4zAbx7Hb2Ni5JFyqwP2PhAZtT5zQJkzu3KF0rBO19PHhg9KA6NUvJi
+	+qnC2Cbfbc/eFxjtf07k9nCX/oDqNkT+h7v7aAv68nP6NCe85Ovw+fwn46eI8Qwc6UWKGWHyJwx
+	yxbx2SA68KctfUPy6yz4ckI/kTu6btFPf0rLvxJ0kEcnqcNVSkM54jsE7B1hEcnrTi+4bjUMxKn
+	aMQFCxcm3RhD+RRdcI4n6c0U
+X-Received: by 2002:a05:6820:1c87:b0:71a:ff0f:27d3 with SMTP id 006d021491bc7-71bf20938a5mr2701730eaf.68.1796418573958;
+        Fri, 04 Dec 2026 13:09:33 -0800 (PST)
+Received: from ise-boba ([2620:0:e00:550a:b777:13a9:cdaf:56a])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863f8331d0csm2940475a34.21.2026.12.04.13.09.33
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 11:06:45 -0800 (PST)
-Date: Fri, 4 Dec 2026 20:06:43 +0100
-From: Vaibhav Gupta <vaibhavgupta40@gmail.com>
-To: Weidong Wang <weidongw@illinois.edu>
-Cc: Bjorn Helgaas <helgaas@kernel.org>, Damien Le Moal <dlemoal@kernel.org>,
-	Niklas Cassel <cassel@kernel.org>, linux-ide@vger.kernel.org,
+        Fri, 04 Dec 2026 13:09:33 -0800 (PST)
+From: Weidong Wang <weidongw@illinois.edu>
+To: Vaibhav Gupta <vaibhavgupta40@gmail.com>
+Cc: Bjorn Helgaas <helgaas@kernel.org>,
+	Damien Le Moal <dlemoal@kernel.org>,
+	Niklas Cassel <cassel@kernel.org>,
+	linux-ide@vger.kernel.org,
 	Philipp Stanner <pstanner@redhat.com>,
 	Bjorn Helgaas <bhelgaas@google.com>,
-	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH] ata: libata-core: Do not use pcim_enable_device() on PCI
- resume
-Message-ID: <axMPQyzeo9g6LTfE@gmail.com>
-References: <20261203161435.GA814283@bhelgaas>
- <20261203163655.312310-1-weidongw@illinois.edu>
+	=?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] ata: libata-core: Do not use pcim_enable_device() on PCI resume
+Date: Fri,  4 Dec 2026 15:09:29 -0600
+Message-ID: <20261204210929.1556916-1-weidongw@illinois.edu>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <axMPQyzeo9g6LTfE@gmail.com>
+References: <axMPQyzeo9g6LTfE@gmail.com>
 X-Mailing-List: linux-ide@vger.kernel.org
 List-Id: <linux-ide.vger.kernel.org>
 List-Post: <mailto:linux-ide@vger.kernel.org>
@@ -102,31 +90,16 @@ List-Unsubscribe: <mailto:linux-ide+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ide+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261203163655.312310-1-weidongw@illinois.edu>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 03, 2026 at 10:36:55AM -0600, Weidong Wang wrote:
-> On Thu, Dec 03, 2026 at 10:14:35AM -0600, Bjorn Helgaas wrote:
-> > I think a better fix would be to remove ata_pci_device_do_resume() and
-> > a lot of the related PCI power management completely.  Most of that
-> > should be done by the PCI core itself, without involving the drivers.
-> 
-> Thanks Bjorn, and thanks Niklas for the offer to help. Moving libata
-> to generic power management sounds like the better fix. It touches
-> most of the PCI ATA drivers, and without PATA hardware to test on I
-> don't think I can do it justice, so I'll leave it to someone who can
-> test it rather than send a v2 of this one.
-> 
-> Weidong
+On Fri, Dec 04, 2026 at 08:06:43PM +0100, Vaibhav Gupta wrote:
+> One good starting
+> point would be to test my patches on a VM via QEMU device. If you would
+> like to, you can do that testing.
 
-Hello Bjorn and Weidong!
+Thanks for the offer, Vaibhav. My setup can only emulate the PIIX
+controller, and I'm afraid I won't have time to take on the testing
+either, so I'll have to pass on this one.
 
-Thanks for the cc Bjorn!
-
-Weidong, thanks for the patch. As Bjorn mentioned above, I tried to move
-ata drivers to generic PM but the blocker was testing. One good starting
-point would be to test my patches on a VM via QEMU device. If you would
-like to, you can do that testing.
-
-Vaibhav
+Weidong
