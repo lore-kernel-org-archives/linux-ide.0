@@ -1,116 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.151
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796585268;
-	b=DOF8SRvgtV8QUSQIhIzjj3R/O4Q7aG8bq1SEDSo6fy/T2W35JDwLpRhcA78Z9emwFUll
-	 EUOMRMiI+AOmKV58maIepmRT0ZQjvTI5Wu7EFF5OBQ9Tm8NDzQm69tQ8+d9uFOBQlYrHB
-	 Jrxf5GF+c4QP+aU61/qutQRfNhuBUUmV4tBOT3eaJXlB18Wb1kYZ4/c3+EU2obsdI5AkH
-	 FU1DfYLhX5pZonJe1HuzHDc0tXqeLYsFVyTZpDJri/vJaO/WM9ujK/8Da+Q4ZvFuGrq/Z
-	 S0wxUftw7Xwy6zXclRyoPYMDxckZfMpl+RIo4yxyGrhEvufjxq5PjWylPb6t2kRkCPg==
+	t=1796588695;
+	b=0qAzMJdkUQwk56olKUaQxBsAeBfqsXskbmzwzfMW/Y0UDZ2U52nj9VeOAWrKcx7IiPgX
+	 WIy/Qw2k/MucrnuX2ZIsNJs4Rea1WBUqX+ymx2242TZ206XsI3XDZ1tCN7T4pDvgOyFyx
+	 X1Nc4hSvB0o5H/TRkIlAPQ9K2s0WCBIcKojnsMWKjov9u84K0NXyJ0WadJS+L21MOmgTt
+	 0z2iigsOolZvPrDLCAuEI+otYlKPV4PxFa9U+cKLBe26sCSoloKSwmQLGOhheKf5fKsSF
+	 Otmrg8dUZfdbvnMzuJpkNtCYHe6huew8EUW1ecwOl+ffqpht1VGq1aXYqNZ4poDZoGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796585268;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:From:To:Subject:Message-ID:MIME-Version:Content-Type:
-	 Content-Disposition;
-	bh=mIP/CwoBV77VM2Op1OQaWX53iKZkwmKi050TGcSEF/s=;
-	b=U/ul8K1fz6Ec4pjn/kITDi02HMOxElzvvrfyroKG5B34KtiSDz3fEmE+PrDBWIngVcuc
-	 WUcxSKSyoyCKAyhFGCFGz7wfkXdlDtQHfHsRBCEV7yH8+SC1pM4a8Cjkp301QXGPDrejv
-	 EH6JscEyVJzCvWaKE7VankzHC8DVg2S2s5Lq39goBjEBPW0D8Akv0P6YVz+W8+nZG78R4
-	 wbMvdcA9N9Ze4CoV1i4SIZTZhyitdk/r1CBsoyraBKqz7MRhroiYQeIomHhj4SvjebCOk
-	 SAhRC+QrZr8KTRQYzsCwc50UbXf/3LitEAxgQLCflTPgNPhMZ/UpyD4iGB2oVfgvsXA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796588695;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:
+	 X-Forwarded-Encrypted:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type;
+	bh=t/XtdlvN7Wa7mqy7M+UlrfGsH63zqeG7+7eIUq9g/vE=;
+	b=qWxsZtMjiFttlyEvpXS+gOlgE8fdXPOSCmMx7f2fVKPZO8SYB9ukuPpWbUHrKxAHZ9Lk
+	 XQWkXnp5fkAVhleWBDzy481uWY1bEZZrLCaicfLCQTRimHM0pjX9Bv8mXXYeWQtQk8/ek
+	 bWft0vIR3VsrOC32vTazrYrjGHBDeHBLm+TT2BmXdAVC+FGEL6MT5AIo6EgIwIr9l0iT5
+	 f2bCs3klTetAiZNYC04GgZZkMSx9WpiI4+IaPByluXfOuVvWdyIaKX2Oiz/Bk58iZ/tcf
+	 aweZc81yYhXpbtCCsqbtZPVNLk1LHfvm34qcJCqdFc7fDQpL0Z2EYpj/THqpxKxPQ/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=joshtriplett.org;
-	spf=pass smtp.mailfrom=joshtriplett.org;
-	dkim=pass header.d=joshtriplett.org header.i=@joshtriplett.org header.a=rsa-sha256 header.s=fm1 header.b=H63ac0N8;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Vi8sSfpX;
-	arc=none smtp.remote-ip=202.12.124.151
-Received: from fout-b8-smtp.messagingengine.com (fout-b8-smtp.messagingengine.com [202.12.124.151])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=fail header.from=linux-m68k.org;
+	spf=pass smtp.mailfrom=gmail.com;
+	arc=none smtp.remote-ip=209.85.222.50
+Received: from mail-ua1-f50.google.com (mail-ua1-f50.google.com [209.85.222.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D08A0606A324
-	for <linux-ide@vger.kernel.org>; Sun,  6 Dec 2026 19:27:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D08A0606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=joshtriplett.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=joshtriplett.org
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=joshtriplett.org header.i=@joshtriplett.org header.a=rsa-sha256 header.s=fm1 header.b=H63ac0N8;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Vi8sSfpX
-Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
-	by mailfout.stl.internal (Postfix) with ESMTP id 2FF4A1D000F5
-	for <linux-ide@vger.kernel.org>; Sun,  6 Dec 2026 14:27:47 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-10.internal (MEProxy); Sun, 06 Dec 2026 14:27:47 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	joshtriplett.org; h=cc:content-type:content-type:date:date:from
-	:from:in-reply-to:message-id:mime-version:reply-to:subject
-	:subject:to:to; s=fm1; t=1796585266; x=1796671666; bh=mIP/CwoBV7
-	7VM2Op1OQaWX53iKZkwmKi050TGcSEF/s=; b=H63ac0N8nHtZRk7QkL02ugacR/
-	bwWhuHCyIaorENQBfFe9mJZS5jZ1k5ZhNXyBKEUH/un/3+9O22K5NcKEZhsX3KIJ
-	drXlpy8mNPRfgdILGg/ROy9UrBRnbLZJa+t0pzpGoMnMB4qvO/azHt7HIf/as+Ni
-	3wkycfQ5zymhThiB9ucpNO/2SEC7oKk/nRLpNNSOhNvPygBSA35xZOL9nAwbfhVE
-	uESVbc+1Jw6YpUgf1Wg4siad7UbBbtwM90SmXt4x2Rrtzo8uW58wz8Qs9VEuY+wV
-	Q03HMGj70wuc+T0XEG/0iAduyoC04Z6CyRBZ3IOaUyR3kshfJFqQHMm3yBgA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:content-type:content-type:date:date
-	:feedback-id:feedback-id:from:from:in-reply-to:message-id
-	:mime-version:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796585266; x=
-	1796671666; bh=mIP/CwoBV77VM2Op1OQaWX53iKZkwmKi050TGcSEF/s=; b=V
-	i8sSfpXIdwiKwg8N6XC5AmYMMzauypNrnjgBhaVBi6M+NH6UYd3+c+1Gl/PQGx1g
-	aW0ELCvA6yvQcK5uwlGvZ0vhyYPDgVhEr51GAIVBFtU86QFjxiR0Z1ASVBGPGVAf
-	WG3qa6hgb3x96hAgfVm9XkJBZYx898vsjDCw6D06T52CDSy2MwTBd8/qvYF4edlN
-	PGIlOM6q2ZyMvMZ+spwRnDwqfNCTVc3Z3ymDjXvkHPj9Xyrgw5CI/pWDiLTukjUI
-	LscSagpUBtPh1R3RGzGoVPnu6q5px8bZeee7NbE0G+zfZz434MZIIoEXIMHzyHMR
-	H/pa5BE5M6v4KM7udG0cw==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=joshtriplett.org a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796585266; d=joshtriplett.org;
-	mf=PGpvc2hAam9zaHRyaXBsZXR0Lm9yZz4=;
-	rt=PGxpbnV4LWlkZUB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:H1mcLqqlIk7s01G7gzgOLYc0qQcFK1kgIiGv+FCm8mDsENJ
-	zSH4Q7gLApBIEzhDzks7BdHlZXhAO8m8Yz9Rd8Kb1pp6yq0TDodJrdWOWWiNDKxe
-	k5XD/FKSquwSbBfimOS0JQFMHAPVDE0FRlYFVKxRPQ5zaANrTt9naioKmtrPxT1u
-	eJvFu9bmeM269QrU2K97HlIcue8bhvmiv5U8VkwvpA03sUx3M3pyt+HgLPRlwryw
-	u+BmnagTqyLF3MXMhsYQk7EYvIxS9oGcvtSalR0zzTzpTqN9wwMAzdtykEEbJprL
-	0USDfTRdlu9x4dDZSqj+GQmG1xjw9xeYctsXzzA==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=9;
-	hn=content-disposition,content-type,date,feedback-id,from,
-	message-id,mime-version,subject,to;
-Message-Instance: m=1; h=sha256:LEzs1e4AW0lAF2Hz/O8naCuZQQMZhmMLmx2FMIahj8Y=:KSa328kXGPRPjFnt7Yn5/DhbxfpNlogYI59KsnhnjDM=;
-X-ME-Sender: <xms:MrcVa3VhBETy2cJ0-zCF6DukQob1cs85KWolURKvODu47yvR0p8MCQ>
-    <xme:MrcVaxHH6bhwpVyefhw5z5XKz-NKUL8M9xFsCIghd9Na4jfWvWuVMdQPYKu2dNcU6
-    IlehLDAAezq2n6mmkvD8HQ5C_ZbXrWlkeXNmta8HWZWR0j0S21seu0_>
-X-ME-Received: <xmr:MrcVazfFJDurjSbxr6XnFdIlO2yYHOKQm12BopydzVG6E-agh9AMXuuJ3g>
-X-ME-Proxy-Cause: dmFkZTFxCoqDpNJvtcSMElEA91SPsG3JvagayK828aMnNQ3DIC6N7OPqZpMqFdD/0brAA9
-    q+4s6JyixZnEe36H9AafA5yvycKVi4kuW7Yye2xLgSSWuhk/OUGvuw/J3XhL77mQ1BlAHG
-    uDdNuY4S9ZSntTGG/i+OOCuXr7jgwh30qfg1mLAqEd1Pm1MoC0Bogn2IwZGGglsBGo9oJ7
-    tx2uooAlMLEcpqOd8cJODGKhGdrqquSrzOlfUXKHaARMtglvrRa7XE8tpTsAv0uZJwjVVh
-    o4sJwHVEvaqHtJ3wb5G3BMR1QxczDQav+8s4PlsYVLnDcPbG54WxkohQI12ZcKldsdPdj5
-    zlR9zyFPoi/raaZNQcWPvtgTn1c53rm8WMkhKC482yXzOBC3K1vD4wJjy0Xmi02Q6+TdxR
-    2+iplRvOGzqcCmoP+xfvfGkOYzjJA8U4Tz4IRIixduZp/+9BcR3xv/F4j0mT+gSjcurEw4
-    1w+L0GBKV7XYkKorb9hP/EYbQkyRRrxfLCb2mifacXnRb37DSFl+uzokOMBE26tjkV8AT6
-    KRbF2B+iWEzys1emjesaqYRioxXRxGGbKlOQarf409hkIo0DGtMGSoUeA/m+AlWE8SMyGj
-    AQOl7Qhibwp5efZ6GnNC4UfAy6yIR0yAIpOfA/LlA2Q/NUlEVU6eaJwICX3Q
-X-ME-Proxy: <xmx:MrcVayK8h7wrOXCReydi-R95IVjOBcRJbXzLoNr3ejJO-ZVZBc4KjQ>
-    <xmx:MrcVa4HuYnoeq5Q1aswDYrCIHaWN6ugSKtPknRNaprc13OysMN-AUg>
-    <xmx:MrcVa1C0xLK6_jDJXIsS98RPGSBL_qUpv_9qciNHLVomAl_V_pEQkA>
-    <xmx:MrcVa78ARLrq-xoVlDTZUA1W7bngXN_UrJuSlGM5L-y3wt4aiyHPrA>
-    <xmx:MrcVa5VCbeiehfTWDHlE9TBpgUbabg8LVRrtFzT8lNJMZxndn6Mk6djz>
-Feedback-ID: i83e94755:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sun,
- 6 Dec 2026 14:27:45 -0500 (EST)
-Date: Sun, 6 Dec 2026 11:27:44 -0800
-From: Josh Triplett <josh@joshtriplett.org>
-To: Damien Le Moal <dlemoal@kernel.org>, Niklas Cassel <cassel@kernel.org>,
-	Jean Delvare <jdelvare@suse.com>, linux-ide@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] dmi: dmi_get_date: Always use DMI_BIOS_DATE
-Message-ID: <7a6590b335a729ff526503307cd14cbfb72a7b7b.1796585183.git.josh@joshtriplett.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 869F1606A32F
+	for <linux-ide@vger.kernel.org>; Sun,  6 Dec 2026 20:24:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 869F1606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Received: by mail-ua1-f50.google.com with SMTP id a1e0cc1a2514c-99e1408dc59so1176129241.0
+        for <linux-ide@vger.kernel.org>; Sun, 06 Dec 2026 12:24:55 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796588694; x=1797193494;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=t/XtdlvN7Wa7mqy7M+UlrfGsH63zqeG7+7eIUq9g/vE=;
+        b=Lz7/ixk/0N4uZwc+Wu0K5/1b8DI/2tWSulPn77MfsqblVrfSyePIT1rmR8exTGqdNt
+         GPPT5FbwTkAmeZYXbPXOfL5Fm1gnc2rDsVwPYxedl1PK9tLZs63+9EsuAyKIbe/ixKnJ
+         +/40YBLsf2ErrWZQOmWRd546mR+hIkK54IPzWp3Qz12iwJA8GF0BlroyqbRGWdJ/8Iub
+         BnVIrn1gKT90QU8XyXqktBx50h8kCu/I8inj9CNrtZG4+/71Qby0C/pMHafXiIWritu/
+         o09Nohuyyp7eB4Wkki1Yz/5mWRFVzIz3zePZsTO6Tf1xgHL9Yp5dO1OhKWh156dCsO4C
+         BlDg==
+X-Forwarded-Encrypted: i=1; AL+hErGpdbgdgA2Qiw6f/AyGwzHn6Ez91awxrJ+HmsCnvxZ1z+RRT7fLuglPE7Rnux2jXlnB2MCDFSUkePs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHtlPNF/DQxi+OJQ5h+dofOjFKMi8xUFBph4vjpprzS8C2XGnz7
+	3QqmZ0HTH1BiDPTkVEL3KqMtfFSr/0PXIULESc2Q6G90dqguDI4RrGHRL61oJ4L0
+X-Gm-Gg: AZFdTZcH0wOZZVKI2HPn9c+d5ybRh7T9EZ46j0oXFdcFtmOyaGM++w33OMKZcxPgBG+
+	kehHBxC9YlYOjF5DQcrMMceDhdywfoFFHHjW7ZM+DokTfp35yH6oYLyNSYgbz2efJ6VseezTHes
+	lirru5PygyYcfwFKZn0N3bZizv0dFOB0k1X/m2yMrznJ+icCkABedhwKd7/fAk5LPm6j7lsqYt1
+	Zz7HjB0Vp7U0x6J6Gt4Ab0sk+2KgxnFcB46cCJM+CpIA0k4hbrJv6UJjMQbPNKDk3ueRVj0JmIg
+	Ul/yGsbGe795OG4rJt+xFzvsP0jyEonpmCQQAyxeoFHGvAAfd/yZEca9CsjAKDu5UzrCsqRD4on
+	9VYe/1AS/LJWIIGrN3Mb6Nfm9uNYV1p+mYQA3a4DWIC3G+HDGJu0A5IodG/0n5Kfe+/vHbDb1S9
+	VYZJfo05XK0LWPAYGQHb9BmpeKrRFkhcVfKd7kDsUrnBTJXHjfZZ5BE4qvzgA/M2H+kcTAqogi9
+	fR2SMxInfe1hXqJUXXqO94sn4IeBUCS8n9GdXC5bmkhDStHkxmWUODs1QE1Re3Xny1tEKroSvtP
+	+ghScvoKBEJRcejvyuZQXQbNpJssZAIWOUuGYpfp8oKOvgtLD0KKNlah1lrpFkey0SyEBg==
+X-Received: by 2002:a05:6122:c8d:b0:5ea:bfe3:6035 with SMTP id 71dfb90a1353d-5f01d0ecefamr8093862e0c.8.1796588694405;
+        Sun, 06 Dec 2026 12:24:54 -0800 (PST)
+Received: from mail-vk1-f173.google.com (mail-vk1-f173.google.com. [209.85.221.173])
+        by smtp.gmail.com with ESMTPSA id a1e0cc1a2514c-99f22dd2de9sm4084702241.12.2026.12.06.12.24.54
+        for <linux-ide@vger.kernel.org>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 06 Dec 2026 12:24:54 -0800 (PST)
+Received: by mail-vk1-f173.google.com with SMTP id 71dfb90a1353d-5f0102a9f51so1403512e0c.3
+        for <linux-ide@vger.kernel.org>; Sun, 06 Dec 2026 12:24:54 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGe0azxU6XW6y3OgJ6VPisG2OEsLSavGufi0p5C3dxfs4CYZXS+Ohbbm0jcOVbzJPC2OYiZvnZP5WY=@vger.kernel.org
+X-Received: by 2002:a05:6122:431a:b0:5ea:9ec6:72b1 with SMTP id
+ 71dfb90a1353d-5f01d1756femr8243891e0c.23.1796588693875; Sun, 06 Dec 2026
+ 12:24:53 -0800 (PST)
 X-Mailing-List: linux-ide@vger.kernel.org
 List-Id: <linux-ide.vger.kernel.org>
 List-Post: <mailto:linux-ide@vger.kernel.org>
@@ -120,122 +80,82 @@ List-Unsubscribe: <mailto:linux-ide+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ide+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+References: <20261111163735.227286-1-p.pisati@gmail.com>
+In-Reply-To: <20261111163735.227286-1-p.pisati@gmail.com>
+From: Geert Uytterhoeven <geert@linux-m68k.org>
+Date: Sun, 6 Dec 2026 21:24:42 +0100
+X-Gmail-Original-Message-ID: <CAMuHMdU8FDeKGPXT6npYPpZCMa+fwqVzE32TMYVjpuJFRTn_tA@mail.gmail.com>
+X-Gm-Features: Aa3M54rK0EYgwdx2KmoQ4FAVKdyBdtDcGAzFLAurAdwFVOlFQPJeD33dgWAqjJ4
+Message-ID: <CAMuHMdU8FDeKGPXT6npYPpZCMa+fwqVzE32TMYVjpuJFRTn_tA@mail.gmail.com>
+Subject: Re: [PATCH v1 0/7] zorro: add a CS-Lab Warp 1260 MFD
+To: Paolo Pisati <p.pisati@gmail.com>, Lee Jones <lee@kernel.org>
+Cc: Damien Le Moal <dlemoal@kernel.org>, Niklas Cassel <cassel@kernel.org>, 
+	linux-m68k@lists.linux-m68k.org, linux-ide@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, mfd@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
 
-`dmi_get_date` supports passing in a DMI field, but every caller in the
-kernel uses exclusively DMI_BIOS_DATE. Rename it to `dmi_get_bios_date`
-and drop the `field` argument.
+Hi Paolo,
 
-Signed-off-by: Josh Triplett <josh@joshtriplett.org>
----
- drivers/ata/ahci.c          |  6 +++---
- drivers/firmware/dmi_scan.c | 11 +++++------
- include/linux/dmi.h         |  4 ++--
- 3 files changed, 10 insertions(+), 11 deletions(-)
+On Wed, 11 Nov 2026 at 17:37, Paolo Pisati <p.pisati@gmail.com> wrote:
+> The CS-Lab Warp 1260 is an A1200 trapdoor multifunction accelerator: it
+> contains a 68060, an FPGA, an ARM co-processor and several sub-devices
+> hanging off them. The 68k drives the IDE interface and the RTG display
+> controller directly, through the FPGA; the ARM owns most of the rest -
+> USB, SD card, WiFi, audio, the Kickstart slots, the CPU clock, fan
+> control and the board telemetry - and the 68k reaches it through a
+> dual-port RAM mailbox.
+>
+> pata_cswarp, merged in 7.4-rc1, binds the board's Zorro device for the
+> IDE window alone. This series puts an mfd parent on the device
+> instead, hands the IDE window to pata_cswarp as a cell, and uses the
+> mailbox for a first set of board functions, exposed as sysfs
+> attributes on the Zorro device:
+>
+>   1-3  the mfd parent, pata_cswarp as its first cell, defconfig
+>   4    the dual-port RAM command channel and the board identity
+>   5-7  voltages and temperatures, fan duty cycle, Kickstart slot
+>        selection
+>
+> The layout - an mfd parent in drivers/zorro/ handing cells to the
+> function drivers - is modelled on Geert's Zorro MFD experiments [1],
+> which were the inspiration for this series.
 
-diff --git a/drivers/ata/ahci.c b/drivers/ata/ahci.c
-index 839adb0afea6..0185bd0f3c43 100644
---- a/drivers/ata/ahci.c
-+++ b/drivers/ata/ahci.c
-@@ -2204,7 +2204,7 @@ static bool ahci_sb600_enable_64bit(struct pci_dev *pdev)
- 	if (!match->driver_data)
- 		goto enable_64bit;
- 
--	dmi_get_date(DMI_BIOS_DATE, &year, &month, &date);
-+	dmi_get_bios_date(&year, &month, &date);
- 	snprintf(buf, sizeof(buf), "%04d%02d%02d", year, month, date);
- 
- 	if (strcmp(buf, match->driver_data) >= 0)
-@@ -2334,7 +2334,7 @@ static bool ahci_broken_suspend(struct pci_dev *pdev)
- 	if (!dmi || pdev->bus->number || pdev->devfn != PCI_DEVFN(0x1f, 2))
- 		return false;
- 
--	dmi_get_date(DMI_BIOS_DATE, &year, &month, &date);
-+	dmi_get_bios_date(&year, &month, &date);
- 	snprintf(buf, sizeof(buf), "%04d%02d%02d", year, month, date);
- 
- 	return strcmp(buf, dmi->driver_data) < 0;
-@@ -2414,7 +2414,7 @@ static bool ahci_broken_lpm(struct pci_dev *pdev)
- 	if (!dmi->driver_data)
- 		return true;
- 
--	dmi_get_date(DMI_BIOS_DATE, &year, &month, &date);
-+	dmi_get_bios_date(&year, &month, &date);
- 	snprintf(buf, sizeof(buf), "%04d%02d%02d", year, month, date);
- 
- 	return strcmp(buf, dmi->driver_data) < 0;
-diff --git a/drivers/firmware/dmi_scan.c b/drivers/firmware/dmi_scan.c
-index a3f7dabd4955..6671d18c9e65 100644
---- a/drivers/firmware/dmi_scan.c
-+++ b/drivers/firmware/dmi_scan.c
-@@ -1018,8 +1018,7 @@ const struct dmi_device *dmi_find_device(int type, const char *name,
- EXPORT_SYMBOL(dmi_find_device);
- 
- /**
-- *	dmi_get_date - parse a DMI date
-- *	@field:	data index (see enum dmi_field)
-+ *	dmi_get_bios_date - parse the DMI BIOS date
-  *	@yearp: optional out parameter for the year
-  *	@monthp: optional out parameter for the month
-  *	@dayp: optional out parameter for the day
-@@ -1035,14 +1034,14 @@ EXPORT_SYMBOL(dmi_find_device);
-  *	On return, year, month and day are guaranteed to be in the
-  *	range of [0,9999], [0,12] and [0,31] respectively.
-  */
--bool dmi_get_date(int field, int *yearp, int *monthp, int *dayp)
-+bool dmi_get_bios_date(int *yearp, int *monthp, int *dayp)
- {
- 	int year = 0, month = 0, day = 0;
- 	bool exists;
- 	const char *s, *y;
- 	char *e;
- 
--	s = dmi_get_system_info(field);
-+	s = dmi_get_system_info(DMI_BIOS_DATE);
- 	exists = s;
- 	if (!exists)
- 		goto out;
-@@ -1087,7 +1086,7 @@ bool dmi_get_date(int field, int *yearp, int *monthp, int *dayp)
- 		*dayp = day;
- 	return exists;
- }
--EXPORT_SYMBOL(dmi_get_date);
-+EXPORT_SYMBOL(dmi_get_bios_date);
- 
- /**
-  *	dmi_get_bios_year - get a year out of DMI_BIOS_DATE field
-@@ -1101,7 +1100,7 @@ int dmi_get_bios_year(void)
- 	bool exists;
- 	int year;
- 
--	exists = dmi_get_date(DMI_BIOS_DATE, &year, NULL, NULL);
-+	exists = dmi_get_bios_date(&year, NULL, NULL);
- 	if (!exists)
- 		return -ENODATA;
- 
-diff --git a/include/linux/dmi.h b/include/linux/dmi.h
-index fbb62f7c3111..c98894f2e245 100644
---- a/include/linux/dmi.h
-+++ b/include/linux/dmi.h
-@@ -123,7 +123,7 @@ extern const char * dmi_get_system_info(int field);
- extern const struct dmi_device * dmi_find_device(int type, const char *name,
- 	const struct dmi_device *from);
- extern void dmi_setup(void);
--extern bool dmi_get_date(int field, int *yearp, int *monthp, int *dayp);
-+extern bool dmi_get_bios_date(int *yearp, int *monthp, int *dayp);
- extern int dmi_get_bios_year(void);
- extern int dmi_name_in_vendors(const char *str);
- extern int dmi_name_in_serial(const char *str);
-@@ -144,7 +144,7 @@ static inline const char * dmi_get_system_info(int field) { return NULL; }
- static inline const struct dmi_device * dmi_find_device(int type, const char *name,
- 	const struct dmi_device *from) { return NULL; }
- static inline void dmi_setup(void) { }
--static inline bool dmi_get_date(int field, int *yearp, int *monthp, int *dayp)
-+static inline bool dmi_get_bios_date(int *yearp, int *monthp, int *dayp)
- {
- 	if (yearp)
- 		*yearp = 0;
+Thanks for your series!
+
+> The RFC [2] got no replies, so its questions still stand:
+>
+> - Geert, does this fit where you wanted to take the Zorro MFD work?
+
+Yes, looks nice.
+
+>   Should the parent stay in drivers/zorro/, as in your experiments,
+>   or move to drivers/mfd/? Lee, I have Cc'd you for this one.
+
+I had expected drivers/mfd/, but apparently there are already lots
+of "select MFD_CORE" outside that directory.
+
+Lee?
+
+> - Would you rather see the voltages, temperatures and fan in hwmon
+>   than as plain sysfs attributes?
+
+Yes please: sysfs is only a last resort. So please use hwmon or IIO.
+
+> - Writing kickslot makes the ARM reset the machine on the spot. Is a
+>   sysfs attribute acceptable for that?
+
+Not really.
+
+I haven't looked into the full details of the code yet, but perhaps
+the mbox and remoteproc subsystems might be helpful?
+
+Gr{oetje,eeting}s,
+
+                        Geert
+
 -- 
-2.55.0
+Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
 
+In personal conversations with technical people, I call myself a hacker. But
+when I'm talking to journalists I just say "programmer" or something like that.
+                                -- Linus Torvalds
