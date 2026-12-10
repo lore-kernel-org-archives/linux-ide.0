@@ -1,55 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.67.36.66
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796894216;
-	b=gC+Woexsnk8JUgfekK6NKDOFRTy3HEljYij8bqK91SRag4RVheMJAGwYsqWYR9BOMWLd
-	 vOLPaI3y7uHsPIt7RPmX2Ey9iRUophZ9nxA6n15dXP4KF7SjH9yEwz4GwlPBfpSOXYHO5
-	 gFEFbgSRN5NKzbVTIuvhCaBm7MXa6RbuWUeLyf3DcbC+nHx7ETPneF6VSvHfPE3RnJb7H
-	 ZC2uli8l48guXKYNuLAFjaJemamWNY9XGrwu/WRmjBDwx+R2GBhqqdAs4TqEx617jGVgh
-	 NSQi2rvcWbWO1ftw89j6ryE1P3XC7J7j/t5mD6EmJvAq0SFJTB/gwOrY5rAU5ZvMyqA==
+	t=1796905388;
+	b=01oouS6j9yVC1L2mniFB0Vwbfvw6V9V6/MxcnevPSag9g9OtcP8/+C3M2oaf5AFwoe3T
+	 ieSkMfxLCE61fV+xelqBQliMObKmh3AVHgULPtIDSXyZFJ5E5C0PxAiR1tX13Apdi+4Pu
+	 7fxrop4+893kSYde8EM43kA6TRT0KO+U7hKYZD7FibvmhTm6Gvx1Lg5fg25Vv20xWnws5
+	 OLrcli7mwc3He+an8WaVqCNxqSlmpzr3juUdUOdPIsDJcZUg2iLQgr7mwxtovJteTjGjA
+	 T113Sq5+zq4tzho7LGvGcs7Zes0rXk6cRaZj/ptelwkFr2HTPNqfLo1k3kKZOuOqfrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796894216;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=cr/pfxvDWtx9qDKo7+cWtpLyfAtfYmUH+VYznnHxPWA=;
-	b=KNAJAyT6Y76d3pGdW3ecZeMoOU9VNsY95qRON8BQN2TgpvDkBfe30Z12q9re5Mi8vA3U
-	 AwSsMnfV/VSSRbZxzAeym4QVYj9VOO5aIUCj7YRYQeTVT15Acpi/jH/RLNwvOaiLw7b4S
-	 K+tN3l92+KJgtON2268vMwXlUbElJ/elaHaCNy55CvUIRFQ0dvEO87Lmrz+9lakeji+sy
-	 yyfsrD3HWpeooYX+qeIt5Woingjr9ioDquwuH5itrfX9nZVLCojnBD5bfXF+Ys2e4ScFY
-	 Lk2lM6fsvlfxKejFfsCFFZ38VT26wQe/YJcZ78pvCNsFVU5HCYEerUwBxFwVFv8Z8vw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796905388;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:CC:
+	 Subject:In-Reply-To:References:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=pk+3V76atUleYL4PvFG1xGa8X28mRJ+QBboAKvz8/hw=;
+	b=wujk7PrfA+Q69RaabHHnlaQmdtxPGZnBq/+3CUsRkSEek3y9Kcdi2/fcWb3F9CRj+Q6n
+	 9o+iwOzCL21nX0qblkn2yk8dvl63qSo0qgPURZZNMMOGh52Masb/dL6DnZvT5Kwvmx3cp
+	 T/b/a/eh+qdhEEGrrbYdZ4WB3tHUVqqM4J/ndo3WNCVv80QN53uHrCVuEbZc2k8rJaC1D
+	 fjKWh6woEYW18Zd0ZQ9Jwa1ajImHCNfHD1eaDs0sbNb8uUNGJd3jqfqS6Hn/kaFAGlqrZ
+	 G0gSIDrzR9ceOp6AXx/QAXi4yxaQcvrom/+csEIJXTlfqHkKHc/cC7+6uxqP+qTgUuQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JFAVdVWi;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=posteo.de;
+	spf=pass smtp.mailfrom=posteo.de;
+	dkim=pass header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=dYncaCGd;
+	arc=none smtp.remote-ip=185.67.36.66
+Received: from mout02.posteo.de (mout02.posteo.de [185.67.36.66])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4E9C606A31A
-	for <linux-ide@vger.kernel.org>; Thu, 10 Dec 2026 09:16:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11A2C606A327
+	for <linux-ide@vger.kernel.org>; Thu, 10 Dec 2026 12:23:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11A2C606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=posteo.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=posteo.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JFAVdVWi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 317321F00936;
-	Thu, 10 Dec 2026 09:16:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796894216;
-	bh=cr/pfxvDWtx9qDKo7+cWtpLyfAtfYmUH+VYznnHxPWA=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=JFAVdVWic6qEAbA/DTAI0HpM4arFa8aQQw4/M0Te4eANWwQsHI0/oKiyG62M3szd+
-	 i5/N8/Tdlw0/0cQWJrYcfku7goHPZ+8sZtms1gU2PvfLDVmLeCWhtv1qcOPVJYDbCr
-	 o0swjnOWcz90EyhcOOhQvwmEYhNLVcQcppT6aX7Lp0l9SeeLT0z5c3liTvUAUGNLm6
-	 hRicgCY29icvb3gWgrMKhL9Ff/OAZuvIzv4LJKMACNiefI0rf0VS8GV1NWINICcLRw
-	 U8751Hsz46G433rjhcxYaF/76ftMjPUf0Hy7OqAiZ01tbCtfTXkK1OHwjGOtseO/cT
-	 gW5grbk+yhvfw==
-Message-ID: <sashiko-outbox-260648@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] ata: cleanup struct ata_queued_cmd
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Dmitry Antipov" <dmantipov@yandex.ru>
-Cc: linux-ide@vger.kernel.org, dlemoal@kernel.org, cassel@kernel.org
-In-Reply-To: <20261210090808.1941569-1-dmantipov@yandex.ru>
-References: <20261210090808.1941569-1-dmantipov@yandex.ru>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=dYncaCGd
+Received: from submission (posteo.de [185.67.36.169]) 
+	by mout02.posteo.de (Postfix) with ESMTPS id 1CD2D240101
+	for <linux-ide@vger.kernel.org>; Thu, 10 Dec 2026 13:23:05 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=posteo.de;
+	s=1984.8680eb; t=1796905385;
+	bh=pk+3V76atUleYL4PvFG1xGa8X28mRJ+QBboAKvz8/hw=;
+	h=Date:From:To:CC:Subject:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:From;
+	b=dYncaCGd8p6fYwu+Bxrbwc+jp+qR8t/gIXbWUJQhGrS8uQQy8ZTQiaLmU4jOpo88e
+	 cTCt5+76c5VYcsLeTJd53BaS9Dh8qDE4r/YIKNiqkrAgkXeH1M6W1BjZQNgXO7gUMN
+	 jCFrw82gqa4dcCVdWMHxkLcK4Z5hd+kLurQM2gxLGQOAvafhFV6B3piNqMEW00Dqdf
+	 lQJwLL3Z864LyctDexUNDykTQu7HmwyGFOtyGBSWDsaZbH6sMWY6UAefTD8imIqRrT
+	 RFBKSZx8uSDWl8e+WRPRyGnJF523x/hXnJi4XnIwGZLqkrcNvKrUiXCisdBILfnVQI
+	 6HEo4rAqa/cIQ==
+Received: from customer (localhost [127.0.0.1])
+	by submission (posteo.de) with ESMTPSA id 4jlX0j5Zrfz9rxS;
+	Thu, 10 Dec 2026 13:23:01 +0100 (CET)
+Date: Thu, 10 Dec 2026 12:23:04 +0000
+From: Tobias Laas <tobias.laas@posteo.de>
+To: Laurence Oberman <loberman@redhat.com>
+CC: linux-block@vger.kernel.org, linux-ide@vger.kernel.org, iommu@lists.linux.dev,
+ linux-kernel@vger.kernel.org, sashiko-reviews@lists.linux.dev,
+ Johnathan Chan <johnathanc@novasilicon.dev>,
+ =?UTF-8?Q?=C5=A0imon_Posp=C3=ADchal?= <70sp@protonmail.com>,
+ Thorsten Leemhuis <regressions@leemhuis.info>, Baolu Lu <baolu.lu@linux.dev>,
+ Bart Van Assche <bvanassche@acm.org>, Lu Baolu <baolu.lu@linux.intel.com>,
+ Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>,
+ Damien Le Moal <dlemoal@kernel.org>, Jens Axboe <axboe@kernel.dk>,
+ David Woodhouse <dwmw2@infradead.org>, Will Deacon <will@kernel.org>,
+ Niklas Cassel <cassel@kernel.org>, Aigeus <info@aigeus.net>,
+ regressions@lists.linux.dev
+Subject: =?US-ASCII?Q?Re=3A_=5BPATCH_v2=5D_iommu/vt-d=3A_Disable_superpages_?=
+ =?US-ASCII?Q?on_Haswell_when_integrated_graphics_is_enabled?=
+In-Reply-To: <7832a248e041987a7138fabe16713cc94cef6d6c.camel@redhat.com>
+References: <5AF52F95-D2CC-4D90-85FD-5EAA3096ADEA@posteo.de> <sashiko-outbox-256317@kernel.org> <E4121B91-F16A-4673-9017-1981FA49ABEC@posteo.de> <7832a248e041987a7138fabe16713cc94cef6d6c.camel@redhat.com>
+Message-ID: <F054EC73-3287-47BA-A4D9-5B77FFE62834@posteo.de>
 X-Mailing-List: linux-ide@vger.kernel.org
 List-Id: <linux-ide.vger.kernel.org>
 List-Post: <mailto:linux-ide@vger.kernel.org>
@@ -59,52 +78,28 @@ List-Unsubscribe: <mailto:linux-ide+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ide+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 09:16:55 +0000
+Content-Type: text/plain;
+ charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] ata: pata_macio: format mismatch for qc->flags in
-  pata_macio_qc_prep()
---
+Am 09=2E12=2E2026 18:25 schrieb Laurence Oberman:
+> Hi Tobias,
+>=20
+> Reviewed-by: Laurence Oberman <loberman@redhat=2Ecom>
+>=20
+> Nice simplification using INTEL_HSW_IDS=2E
+Dear Laurence, dear all,
 
-commit de00042146be2125a68c93b9b79fc1ef22b0f457
-Author: Dmitry Antipov <dmantipov@yandex.ru>
+thanks=2E The Sashiko AI review is really cool=2E It suggested me to doubl=
+e check whether this many PCI fixups were needed, because they were expensi=
+ve=2E Knowing this simplification, I can see how some of the other quirks c=
+ould have been implemented differently, although they may have been in plac=
+e for a long time=2E
 
-ata: cleanup struct ata_queued_cmd
+In any case V4 has passed the Sahiko AI review=2E Do we still need someone=
+ else to test the patch and add their Tested-by tag?
 
-This commit removes the unused sgent field from struct ata_queued_cmd and
-narrows its flags member from unsigned long to unsigned int.
-
-> diff --git a/include/linux/libata.h b/include/linux/libata.h
-> index 3bd74d79f8126..ecca919859d2f 100644
-> --- a/include/linux/libata.h
-> +++ b/include/linux/libata.h
-> @@ -654,7 +654,7 @@ struct ata_queued_cmd {
->  	struct ata_taskfile	tf;
->  	u8			cdb[ATAPI_CDB_LEN];
-> =20
-> -	unsigned long		flags;		/* ATA_QCFLAG_xxx */
-> +	unsigned int		flags;		/* ATA_QCFLAG_xxx */
->  	unsigned int		tag;		/* libata core tag */
->  	unsigned int		hw_tag;		/* driver tag */
->  	unsigned int		n_elem;
-
-[Severity: Medium]
-Does narrowing qc->flags to unsigned int break the format specifier in
-pata_macio_qc_prep()?
-
-drivers/ata/pata_macio.c:pata_macio_qc_prep() {
-	...
-	dev_dbgdma(priv->dev, "%s: qc %p flags %lx, write %d dev %d\n",
-		   __func__, qc, qc->flags, write, qc->dev->devno);
-	...
-}
-
-Because dev_dbgdma() expands to an if (0) dev_printk() call even when
-DEBUG_DMA is undefined, format checking is always active.  On PowerPC
-builds with CONFIG_PATA_MACIO enabled, passing unsigned int to %lx causes
-a -Wformat warning and fails the build under CONFIG_WERROR=3Dy.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210090808.1941=
-569-1-dmantipov@yandex.ru?part=3D1
+Best regards,=20
+Tobias Laas
+> Regards,
+> Laurence
