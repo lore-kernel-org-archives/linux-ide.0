@@ -1,59 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796989242;
-	b=0LsiwmcZaNkpkzzsnMY1E3g7YMUDG8kwVW9/UGF8iMGSUt+PSSWo6UAjEDXF3mTRVdN6
-	 KHfDsA6c+tx9VdQ+QCTEQARRgT6Lj56xEfVrr4DFAYloD7ocV17yO6s5DASTFiyyc5nxg
-	 gps1FbpOaSEhQRs7BsjBib6EtveoULoS2hfBM2t6LI3KJxzAOk4K4j84U+VpJ62jYXTtW
-	 5uNHOaInxcn3WSpP5y2hrphB83tq7qJMAvdfKMIijNyAyT0ntuNzKJX0yPYh+ulwzuL60
-	 ga7f3DcfI5O1r+O8qlTaU4iE/ig7rP97lHyHsXWiGNuWCdR290QNlrgFw/LLg6XKOeg==
+	t=1796989238;
+	b=zto6FN0EDxd54s/6e1mGcgLKRejsbAmdZhf6a4vRF6NPewK1+W6KkBAvdPdCuTgIjlEV
+	 m9ZwUwiAIDmL2A1fr1PH5/BEhTWakg0xkUyUSvOEBwBU3DfOnN/V5YIesZ7cI/f6xu5EO
+	 GZ2KQs6HBLvHo8OyJLjfJGhpUKQaMMIaLOiF0i12RcyZoP2l5jxjp4W0pId96L4OOhp7y
+	 Up1dIhgIXiLu75vmiPdcyoA/kpxafwTkLioygrHsQnoOxdPEaW5TDHCp1bUQ/cj4ipSpU
+	 42DlnVCrzK41KdmDvbWLKe82rSznzivdvPeqOIV0lBDIDNbVKRiUAW8NmE7q1okET/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796989242;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796989238;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=zUkvyn3tEAG9Zc7jqZpQ0ZomVtIQuePjMyzQWceVxFo=;
-	b=VOO8igK21FaiBdgSOcdo5YKHbR2ZcM9/ekAIAB/FsLslOoc7nbyYeW57cH6uQWuX/0ly
-	 3cixlPo2JSYhBOAOvmn8vulR1j4BoPaageQRwnTuWvqZewXWaydQjP0WGhgzuhiXISBgq
-	 WueQCKYq/nhxPd3d4EKRdPrMGtBxOUXSHkLlcJ44rM6pCOqYOQzei0GDmHdI09cqNS5aD
-	 DdQ/M7AQa6HEk57nqEVBoYrWRYYERdoErYfxjPJnmKitv5QPjCsY5AkEyjWIo9XVikfur
-	 D7sEgj5tdv3FHZzMLrQvWICIi3P86XCbq+y+as0/kQ8wcPn6Hv5/Pq+71y38TtKZFCA==
+	bh=oFDRMM/f/4BUkN0vWEfttkiBqZNtfZ3dLd9CfFFDi30=;
+	b=5i3FGM90xts07W8ZpkOoWOb35jRMzu/D9vJfA6dvNN16tv3sdDuZK72CgOkIxqy6KI29
+	 o4GE0dfU9ABR7P9tWfgUlGa81VBDYfMkK8beyr6ode4uD+AM/NToiIgRhe7D3bV89O1Ic
+	 rfX77CDiWXFMBK7dbFTdoVfaPalODoE0OFyIk5vfDFe3Op4STLFBfvdE60m/Fd87Xmrfa
+	 GHozl19qsINuhaX00ZLu3Oy1kyHWsbfUEQMiZIPX3P8T/4FCjKhr1eggHtKFUeXSPjDrD
+	 19OGq/WqS43UvjWFHQP9mgynoJVQ8Qhw01GxFoEM6OPaQTuDpTGeo7lHDGP58yINRgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="BnO/KrXA";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K7TEMPyi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2323D606A329;
-	Fri, 11 Dec 2026 11:40:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33EF3606A330;
+	Fri, 11 Dec 2026 11:40:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BnO/KrXA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2F0651F00A04;
-	Fri, 11 Dec 2026 11:40:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K7TEMPyi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5D47C1F00A10;
+	Fri, 11 Dec 2026 11:40:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796989242;
-	bh=zUkvyn3tEAG9Zc7jqZpQ0ZomVtIQuePjMyzQWceVxFo=;
+	s=k20260515; t=1796989237;
+	bh=oFDRMM/f/4BUkN0vWEfttkiBqZNtfZ3dLd9CfFFDi30=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=BnO/KrXAawBcbFRb/MOmgR1oF2llsFLeZum50mkBp/qnQCdZZrQgAXY/sTVZe7is1
-	 wd+eGEILdcMFF5aTkoHas+cqc6J2FHiitPFlpqKiAkZ5sOVe+VnSRWFMUYOVThHOvV
-	 WPIbsBD6MpJVGPg3EjSmI3m/zdYmelxtiimk1Xb1hgyoMMn08cA2G+ktBXc+yKLA7I
-	 hg50RYEeqvskx6u8EzwUePGKda72RAP2wpWoG2mHlMyj/crJsP+Wz0zSLPQo9tgS5k
-	 ATWuamhBO5RNBkLD9IOeRhBDKc+ju6QaOs4tPQoO22I+CaO2X4qGWnVWRBc7OvliHZ
-	 IVw8ggZ6ZQBhA==
+	b=K7TEMPyi4QgjimoqN5E5J0zf+Akr3nn89CBQmLiMufHuA6brNaJvX39ZGDk6nopFu
+	 EJUImeFQTKOrcmjQyo+a9FWUD8EjRFuDpYEfGb6xCa1Oq/hO0blrmQu5SdA0x0ITv3
+	 /yp+6fsebnJq1Y1Skj8MjIfErO3WXY79JR6q+CyULC5N1ybHc2q/t7Hi+OOu9bsVtA
+	 6kBLzZqBtwDuG/egjWhmkDnIGrOOKnvKprM5VAP/vAd21nPttQwZsvcRW9j9NahdhL
+	 5MNmPqgvtCXMsfxqLU7baQIp+fku7saMw2GLwTdRlZolDj2J/Egt4dzAPlB70m8710
+	 HpHN6YXCgmBGQ==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org,
-	Patrice Chotard <patrice.chotard@foss.st.com>,
 	Damien Le Moal <dlemoal@kernel.org>,
 	Niklas Cassel <cassel@kernel.org>,
-	Francesco Virlinzi <francesco.virlinzi@st.com>,
-	Alexandre Torgue <alexandre.torgue@st.com>,
-	Tejun Heo <tj@kernel.org>,
-	linux-arm-kernel@lists.infradead.org,
+	ATI Inc <hyu@ati.com>,
+	Jeff Garzik <jeff@garzik.org>,
 	linux-ide@vger.kernel.org
-Subject: [PATCH 8/9] ata: ahci_st: Resume host if asserting power-down fails during suspend
-Date: Fri, 11 Dec 2026 11:40:19 +0000
-Message-ID: <20261211114020.3542807-9-lee@kernel.org>
+Subject: [PATCH 6/9] ata: pata_atiixp: Compare PIO mode index against wanted_pio
+Date: Fri, 11 Dec 2026 11:40:17 +0000
+Message-ID: <20261211114020.3542807-7-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261211114020.3542807-1-lee@kernel.org>
 References: <20261211114020.3542807-1-lee@kernel.org>
@@ -68,47 +65,41 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-In st_ahci_suspend(), if st_ahci_assert_pwrdwn() fails after
-ahci_platform_suspend_host() has succeeded, the error is returned
-without resuming the host.  The PM core then aborts suspend without
-calling st_ahci_resume(), leaving the AHCI host stranded in a suspended
-state.
+In atiixp_set_dmamode(), wanted_pio is a raw PIO mode index (0, 3, or
+4), whereas adev->pio_mode stores an XFER_PIO_* constant offset by
+XFER_PIO_0.  Comparing them directly is always true and needlessly
+reprograms PIO timings on every DMA setup.
 
-Call ahci_platform_resume_host() before returning the error.
+Subtract XFER_PIO_0 from adev->pio_mode before comparing with
+wanted_pio, matching atiixp_set_piomode().
 
-Fixes: 761a8c2765df ("ahci: st: Invoke AHCI Platform Suspend/Resume")
-Closes: https://sashiko.dev/#/bug/linux-15a09df7-d72d-4398-bee6-995947513768
+Fixes: 669a5db411d8 ("[libata] Add a bunch of PATA drivers.")
+Closes: https://sashiko.dev/#/bug/linux-a0c20819-a4f9-42af-a06f-e7d4e643779b
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
-Cc: Patrice Chotard <patrice.chotard@foss.st.com>
 Cc: Damien Le Moal <dlemoal@kernel.org>
 Cc: Niklas Cassel <cassel@kernel.org>
-Cc: Francesco Virlinzi <francesco.virlinzi@st.com>
-Cc: Alexandre Torgue <alexandre.torgue@st.com>
-Cc: Tejun Heo <tj@kernel.org>
-Cc: linux-arm-kernel@lists.infradead.org
+Cc: ATI Inc <hyu@ati.com>
+Cc: Jeff Garzik <jeff@garzik.org>
 Cc: linux-ide@vger.kernel.org
 
- drivers/ata/ahci_st.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ drivers/ata/pata_atiixp.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/ata/ahci_st.c b/drivers/ata/ahci_st.c
-index 7192769311f4..2b585f81c4d7 100644
---- a/drivers/ata/ahci_st.c
-+++ b/drivers/ata/ahci_st.c
-@@ -198,8 +198,10 @@ static int st_ahci_suspend(struct device *dev)
- 		return err;
+diff --git a/drivers/ata/pata_atiixp.c b/drivers/ata/pata_atiixp.c
+index 4c612f9543f6..a9eda86aa3e6 100644
+--- a/drivers/ata/pata_atiixp.c
++++ b/drivers/ata/pata_atiixp.c
+@@ -193,7 +193,7 @@ static void atiixp_set_dmamode(struct ata_port *ap, struct ata_device *adev)
+ 		wanted_pio = 0;
+ 	else BUG();
  
- 	err = st_ahci_assert_pwrdwn(hpriv, dev);
--	if (err)
-+	if (err) {
-+		ahci_platform_resume_host(dev);
- 		return err;
-+	}
- 
- 	ahci_platform_disable_resources(hpriv);
- 
+-	if (adev->pio_mode != wanted_pio)
++	if (adev->pio_mode - XFER_PIO_0 != wanted_pio)
+ 		atiixp_set_pio_timing(ap, adev, wanted_pio);
+ 	spin_unlock_irqrestore(&atiixp_lock, flags);
+ }
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
