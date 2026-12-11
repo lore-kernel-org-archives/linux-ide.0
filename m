@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796989229;
-	b=wleQGME6IMK2u7EOWh3r5PxBYfqJIXKVq55H50tJ2LUbgzss89WsHjKkJwW2PlDSxeyY
-	 HOHFRivI4LkXOT3hjCj9QTxFgPvL7siP7qapTaZKTHcnS5apysT5RpWl4LbL4e9V1RGSA
-	 zff0v5oUr2Ylxf4BuOSRY4VGQ/zDNIAXCDZVEvGo331WjrFEx9zmNjp7jn8buE4qDg9FW
-	 fTt0tp0XcScIaDFM8rGufw5cTdidc/qbcSWbGzgg8CmSws6delRUuRLJ7wekpDtLb3eKc
-	 +zoNJVC9qOPrdrNhjDVV9w/qzVbmQHLiVg/Z4VZ4osQqOXKhfAxX1oZncIfkjBAn9Yw==
+	t=1796989231;
+	b=U8yga10inoMkxAuu00n3sTKML/t5EFNi/1IbNM1FK+SkRFAWaHQw/SqTS34+Ldsovqim
+	 JlRbMwyCetkLHrHTrAqmh6k1Ci0lijJ1gchPY6xErvVTNYeqm8ndDmou0vlYkjLSCs46Y
+	 jb9zLEebocMMArUiQjfU+/qDtRAS87rk7M+JnqG6625+ayJrhiigdmk/LTBTJG6oUOS7M
+	 Srryrrhe+kqCAT2v/mFesX5z79T1ZcyF6SGSt1nk0jgOd1WR13WsqiYHeSGheeXuLq++v
+	 MyrgB8GPxIkDqnvteSjzL2qiDLq6LLNB/g8wmaIs/cMjv77UHpyevTOCs8g8i5u7Q1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796989229;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796989231;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=wc1IDhE09t+Ch7hNxJcHv3NSpP9TFO95MRy2G4BCi7A=;
-	b=wJNF/hb29hfS6WWtXdVp/iJUayg+cTSjVmlVYW7OAs+t3vkzXIQlmXhWhpKBN5C0Oohh
-	 5c3TbfXqUgI3OiNynFz1ypVhbt49ISXxpv3G5ON5nov4b8lkDIXcX+oGYDChjgRFTwi/D
-	 1px+tS9oCBjFMhS1FJRmh92CZjqcNePcwF8AHqd//aT5YIOynkNSuqNcRg3pJIWRZycwK
-	 UVsy84ED6MkapfWLDukCnLNXTvaF5+Nx3tyF0xX64mu04PjDnWc6UeUA5bcSBAX8TSf1q
-	 HJScf53mweCONVu1f5y+PpMypD5EG+uScA2kQXdidTqZFPnvT42ksIlvHi+qtyUfHlw==
+	bh=gou2BAQIr9VSnfBXZn4Yx6W53Z0DNEdu5jS+BwhYpzo=;
+	b=rz1ZbWxwnP/U5+MQCHHfZ/fv5plYPb1r9b9kKJkfknCbqqdXXLHOENCF9Q69L4ecujis
+	 fqUwbXQduvoq9ylK7slXqqP1aTvs2XOGD0ETUZABG+N1KVJ40cIUqmHMZA6PwR8bV8P9A
+	 zG2gVrym98hH2rmrE/cMDuqfKo4psK8hLLVBAI7lQSh1LwtXdUZG9vWr4vZlvGR71p5xb
+	 MqQ8yCUbokQ3IcvUiHSkjlkCTBPnJ2znmCbgNVHoSXY2vYNrQ+j13FGzYGvItkMX15zPG
+	 8QAE6Fh04KacId/NoQJp+iy0nQ+Ct09yWz1K1AabEvlwF/wTu4tI5VjHMwr5s1virkQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OFPVzclv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="IC/3MWVK";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 133A7606A338;
-	Fri, 11 Dec 2026 11:40:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4D74606A31D;
+	Fri, 11 Dec 2026 11:40:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OFPVzclv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C63A1F0092B;
-	Fri, 11 Dec 2026 11:40:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IC/3MWVK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 03DDF1F00A11;
+	Fri, 11 Dec 2026 11:40:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796989228;
-	bh=wc1IDhE09t+Ch7hNxJcHv3NSpP9TFO95MRy2G4BCi7A=;
+	s=k20260515; t=1796989230;
+	bh=gou2BAQIr9VSnfBXZn4Yx6W53Z0DNEdu5jS+BwhYpzo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OFPVzclvrn+kgZDhvL/+Wzqp+FctrIVpObykisdiew1p+jcxZYiHUeh6Wm0Z046vp
-	 p2peuNRuwA2afzfJiuDzXjXQ6Qa6aaUNQ7EUfJb2t1cmtIOD0n102rwvtNS1J18PGI
-	 fSOrhAA+0LMBSp5D2fNc6m2lyrD5dzMXB7dj7Bs0Rl2AoEtaXzDyoobtnELjPFXIz4
-	 c5OlkGZaWTcWc3fhEy1PEhlidDYGxtQDpVVysyJaJ1RRpVW5cKV9SS34afjK68pDZg
-	 dCxvM8rZ0RkQzusU27uD4nwqKTTCiVUhsnacsZHL6JT8A9s2T59WOoToLhSpTclIhK
-	 a7gfjMsX9Jghw==
+	b=IC/3MWVKSclmEbCAPYGfy+sqocFTm2tv66JprNV43LlL7dye+2X65b4xhg24cwsQl
+	 fKzh5k+FIGODjy/j9l+4FVhdZ8ro1fDfIbiDBTkfV4W9y9/hvP08pT+QIxFjgOOvRn
+	 5oTVxmAgMVdzqExH1fQDMifIPxHaPVtlHz2VCdSjjWnsreVqENjJy3c17aA2NaOogS
+	 hE5owul0bSKbFG3Ri4voSqe2OlcHfuTYIXjai+0wgorx9x3tq/PH3UEXIZ9bzrZZKx
+	 dUKcuD8KZ9Q0ko9X+a8HO+6NSvwlv1b3wSSPtAaW+S7C6zJ4UDxPKhRlmcrJScdQ3e
+	 gqkoKq0VOOcdA==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org
 Cc: linux-kernel@vger.kernel.org,
@@ -48,9 +48,9 @@ Cc: linux-kernel@vger.kernel.org,
 	Niklas Cassel <cassel@kernel.org>,
 	Jeff Garzik <jgarzik@pobox.com>,
 	linux-ide@vger.kernel.org
-Subject: [PATCH 1/9] ata: pata_arasan_cf: Use host->private_data in remove, suspend, and resume
-Date: Fri, 11 Dec 2026 11:40:12 +0000
-Message-ID: <20261211114020.3542807-2-lee@kernel.org>
+Subject: [PATCH 2/9] ata: pata_arasan_cf: Reinitialise completions and terminate DMA synchronously
+Date: Fri, 11 Dec 2026 11:40:13 +0000
+Message-ID: <20261211114020.3542807-3-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261211114020.3542807-1-lee@kernel.org>
 References: <20261211114020.3542807-1-lee@kernel.org>
@@ -65,16 +65,18 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-arasan_cf_probe() stores acdev in host->private_data and never sets
-host->ports[0]->private_data.  However, arasan_cf_remove(),
-arasan_cf_suspend(), and arasan_cf_resume() read
-host->ports[0]->private_data, causing a NULL pointer dereference.
+acdev->dma_completion and acdev->cf_completion are initialised once in
+arasan_cf_probe() and never reinitialised before starting a transfer.
+A late completion after a timeout leaves a stale completion count that
+prematurely wakes the next transfer, and dmaengine_terminate_all() does
+not wait for an in-flight DMA callback to finish.
 
-Read acdev from host->private_data instead, matching the rest of the
-driver.
+Reinitialise acdev->dma_completion before submitting the DMA transfer,
+reinitialise acdev->cf_completion under the host lock before asserting
+XFER_START, and use dmaengine_terminate_sync() on DMA timeout.
 
 Fixes: a480167b23ef ("pata_arasan_cf: Adding support for arasan compact flash host controller")
-Closes: https://sashiko.dev/#/bug/linux-b785eb0a-be93-4158-9d85-c67963f1915b
+Closes: https://sashiko.dev/#/bug/linux-2b2d0bdd-2350-4894-ab87-c1e6897eca2d
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
@@ -84,40 +86,70 @@ Cc: Niklas Cassel <cassel@kernel.org>
 Cc: Jeff Garzik <jgarzik@pobox.com>
 Cc: linux-ide@vger.kernel.org
 
- drivers/ata/pata_arasan_cf.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ drivers/ata/pata_arasan_cf.c | 15 +++++++--------
+ 1 file changed, 7 insertions(+), 8 deletions(-)
 
 diff --git a/drivers/ata/pata_arasan_cf.c b/drivers/ata/pata_arasan_cf.c
-index 23717a6fd9a1..24437e151957 100644
+index 24437e151957..46c2e691449e 100644
 --- a/drivers/ata/pata_arasan_cf.c
 +++ b/drivers/ata/pata_arasan_cf.c
-@@ -903,7 +903,7 @@ static int arasan_cf_probe(struct platform_device *pdev)
- static void arasan_cf_remove(struct platform_device *pdev)
- {
- 	struct ata_host *host = platform_get_drvdata(pdev);
--	struct arasan_cf_dev *acdev = host->ports[0]->private_data;
-+	struct arasan_cf_dev *acdev = host->private_data;
+@@ -401,6 +401,7 @@ dma_xfer(struct arasan_cf_dev *acdev, dma_addr_t src, dma_addr_t dest, u32 len)
+ 		return -EAGAIN;
+ 	}
  
- 	ata_host_detach(host);
- 	cf_exit(acdev);
-@@ -913,7 +913,7 @@ static void arasan_cf_remove(struct platform_device *pdev)
- static int arasan_cf_suspend(struct device *dev)
- {
- 	struct ata_host *host = dev_get_drvdata(dev);
--	struct arasan_cf_dev *acdev = host->ports[0]->private_data;
-+	struct arasan_cf_dev *acdev = host->private_data;
++	reinit_completion(&acdev->dma_completion);
+ 	dmaengine_desc_set_callback(tx, dma_callback, NULL, acdev);
+ 	cookie = dmaengine_submit(tx);
  
- 	if (acdev->dma_chan)
- 		dmaengine_terminate_all(acdev->dma_chan);
-@@ -926,7 +926,7 @@ static int arasan_cf_suspend(struct device *dev)
- static int arasan_cf_resume(struct device *dev)
- {
- 	struct ata_host *host = dev_get_drvdata(dev);
--	struct arasan_cf_dev *acdev = host->ports[0]->private_data;
-+	struct arasan_cf_dev *acdev = host->private_data;
+@@ -414,7 +415,7 @@ dma_xfer(struct arasan_cf_dev *acdev, dma_addr_t src, dma_addr_t dest, u32 len)
  
- 	cf_init(acdev);
- 	ata_host_resume(host);
+ 	/* Wait for DMA to complete */
+ 	if (!wait_for_completion_timeout(&acdev->dma_completion, TIMEOUT)) {
+-		dmaengine_terminate_all(chan);
++		dmaengine_terminate_sync(chan);
+ 		dev_err(acdev->host->dev, "wait_for_completion_timeout\n");
+ 		return -ETIMEDOUT;
+ 	}
+@@ -449,6 +450,7 @@ static int sg_xfer(struct arasan_cf_dev *acdev, struct scatterlist *sg)
+ 	while (sglen) {
+ 		xfer_cnt = min(sglen, MAX_XFER_COUNT);
+ 		spin_lock_irqsave(&acdev->host->lock, flags);
++		reinit_completion(&acdev->cf_completion);
+ 		xfer_ctr = readl(acdev->vbase + XFER_CTR) &
+ 			~XFER_COUNT_MASK;
+ 		writel(xfer_ctr | xfer_cnt | XFER_START,
+@@ -613,20 +615,15 @@ static irqreturn_t arasan_cf_interrupt(int irq, void *dev)
+ 		acdev->dma_status = ATA_DMA_ERR;
+ 		writel(readl(acdev->vbase + XFER_CTR) & ~XFER_START,
+ 				acdev->vbase + XFER_CTR);
+-		spin_unlock_irqrestore(&acdev->host->lock, flags);
+ 		complete(&acdev->cf_completion);
++		spin_unlock_irqrestore(&acdev->host->lock, flags);
+ 		dev_err(acdev->host->dev, "pio xfer err irq\n");
+ 		return IRQ_HANDLED;
+ 	}
+ 
+-	spin_unlock_irqrestore(&acdev->host->lock, flags);
+-
+ 	if (irqsts & BUF_AVAIL_IRQ) {
+ 		complete(&acdev->cf_completion);
+-		return IRQ_HANDLED;
+-	}
+-
+-	if (irqsts & XFER_DONE_IRQ) {
++	} else if (irqsts & XFER_DONE_IRQ) {
+ 		struct ata_queued_cmd *qc = acdev->qc;
+ 
+ 		/* Send Complete only for write */
+@@ -634,6 +631,8 @@ static irqreturn_t arasan_cf_interrupt(int irq, void *dev)
+ 			complete(&acdev->cf_completion);
+ 	}
+ 
++	spin_unlock_irqrestore(&acdev->host->lock, flags);
++
+ 	return IRQ_HANDLED;
+ }
+ 
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
