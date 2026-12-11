@@ -1,58 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796989244;
-	b=mhRlwXjfK1kE/tk6AgWU3OaN+NPM/MEBNmAd0STwkGRqqkSRmiBHkkX5CYt/AnJoFLFF
-	 m7jUMxt+SEViworO2sL/OqxnJyFW2fpw902BTxOdmJXxm6yrfthEo5k5wyhQXQHx3Vwae
-	 CIBJ0wgPghOBsIEeNDWwhfneC96JlFH3oGw/O/5f53otj8L8kHXvTBPK3KGdL+9f/5/rw
-	 OcdaYWPTIRPWrf5L9tR9hL3qX8WuW5xkLuokTvJwP5lL3h4zCVyw4usMhFDUsET2YQxSw
-	 MlS3xStMUg9pt3AX4KhECNXeUCqzfuWKWreuLShcIw22tvt2hzxj+rCYrn/kNb4crZA==
+	t=1796989967;
+	b=JqfLdx8VE0+e3BwiW5U8lVsl4wVDdx4tdrXR+tvXiK2Wwt3mUMTk8IrFKDsmiKKq6YCS
+	 uFX+mQA2aEqm3b8QPWNAY09o6ce5qJpbes06DUEeSnqhdHsKd5EDdHH668wd/OrnrYMKB
+	 O2L0ctLPOJtEhr2MmBB7+d/1ff4/LKTpiaKtiGasTnRjt7NYXx/7NIm4AVzURw+p0OlrZ
+	 0wRgEOHQ31YS0KgIRwiq/Uf8kdqxT4ZInpsSiCVSKUp3OXoK0CVSXJRunovpxevuqoKeI
+	 7iwuRRcJY907IPEI4El6Yv2K0W1W9uiKRyPLmC8MlvGZ/1og2i6oab34fHyKYGlCCFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796989244;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=exPDPNk2HGTR7VGvWjBSb0yYqbxpHVcT+teZ5U49R40=;
-	b=Y4jv5BaAaMAcz5oNAEfNbkzMEGwhmiMJJF6H2O9KfTbXSQRCDUYUePEwD/LCdCAsn0Gy
-	 RhPRGr1VJ60JHVPxNUYcRIN5ZJjAnHLInhWLcciYKd6WnkFQtnu92S3n2IHpy2XPeni8a
-	 eCMbRd4dggX1J0XKzIeU345T32LjYAUmkG8+KL6rH8roeWNZi/JNp+dcSXWOoRvrtCCIn
-	 H/ioV070L2dqshHwD0W2bydavdm0irmPOIJKlw0Kf2dcZ8Yk0LkhcXrhg49iwEqWfGh6W
-	 x02T58HUoXFe23NeNiHOhLeKFz+XprPsd0Pkruhn3dajI/jMm84E5dQaXG6RNyqu2RQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796989967;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=cdG35/b+QnQZkDDYdZw8LOb50yTVufIIZtB6cKbJhcI=;
+	b=We9KuVZzEr6wUuBLU4iKc/MHRGFX5m+i0MEJTPs21cp8D4LLLO9pYcDW6nPyZIjb2k/u
+	 uASJBw7cSogavfhZ396vLbBFp/l3R9yDPFQec/HsfoKxCIRqQqmNzGxRD02//Mzdpm/RO
+	 djVjvapcbb7uD3iD8BZzIhVYT0MCWLfAUXags7IlAqEHyyhorK7MSPffLaee5NuXUgw4/
+	 gxRh3HoTuECEht+8Y4y+krCB7a+R0XjikEHy9OaJKvuAh4LoM5chVUwGmUTMdwLzRcth9
+	 1la5QKI9khHT6POUn+xwBq0B4DPx6OwK7U06Peqi8oFs6Yl6ITkwNbgedUdVJXqGsSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="VMBkU/t3";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cLJt+BnP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7F91606A32F;
-	Fri, 11 Dec 2026 11:40:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59CF2606A31A
+	for <linux-ide@vger.kernel.org>; Fri, 11 Dec 2026 11:52:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VMBkU/t3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5CC951F00A04;
-	Fri, 11 Dec 2026 11:40:42 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cLJt+BnP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D33AA1F0092B;
+	Fri, 11 Dec 2026 11:52:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796989243;
-	bh=exPDPNk2HGTR7VGvWjBSb0yYqbxpHVcT+teZ5U49R40=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=VMBkU/t39O3AJ3gVdNnp/OJP+ub+32pkvca20p0GFxJlOW8tGsVa4ohv/Ao3HQO7x
-	 M0+19+4VmrvIUGHEHH5TlHJ2tbU2HY7A5WR7xnGDRq4yy2fpS9pXbeOZh+rw+Gi/Jh
-	 HWmn3ZoTlUaNj9SaRssgFR7QZzhOXgv1G5LOOgS31pYEQ2NUlzB7SFi2cWwEnM+tt+
-	 xBl8J2C4K8OeN1puEF78mrxxnS64SH0FEhdl1AByhs9X1s2wuf+p10VIXZ2nTHscqV
-	 STZuXLajSuMANG9AS04PFzBaeVo+GfxOOjnFeuk9TuKfem250McdHwkzORzZ6QMoxF
-	 Fqf+aGT3W/QpQ==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Damien Le Moal <dlemoal@kernel.org>,
-	Niklas Cassel <cassel@kernel.org>,
-	"Martin K. Petersen" <mkp@kernel.org>,
-	linux-ide@vger.kernel.org
-Subject: [PATCH 9/9] ata: libata-core: Iterate all matching libata.force entries per device
-Date: Fri, 11 Dec 2026 11:40:20 +0000
-Message-ID: <20261211114020.3542807-10-lee@kernel.org>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-In-Reply-To: <20261211114020.3542807-1-lee@kernel.org>
+	s=k20260515; t=1796989967;
+	bh=cdG35/b+QnQZkDDYdZw8LOb50yTVufIIZtB6cKbJhcI=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=cLJt+BnPwjw4j1bQ5/geHn3a2i9uY9GCyPr5XXm6fW2ExooLWNsdb97jbUYP+qxsu
+	 luZvsiJ+brMUUNZ5YoRUJImpwhBIUY5fAeSO2mHjqYteQn0ALGRHWJdASbC8QDAbDN
+	 JKBXj+EzQOOvCXb0dgNYNUQoXQj3DcTWiD9yC18GUjHIuFJb5HS0lBycf9I9Dl+pbc
+	 FWr+Vj6HvDL3l48I8XOGhozKWMpUbthKZht53kH0jiFanB1duouaz7UXJD3bES/VYu
+	 3YBtKfZl4FCyJFRUHxmUzxUdpRHVsC7j9QtoO1FegUrqj7/XJZxa8zsJ7pBGhPxYuZ
+	 YayUnhi1P9sMQ==
+Message-ID: <sashiko-outbox-263309@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 8/9] ata: ahci_st: Resume host if asserting power-down
+ fails during suspend
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Lee Jones" <lee@kernel.org>
+Cc: linux-ide@vger.kernel.org, dlemoal@kernel.org, cassel@kernel.org
+In-Reply-To: <20261211114020.3542807-9-lee@kernel.org>
 References: <20261211114020.3542807-1-lee@kernel.org>
+ <20261211114020.3542807-9-lee@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-ide@vger.kernel.org
 List-Id: <linux-ide.vger.kernel.org>
 List-Post: <mailto:linux-ide@vger.kernel.org>
@@ -62,116 +61,68 @@ List-Unsubscribe: <mailto:linux-ide+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ide+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Fri, 11 Dec 2026 11:52:46 +0000
 
-ata_force_get_fe_for_dev() returns only the first ata_force_tbl entry
-matching a device's port and device number.  When multiple
-comma-separated libata.force parameters apply to the same device,
-ata_force_quirks() and ata_dev_get_max_sec_quirk_value() inspect only
-the first entry and silently ignore all subsequent quirk or max_sec
-overrides.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] ata: ahci_st: st_ahci_suspend() resumes host with pwr-dwn bit
+  still asserted
+--
 
-Pass an index cursor to ata_force_get_fe_for_dev() so callers iterate
-through every matching entry in ata_force_tbl.
+commit 91dfba680640b24657e25fce15e15e12ec2ff155
+Author: Lee Jones <lee@kernel.org>
 
-Fixes: 873abd72b8b5 ("ata: libata: Add ata_force_get_fe_for_dev() helper")
-Closes: https://sashiko.dev/#/bug/linux-1748ca30-c90a-4890-b35b-2e821c01dd90
-Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
----
-Cc: Damien Le Moal <dlemoal@kernel.org>
-Cc: Niklas Cassel <cassel@kernel.org>
-Cc: "Martin K. Petersen" <mkp@kernel.org>
-Cc: linux-ide@vger.kernel.org
+ata: ahci_st: Resume host if asserting power-down fails during suspend
 
- drivers/ata/libata-core.c | 41 +++++++++++++++++++++++----------------
- 1 file changed, 24 insertions(+), 17 deletions(-)
+This commit calls ahci_platform_resume_host() in st_ahci_suspend() when
+st_ahci_assert_pwrdwn() fails, so the host is not left suspended if
+suspend aborts.
 
-diff --git a/drivers/ata/libata-core.c b/drivers/ata/libata-core.c
-index 6e5d8b0061cf..ff3289c9fba9 100644
---- a/drivers/ata/libata-core.c
-+++ b/drivers/ata/libata-core.c
-@@ -488,19 +488,18 @@ static void ata_force_xfermask(struct ata_device *dev)
- }
- 
- static const struct ata_force_ent *
--ata_force_get_fe_for_dev(struct ata_device *dev)
-+ata_force_get_fe_for_dev(struct ata_device *dev, int *idx)
- {
- 	const struct ata_force_ent *fe;
- 	int devno = dev->link->pmp + dev->devno;
- 	int alt_devno = devno;
--	int i;
- 
- 	/* allow n.15/16 for devices attached to host port */
- 	if (ata_is_host_link(dev->link))
- 		alt_devno += 15;
- 
--	for (i = 0; i < ata_force_tbl_size; i++) {
--		fe = &ata_force_tbl[i];
-+	for (; *idx < ata_force_tbl_size; (*idx)++) {
-+		fe = &ata_force_tbl[*idx];
- 		if (fe->port != -1 && fe->port != dev->link->ap->print_id)
- 			continue;
- 
-@@ -508,6 +507,7 @@ ata_force_get_fe_for_dev(struct ata_device *dev)
- 		    fe->device != alt_devno)
- 			continue;
- 
-+		(*idx)++;
- 		return fe;
- 	}
- 
-@@ -527,19 +527,19 @@ ata_force_get_fe_for_dev(struct ata_device *dev)
-  */
- static void ata_force_quirks(struct ata_device *dev)
- {
--	const struct ata_force_ent *fe = ata_force_get_fe_for_dev(dev);
-+	const struct ata_force_ent *fe;
-+	int idx = 0;
- 
--	if (!fe)
--		return;
-+	while ((fe = ata_force_get_fe_for_dev(dev, &idx))) {
-+		if (!(~dev->quirks & fe->param.quirk_on) &&
-+		    !(dev->quirks & fe->param.quirk_off))
-+			continue;
- 
--	if (!(~dev->quirks & fe->param.quirk_on) &&
--	    !(dev->quirks & fe->param.quirk_off))
--		return;
-+		dev->quirks |= fe->param.quirk_on;
-+		dev->quirks &= ~fe->param.quirk_off;
- 
--	dev->quirks |= fe->param.quirk_on;
--	dev->quirks &= ~fe->param.quirk_off;
--
--	ata_dev_notice(dev, "FORCE: modified (%s)\n", fe->param.name);
-+		ata_dev_notice(dev, "FORCE: modified (%s)\n", fe->param.name);
-+	}
- }
- #else
- static inline void ata_force_pflags(struct ata_port *ap) { }
-@@ -4559,9 +4559,16 @@ static u64 ata_dev_get_max_sec_quirk_value(struct ata_device *dev)
- 	u64 val = 0;
- 
- #ifdef CONFIG_ATA_FORCE
--	const struct ata_force_ent *fe = ata_force_get_fe_for_dev(dev);
--	if (fe && (fe->param.quirk_on & ATA_QUIRK_MAX_SEC) && fe->param.value)
--		val = fe->param.value;
-+	{
-+		const struct ata_force_ent *fe;
-+		int idx = 0;
-+
-+		while ((fe = ata_force_get_fe_for_dev(dev, &idx))) {
-+			if ((fe->param.quirk_on & ATA_QUIRK_MAX_SEC) &&
-+			    fe->param.value)
-+				val = fe->param.value;
-+		}
-+	}
- #endif
- 	if (val)
- 		goto out;
--- 
-2.56.1.987.g2ec0ab4260-goog
+> diff --git a/drivers/ata/ahci_st.c b/drivers/ata/ahci_st.c
+> index 7192769311f4c..2b585f81c4d72 100644
+> --- a/drivers/ata/ahci_st.c
+> +++ b/drivers/ata/ahci_st.c
+> @@ -198,8 +198,10 @@ static int st_ahci_suspend(struct device *dev)
+>  		return err;
+> =20
+>  	err =3D st_ahci_assert_pwrdwn(hpriv, dev);
+> -	if (err)
+> +	if (err) {
+> +		ahci_platform_resume_host(dev);
+>  		return err;
+> +	}
 
+[Severity: Medium]
+Should this deassert drv_data->pwr before calling
+ahci_platform_resume_host()?
+
+On STiH407, st_ahci_assert_pwrdwn() calls reset_control_assert() via
+syscfg_reset_program_hw(), which writes the power-down bit before polling
+the ack bit and returns -ETIMEDOUT without clearing it:
+
+drivers/reset/sti/reset-syscfg.c:syscfg_reset_program_hw() {
+    ...
+	err =3D regmap_field_write(ch->reset, ctrl_val);
+	if (err)
+		return err;
+
+	if (ch->ack) {
+		u32 ack_val;
+
+		err =3D regmap_field_read_poll_timeout(ch->ack, ack_val, (ack_val =3D=3D =
+ctrl_val),
+						     100, USEC_PER_SEC);
+		if (err)
+			return err;
+	}
+    ...
+}
+
+ahci_platform_resume_host() then resets and reinitializes the controller
+with power-down still asserted.  Since st_ahci_suspend() returns an error,
+st_ahci_resume() never runs to clear it, so ahci_reset_controller() can
+fail with -EIO or the controller can power down later and remain unusable.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211114020.3542=
+807-1-lee@kernel.org?part=3D8
