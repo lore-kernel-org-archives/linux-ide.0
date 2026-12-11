@@ -1,56 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796989238;
-	b=zto6FN0EDxd54s/6e1mGcgLKRejsbAmdZhf6a4vRF6NPewK1+W6KkBAvdPdCuTgIjlEV
-	 m9ZwUwiAIDmL2A1fr1PH5/BEhTWakg0xkUyUSvOEBwBU3DfOnN/V5YIesZ7cI/f6xu5EO
-	 GZ2KQs6HBLvHo8OyJLjfJGhpUKQaMMIaLOiF0i12RcyZoP2l5jxjp4W0pId96L4OOhp7y
-	 Up1dIhgIXiLu75vmiPdcyoA/kpxafwTkLioygrHsQnoOxdPEaW5TDHCp1bUQ/cj4ipSpU
-	 42DlnVCrzK41KdmDvbWLKe82rSznzivdvPeqOIV0lBDIDNbVKRiUAW8NmE7q1okET/A==
+	t=1796989244;
+	b=mhRlwXjfK1kE/tk6AgWU3OaN+NPM/MEBNmAd0STwkGRqqkSRmiBHkkX5CYt/AnJoFLFF
+	 m7jUMxt+SEViworO2sL/OqxnJyFW2fpw902BTxOdmJXxm6yrfthEo5k5wyhQXQHx3Vwae
+	 CIBJ0wgPghOBsIEeNDWwhfneC96JlFH3oGw/O/5f53otj8L8kHXvTBPK3KGdL+9f/5/rw
+	 OcdaYWPTIRPWrf5L9tR9hL3qX8WuW5xkLuokTvJwP5lL3h4zCVyw4usMhFDUsET2YQxSw
+	 MlS3xStMUg9pt3AX4KhECNXeUCqzfuWKWreuLShcIw22tvt2hzxj+rCYrn/kNb4crZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796989238;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796989244;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=oFDRMM/f/4BUkN0vWEfttkiBqZNtfZ3dLd9CfFFDi30=;
-	b=5i3FGM90xts07W8ZpkOoWOb35jRMzu/D9vJfA6dvNN16tv3sdDuZK72CgOkIxqy6KI29
-	 o4GE0dfU9ABR7P9tWfgUlGa81VBDYfMkK8beyr6ode4uD+AM/NToiIgRhe7D3bV89O1Ic
-	 rfX77CDiWXFMBK7dbFTdoVfaPalODoE0OFyIk5vfDFe3Op4STLFBfvdE60m/Fd87Xmrfa
-	 GHozl19qsINuhaX00ZLu3Oy1kyHWsbfUEQMiZIPX3P8T/4FCjKhr1eggHtKFUeXSPjDrD
-	 19OGq/WqS43UvjWFHQP9mgynoJVQ8Qhw01GxFoEM6OPaQTuDpTGeo7lHDGP58yINRgw==
+	bh=exPDPNk2HGTR7VGvWjBSb0yYqbxpHVcT+teZ5U49R40=;
+	b=Y4jv5BaAaMAcz5oNAEfNbkzMEGwhmiMJJF6H2O9KfTbXSQRCDUYUePEwD/LCdCAsn0Gy
+	 RhPRGr1VJ60JHVPxNUYcRIN5ZJjAnHLInhWLcciYKd6WnkFQtnu92S3n2IHpy2XPeni8a
+	 eCMbRd4dggX1J0XKzIeU345T32LjYAUmkG8+KL6rH8roeWNZi/JNp+dcSXWOoRvrtCCIn
+	 H/ioV070L2dqshHwD0W2bydavdm0irmPOIJKlw0Kf2dcZ8Yk0LkhcXrhg49iwEqWfGh6W
+	 x02T58HUoXFe23NeNiHOhLeKFz+XprPsd0Pkruhn3dajI/jMm84E5dQaXG6RNyqu2RQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K7TEMPyi;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="VMBkU/t3";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33EF3606A330;
-	Fri, 11 Dec 2026 11:40:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7F91606A32F;
+	Fri, 11 Dec 2026 11:40:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K7TEMPyi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5D47C1F00A10;
-	Fri, 11 Dec 2026 11:40:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VMBkU/t3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5CC951F00A04;
+	Fri, 11 Dec 2026 11:40:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796989237;
-	bh=oFDRMM/f/4BUkN0vWEfttkiBqZNtfZ3dLd9CfFFDi30=;
+	s=k20260515; t=1796989243;
+	bh=exPDPNk2HGTR7VGvWjBSb0yYqbxpHVcT+teZ5U49R40=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=K7TEMPyi4QgjimoqN5E5J0zf+Akr3nn89CBQmLiMufHuA6brNaJvX39ZGDk6nopFu
-	 EJUImeFQTKOrcmjQyo+a9FWUD8EjRFuDpYEfGb6xCa1Oq/hO0blrmQu5SdA0x0ITv3
-	 /yp+6fsebnJq1Y1Skj8MjIfErO3WXY79JR6q+CyULC5N1ybHc2q/t7Hi+OOu9bsVtA
-	 6kBLzZqBtwDuG/egjWhmkDnIGrOOKnvKprM5VAP/vAd21nPttQwZsvcRW9j9NahdhL
-	 5MNmPqgvtCXMsfxqLU7baQIp+fku7saMw2GLwTdRlZolDj2J/Egt4dzAPlB70m8710
-	 HpHN6YXCgmBGQ==
+	b=VMBkU/t39O3AJ3gVdNnp/OJP+ub+32pkvca20p0GFxJlOW8tGsVa4ohv/Ao3HQO7x
+	 M0+19+4VmrvIUGHEHH5TlHJ2tbU2HY7A5WR7xnGDRq4yy2fpS9pXbeOZh+rw+Gi/Jh
+	 HWmn3ZoTlUaNj9SaRssgFR7QZzhOXgv1G5LOOgS31pYEQ2NUlzB7SFi2cWwEnM+tt+
+	 xBl8J2C4K8OeN1puEF78mrxxnS64SH0FEhdl1AByhs9X1s2wuf+p10VIXZ2nTHscqV
+	 STZuXLajSuMANG9AS04PFzBaeVo+GfxOOjnFeuk9TuKfem250McdHwkzORzZ6QMoxF
+	 Fqf+aGT3W/QpQ==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org,
 	Damien Le Moal <dlemoal@kernel.org>,
 	Niklas Cassel <cassel@kernel.org>,
-	ATI Inc <hyu@ati.com>,
-	Jeff Garzik <jeff@garzik.org>,
+	"Martin K. Petersen" <mkp@kernel.org>,
 	linux-ide@vger.kernel.org
-Subject: [PATCH 6/9] ata: pata_atiixp: Compare PIO mode index against wanted_pio
-Date: Fri, 11 Dec 2026 11:40:17 +0000
-Message-ID: <20261211114020.3542807-7-lee@kernel.org>
+Subject: [PATCH 9/9] ata: libata-core: Iterate all matching libata.force entries per device
+Date: Fri, 11 Dec 2026 11:40:20 +0000
+Message-ID: <20261211114020.3542807-10-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261211114020.3542807-1-lee@kernel.org>
 References: <20261211114020.3542807-1-lee@kernel.org>
@@ -65,41 +64,114 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-In atiixp_set_dmamode(), wanted_pio is a raw PIO mode index (0, 3, or
-4), whereas adev->pio_mode stores an XFER_PIO_* constant offset by
-XFER_PIO_0.  Comparing them directly is always true and needlessly
-reprograms PIO timings on every DMA setup.
+ata_force_get_fe_for_dev() returns only the first ata_force_tbl entry
+matching a device's port and device number.  When multiple
+comma-separated libata.force parameters apply to the same device,
+ata_force_quirks() and ata_dev_get_max_sec_quirk_value() inspect only
+the first entry and silently ignore all subsequent quirk or max_sec
+overrides.
 
-Subtract XFER_PIO_0 from adev->pio_mode before comparing with
-wanted_pio, matching atiixp_set_piomode().
+Pass an index cursor to ata_force_get_fe_for_dev() so callers iterate
+through every matching entry in ata_force_tbl.
 
-Fixes: 669a5db411d8 ("[libata] Add a bunch of PATA drivers.")
-Closes: https://sashiko.dev/#/bug/linux-a0c20819-a4f9-42af-a06f-e7d4e643779b
+Fixes: 873abd72b8b5 ("ata: libata: Add ata_force_get_fe_for_dev() helper")
+Closes: https://sashiko.dev/#/bug/linux-1748ca30-c90a-4890-b35b-2e821c01dd90
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
 Cc: Damien Le Moal <dlemoal@kernel.org>
 Cc: Niklas Cassel <cassel@kernel.org>
-Cc: ATI Inc <hyu@ati.com>
-Cc: Jeff Garzik <jeff@garzik.org>
+Cc: "Martin K. Petersen" <mkp@kernel.org>
 Cc: linux-ide@vger.kernel.org
 
- drivers/ata/pata_atiixp.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/ata/libata-core.c | 41 +++++++++++++++++++++++----------------
+ 1 file changed, 24 insertions(+), 17 deletions(-)
 
-diff --git a/drivers/ata/pata_atiixp.c b/drivers/ata/pata_atiixp.c
-index 4c612f9543f6..a9eda86aa3e6 100644
---- a/drivers/ata/pata_atiixp.c
-+++ b/drivers/ata/pata_atiixp.c
-@@ -193,7 +193,7 @@ static void atiixp_set_dmamode(struct ata_port *ap, struct ata_device *adev)
- 		wanted_pio = 0;
- 	else BUG();
- 
--	if (adev->pio_mode != wanted_pio)
-+	if (adev->pio_mode - XFER_PIO_0 != wanted_pio)
- 		atiixp_set_pio_timing(ap, adev, wanted_pio);
- 	spin_unlock_irqrestore(&atiixp_lock, flags);
+diff --git a/drivers/ata/libata-core.c b/drivers/ata/libata-core.c
+index 6e5d8b0061cf..ff3289c9fba9 100644
+--- a/drivers/ata/libata-core.c
++++ b/drivers/ata/libata-core.c
+@@ -488,19 +488,18 @@ static void ata_force_xfermask(struct ata_device *dev)
  }
+ 
+ static const struct ata_force_ent *
+-ata_force_get_fe_for_dev(struct ata_device *dev)
++ata_force_get_fe_for_dev(struct ata_device *dev, int *idx)
+ {
+ 	const struct ata_force_ent *fe;
+ 	int devno = dev->link->pmp + dev->devno;
+ 	int alt_devno = devno;
+-	int i;
+ 
+ 	/* allow n.15/16 for devices attached to host port */
+ 	if (ata_is_host_link(dev->link))
+ 		alt_devno += 15;
+ 
+-	for (i = 0; i < ata_force_tbl_size; i++) {
+-		fe = &ata_force_tbl[i];
++	for (; *idx < ata_force_tbl_size; (*idx)++) {
++		fe = &ata_force_tbl[*idx];
+ 		if (fe->port != -1 && fe->port != dev->link->ap->print_id)
+ 			continue;
+ 
+@@ -508,6 +507,7 @@ ata_force_get_fe_for_dev(struct ata_device *dev)
+ 		    fe->device != alt_devno)
+ 			continue;
+ 
++		(*idx)++;
+ 		return fe;
+ 	}
+ 
+@@ -527,19 +527,19 @@ ata_force_get_fe_for_dev(struct ata_device *dev)
+  */
+ static void ata_force_quirks(struct ata_device *dev)
+ {
+-	const struct ata_force_ent *fe = ata_force_get_fe_for_dev(dev);
++	const struct ata_force_ent *fe;
++	int idx = 0;
+ 
+-	if (!fe)
+-		return;
++	while ((fe = ata_force_get_fe_for_dev(dev, &idx))) {
++		if (!(~dev->quirks & fe->param.quirk_on) &&
++		    !(dev->quirks & fe->param.quirk_off))
++			continue;
+ 
+-	if (!(~dev->quirks & fe->param.quirk_on) &&
+-	    !(dev->quirks & fe->param.quirk_off))
+-		return;
++		dev->quirks |= fe->param.quirk_on;
++		dev->quirks &= ~fe->param.quirk_off;
+ 
+-	dev->quirks |= fe->param.quirk_on;
+-	dev->quirks &= ~fe->param.quirk_off;
+-
+-	ata_dev_notice(dev, "FORCE: modified (%s)\n", fe->param.name);
++		ata_dev_notice(dev, "FORCE: modified (%s)\n", fe->param.name);
++	}
+ }
+ #else
+ static inline void ata_force_pflags(struct ata_port *ap) { }
+@@ -4559,9 +4559,16 @@ static u64 ata_dev_get_max_sec_quirk_value(struct ata_device *dev)
+ 	u64 val = 0;
+ 
+ #ifdef CONFIG_ATA_FORCE
+-	const struct ata_force_ent *fe = ata_force_get_fe_for_dev(dev);
+-	if (fe && (fe->param.quirk_on & ATA_QUIRK_MAX_SEC) && fe->param.value)
+-		val = fe->param.value;
++	{
++		const struct ata_force_ent *fe;
++		int idx = 0;
++
++		while ((fe = ata_force_get_fe_for_dev(dev, &idx))) {
++			if ((fe->param.quirk_on & ATA_QUIRK_MAX_SEC) &&
++			    fe->param.value)
++				val = fe->param.value;
++		}
++	}
+ #endif
+ 	if (val)
+ 		goto out;
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
