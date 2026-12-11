@@ -1,58 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796989240;
-	b=Dtu2rIGAt61o7UkL+Wl3gFQQtVx3Zc+sM5YdwnLcrH0mvdjdoWsrjvjKU5sROs+1JtoP
-	 W5FnHqtZXwpzURepi5ed/QxCnmXgW8l0GaLq7okVmBcjxqbm/J+Sy+3uR7+xpyIRiTHgo
-	 K6lRJvhdmHRSJp2J6Paw8+OaUh0xc18x9Z4T10pNijd2L4iQwNh8OwqhDLeeqSfTAmwsA
-	 7nfh0UIyp0KNR2IbS15cyN4F+BW99tRelR4Fhz5VklSGzZniYKDT5rCduKDr+nsUzpCh7
-	 o9CDiYI4efmb9BaKdtGoYACii1YrMf4PfU9HY71ShuQ0JCLs5YvvYA+gqV/qVG0PXkQ==
+	t=1796989242;
+	b=0LsiwmcZaNkpkzzsnMY1E3g7YMUDG8kwVW9/UGF8iMGSUt+PSSWo6UAjEDXF3mTRVdN6
+	 KHfDsA6c+tx9VdQ+QCTEQARRgT6Lj56xEfVrr4DFAYloD7ocV17yO6s5DASTFiyyc5nxg
+	 gps1FbpOaSEhQRs7BsjBib6EtveoULoS2hfBM2t6LI3KJxzAOk4K4j84U+VpJ62jYXTtW
+	 5uNHOaInxcn3WSpP5y2hrphB83tq7qJMAvdfKMIijNyAyT0ntuNzKJX0yPYh+ulwzuL60
+	 ga7f3DcfI5O1r+O8qlTaU4iE/ig7rP97lHyHsXWiGNuWCdR290QNlrgFw/LLg6XKOeg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796989240;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796989242;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=Ce3uLX7dOS9FOnom/ul2UUIFL8K7wTrMLGhkk6MhOWc=;
-	b=pKTFmf7xHwO6PLMiboLiT4lM/FeGcBgSiL7zOs5gTVdbyeSjssL0iD3eUqUBRTGn/W4j
-	 3wtk4NSdnoE08UA37DyG8CaNxtvGB+Sj+DNB1y89O7WNvlXFq7l/uPWhtz2/RLCco2+U0
-	 jSDizVKROD7Sw71PQcWfvfR7HfqrzM1PDTHBI5PlpoM4yumpO2yqx7u/+dadBYyNmvEd2
-	 vfKVEju9nZHAsd4Ri3mtiHY8ec7+pQPsCpdi6q22Z4vzwogokFAsNizUUglo8jPetpsEu
-	 P/shNw13DE8TY196nRgaH01jXv8QZLEKt9R4tyWvpl0eh2Nota9ivlTAhPfdTDSaRHQ==
+	bh=zUkvyn3tEAG9Zc7jqZpQ0ZomVtIQuePjMyzQWceVxFo=;
+	b=VOO8igK21FaiBdgSOcdo5YKHbR2ZcM9/ekAIAB/FsLslOoc7nbyYeW57cH6uQWuX/0ly
+	 3cixlPo2JSYhBOAOvmn8vulR1j4BoPaageQRwnTuWvqZewXWaydQjP0WGhgzuhiXISBgq
+	 WueQCKYq/nhxPd3d4EKRdPrMGtBxOUXSHkLlcJ44rM6pCOqYOQzei0GDmHdI09cqNS5aD
+	 DdQ/M7AQa6HEk57nqEVBoYrWRYYERdoErYfxjPJnmKitv5QPjCsY5AkEyjWIo9XVikfur
+	 D7sEgj5tdv3FHZzMLrQvWICIi3P86XCbq+y+as0/kQ8wcPn6Hv5/Pq+71y38TtKZFCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OGIKaxVZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="BnO/KrXA";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB220606A325;
-	Fri, 11 Dec 2026 11:40:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2323D606A329;
+	Fri, 11 Dec 2026 11:40:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OGIKaxVZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 237511F00A1F;
-	Fri, 11 Dec 2026 11:40:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BnO/KrXA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2F0651F00A04;
+	Fri, 11 Dec 2026 11:40:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796989239;
-	bh=Ce3uLX7dOS9FOnom/ul2UUIFL8K7wTrMLGhkk6MhOWc=;
+	s=k20260515; t=1796989242;
+	bh=zUkvyn3tEAG9Zc7jqZpQ0ZomVtIQuePjMyzQWceVxFo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OGIKaxVZgKopKxbDT5WlIzR1hzoBx9dU7d2i1zjm6qxe5qEH+SA14DuK42fAB6Pzj
-	 B9auWinBBVt4jEkYiW8blHowYxgzl97MbsWwR9wP/lKAiAxxg1bpoVOH0af/n/ePFK
-	 b6qPZV1dmZzKVwZEXNw/PrZF6QL/0y4AtVBQMxIMQaFuQ79TJUvcACZ8Q+vAVOTfwB
-	 YmEgWDjQBLnAyNMi4n2fW7Q+wUoZoN8nLpzVu76MEeE9muatUJWiVeUYOtITND1ti0
-	 z2GcZ0bssllT5x/O98Neerv5i1tQiIWfBp1OyusURMqrC6uV5Ze3mdXqQdpW0b0DX7
-	 XOF9eMxuB5eTw==
+	b=BnO/KrXAawBcbFRb/MOmgR1oF2llsFLeZum50mkBp/qnQCdZZrQgAXY/sTVZe7is1
+	 wd+eGEILdcMFF5aTkoHas+cqc6J2FHiitPFlpqKiAkZ5sOVe+VnSRWFMUYOVThHOvV
+	 WPIbsBD6MpJVGPg3EjSmI3m/zdYmelxtiimk1Xb1hgyoMMn08cA2G+ktBXc+yKLA7I
+	 hg50RYEeqvskx6u8EzwUePGKda72RAP2wpWoG2mHlMyj/crJsP+Wz0zSLPQo9tgS5k
+	 ATWuamhBO5RNBkLD9IOeRhBDKc+ju6QaOs4tPQoO22I+CaO2X4qGWnVWRBc7OvliHZ
+	 IVw8ggZ6ZQBhA==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org,
+	Patrice Chotard <patrice.chotard@foss.st.com>,
 	Damien Le Moal <dlemoal@kernel.org>,
 	Niklas Cassel <cassel@kernel.org>,
-	"Grant R. Guenther" <grant@torque.net>,
-	Hannes Reinecke <hare@suse.de>,
-	Jens Axboe <axboe@kernel.dk>,
-	Ondrej Zary <linux@zary.sk>,
+	Francesco Virlinzi <francesco.virlinzi@st.com>,
+	Alexandre Torgue <alexandre.torgue@st.com>,
+	Tejun Heo <tj@kernel.org>,
+	linux-arm-kernel@lists.infradead.org,
 	linux-ide@vger.kernel.org
-Subject: [PATCH 7/9] ata: pata_parport: Suppress sysfs bind and unbind attributes
-Date: Fri, 11 Dec 2026 11:40:18 +0000
-Message-ID: <20261211114020.3542807-8-lee@kernel.org>
+Subject: [PATCH 8/9] ata: ahci_st: Resume host if asserting power-down fails during suspend
+Date: Fri, 11 Dec 2026 11:40:19 +0000
+Message-ID: <20261211114020.3542807-9-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261211114020.3542807-1-lee@kernel.org>
 References: <20261211114020.3542807-1-lee@kernel.org>
@@ -67,43 +68,47 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-pata_parport manually binds devices on a bus without probe or remove
-callbacks.  Because protocol drivers do not set suppress_bind_attrs,
-writing to sysfs unbind triggers device_unbind_cleanup(), clearing
-dev->driver_data and causing a NULL pointer dereference when the device
-or port is later removed.
+In st_ahci_suspend(), if st_ahci_assert_pwrdwn() fails after
+ahci_platform_suspend_host() has succeeded, the error is returned
+without resuming the host.  The PM core then aborts suspend without
+calling st_ahci_resume(), leaving the AHCI host stranded in a suspended
+state.
 
-Set pr->driver.suppress_bind_attrs = true before registering protocol
-drivers.
+Call ahci_platform_resume_host() before returning the error.
 
-Fixes: 246a1c4c6b7f ("ata: pata_parport: add driver (PARIDE replacement)")
-Closes: https://sashiko.dev/#/bug/linux-29f8f6f1-5df3-4867-9a00-d0348703225d
+Fixes: 761a8c2765df ("ahci: st: Invoke AHCI Platform Suspend/Resume")
+Closes: https://sashiko.dev/#/bug/linux-15a09df7-d72d-4398-bee6-995947513768
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
+Cc: Patrice Chotard <patrice.chotard@foss.st.com>
 Cc: Damien Le Moal <dlemoal@kernel.org>
 Cc: Niklas Cassel <cassel@kernel.org>
-Cc: "Grant R. Guenther" <grant@torque.net>
-Cc: Hannes Reinecke <hare@suse.de>
-Cc: Jens Axboe <axboe@kernel.dk>
-Cc: Ondrej Zary <linux@zary.sk>
+Cc: Francesco Virlinzi <francesco.virlinzi@st.com>
+Cc: Alexandre Torgue <alexandre.torgue@st.com>
+Cc: Tejun Heo <tj@kernel.org>
+Cc: linux-arm-kernel@lists.infradead.org
 Cc: linux-ide@vger.kernel.org
 
- drivers/ata/pata_parport/pata_parport.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/ata/ahci_st.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/ata/pata_parport/pata_parport.c b/drivers/ata/pata_parport/pata_parport.c
-index b5703f33c66d..09e1e5522e15 100644
---- a/drivers/ata/pata_parport/pata_parport.c
-+++ b/drivers/ata/pata_parport/pata_parport.c
-@@ -586,6 +586,7 @@ int pata_parport_register_driver(struct pi_protocol *pr)
+diff --git a/drivers/ata/ahci_st.c b/drivers/ata/ahci_st.c
+index 7192769311f4..2b585f81c4d7 100644
+--- a/drivers/ata/ahci_st.c
++++ b/drivers/ata/ahci_st.c
+@@ -198,8 +198,10 @@ static int st_ahci_suspend(struct device *dev)
+ 		return err;
  
- 	pr->driver.bus = &pata_parport_bus_type;
- 	pr->driver.name = pr->name;
-+	pr->driver.suppress_bind_attrs = true;
- 	error = driver_register(&pr->driver);
- 	if (error)
- 		return error;
+ 	err = st_ahci_assert_pwrdwn(hpriv, dev);
+-	if (err)
++	if (err) {
++		ahci_platform_resume_host(dev);
+ 		return err;
++	}
+ 
+ 	ahci_platform_disable_resources(hpriv);
+ 
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
