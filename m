@@ -1,47 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.164
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797251646;
-	b=JV4oZH5vG3VqGDPX98VLRsxda3liDTH2EVIhtNhqD5VZSzkcVP7BK7p20n9ECy3j2lj+
-	 qcAK3YJsMs2LabMvNJAL5gsuj+vSLApRWmcNrOl+1P9IKZDy9GgPwfb46tvNcWPqsM0CW
-	 ssbOamGT1eRwejBWzviszplNC46NExKYA/ThTlFnx1rdC52srhBcESJmPwPcFHapxfjY3
-	 zakL9WhRWr1x/zHd6RrgxqPk6gOOuCY/PC1F/hZVT7de8mnJ2xZLle3BapqioISHGaxeB
-	 5WYgSYDTTK6J42ChfKr8/VbZkvqmm/WEdjQy3rZIjN31+KBrJhcXl4KvEi0+2jwB6Cg==
+	t=1797254012;
+	b=1t615ymbOksPze885jZMce7H1aaeLBhd3Omv9xo3+9upIEzuQU1OeCK4D32qMUE6uPAB
+	 jj+IED5a3xJpmPiJ+SDIHP/0H2cNd7ZT58Ztq0de/56Hd7g68RuRAtNkHMiJ9D8gqgfdl
+	 CSpj19g/JstL+O4Gy2yriDsraE9H0yccTkkJ6NloszFCruV0WVx9lYh0v7JlWXmj4U77t
+	 IFH7nhoAqmg2X0ELt58XWSDGPp0Et7RS9TQQt1NaemLhs39Lyd7506dIIVgubnuZVI/UT
+	 OiIB07cmu45eZBXjgjTNbQzQ+9KgzJANSUGOtaZV7wG8EwwM2Fty6FtjiIPBB81tvSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797251646;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:Organization:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=crt3UaYoMBW7dz0+JOjBNy8ucFwDeTtHAKcSusxYmQc=;
-	b=ocIHsDMkZfefhar5vKGV16coAYriXmSAe1sRNYnaW04SRpgACLGxXsqBoU2qF1Gs2KqK
-	 gYgIQPHV0mewmoVEGFZiV9TLYl2Xvm+KQ7U2L1ryw+ezVRhw66iO5HVmyd3EgjJvwXxBL
-	 1hOTk5CDVRVArMXDMZtMgx+7rLzTCnmINRY2faRx4VyYP1RV1qL9SH98X0GutFpee+oEo
-	 F0KvZc5/hHxO/BvvqyJVAxpun/n1NEg2xwgLRA0+tYjXt69I643G6xSz6Jha8kzHd7qYH
-	 a1uEsvnVg1Ymom3INjTCci1nDnJPspyBLWFA72TDa+CFdoSLntyOtk8iuMT51GLN5GA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797254012;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=WMeQdJDjFdScaBFrvphIjByUHcLDu9O5GH9OQ7hWH2k=;
+	b=Qd0VD+oG1F9KVaLT3wb9SRwvp3FaSBvuS/TMlgmaPzBaH+h8Zv6ez13OaE8RsOdeJTDO
+	 gtg+j4MEVNjg0x0qBcv+BpqbqzSCJZxQTlv5Z7j1LJNHIYqlo6S2FKiDs6LIKE1APUV5w
+	 pzJJ/z0roLs7NtUavQUfiiDYhhpQhvO+OPnJIXoOVuqV7mI4khvn68IBXx/N1iiEQkye7
+	 NalR7YUrhKadqPlm6A+KHS/qQyGfKf8zldCxAr1lEQALDGucpSfAD2IPXnwmYuirjAlB1
+	 gI9kq19i1kOa6kaQsrQDDl80H8SsRAtVfJMhdD6Bp23GY4Z/QpOYbFnPr9sZ6Gb9NiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZO7zDCEY;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=BwpN8s7e;
+	arc=none smtp.remote-ip=203.205.221.164
+Received: from out203-205-221-164.mail.qq.com (out203-205-221-164.mail.qq.com [203.205.221.164])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9A81606A31D;
-	Mon, 14 Dec 2026 12:34:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A4CC606A327;
+	Mon, 14 Dec 2026 13:13:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A4CC606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZO7zDCEY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 755661F01563;
-	Mon, 14 Dec 2026 12:34:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797251646;
-	bh=crt3UaYoMBW7dz0+JOjBNy8ucFwDeTtHAKcSusxYmQc=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=ZO7zDCEYD5OUGMn5ZBxmBgLH4Lvqd6RUNR+Pj7C/COD3KVEIhK/azptUtH8/FGX+v
-	 yhOjEGZ25yvt20Wo302zyCqAKMilFAaALhWv++GRKmot2GujFwpQHVxkIWYWnffShZ
-	 lYjV1NyhYC3n93hAmPs7jfe4EgSIkycThjO1oo0tCFuqrAjgauw8E6WmiQQWhzYEZu
-	 qXCNmQXBU8wsxhs8qB6P4xZ3Xo7gxT+DnsynyHRj7liR7IbMS8qkuzi/7A3NRsnPC7
-	 mh6d1jwyOuWWm5H5jQegl7/iulhe6Xa5HgWliWrqx0Er+P+ezGIq5Bjz3FVUALr3L5
-	 Tz86P4buxESyA==
-Message-ID: <19858953-89c0-4212-a3af-e75d20e00bd0@kernel.org>
-Date: Mon, 14 Dec 2026 21:34:03 +0900
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=BwpN8s7e
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1797254005; bh=WMeQdJDjFdScaBFrvphIjByUHcLDu9O5GH9OQ7hWH2k=;
+	h=From:To:Cc:Subject:Date;
+	b=BwpN8s7ebKcYtExC4r+YDg3FyKnSxoOiQdNntduJMaqekpa/5iIRiMZg2bRy2iTFa
+	 91UfLB8DpPhXtpDL50YpT5W3Wars+WXXJuqAPWyi91ekykCPo4V8ExXDqry80FGdRm
+	 05Beu2D3fwYgnpZcSZ0+nW6KLJM6/6IvqymRp4xs=
+Received: from DESKTOP-6LNKCJL.localdomain ([111.199.66.152])
+	by newxmesmtplogicsvrszb51-0.qq.com (NewEsmtp) with SMTP
+	id 351BA62F; Mon, 14 Dec 2026 21:13:17 +0800
+X-QQ-mid: xmsmtpt1797253997t5biczw93
+Message-ID: <tencent_A897533577555DD70A2D2126783CB4D91607@qq.com>
+X-QQ-XMAILINFO: MRMtjO3A6C9XVGkyX4rN4H53KDLryxX8xQDJxls3Uy9UmqgsYfBxZXSme75Fem
+	 4Mk2m0W2MmLWctLkDbDU+myVS2Q+Ay6TTLFEMWvdR9VsBd4lyDPG2FCwixGYPGpbQv2Wvh6rU9gm
+	 RaEELMI47c4jgsOVFIiP8xHqSChhgdLmNG1f0oUDutayHyY8btphGF1rCuDAiOSA8zpS9xnQrkAx
+	 cRl4ghGhm9NCDgjuQWsHSpRU04wU0NI955dvS7bT1P6gMxCtLVQ8akLraj0hJAYKt403t7XUGyAd
+	 tej3Bb1MLAOk6EpkD3S+tDawevY3z421B9lhd6o9wGdsJCmiew3Vqn7Jyk0EGnX1shnHX9C7levm
+	 M2QfDnidmnNg2JYx8CbuE8B4POAM6eM4O3DzsZ5pTgM1Qfi98zUzrqKAB7zzXB9O22z0XGjAQt/U
+	 Ee2G9h8GubIt0yxxDOPs938JPiPrcIQ6crqOVSl+b0YJEbhmexcDnmjgARKnoxIf1QWbJVjawQ+3
+	 qEoN35XetwkAhvBC9c5KkUwFsBSbO3VI7dumstzjNg6JYB+3XfchyBW+Eazv5+fNDHi4hlx+MlhJ
+	 Y6xybaKYFIIRz3JLTjC5FKFxU9vqyt+9JIOQLEx80feiwhiPL+NB0E/iDjFZMhK32DXqTcsAanS1
+	 3AIcxYTWRayJYfG8NoTFN7CPV05R7WW2w1JixoAr9IoRZ1QIjmzywRt0SyhQCYmnkhlhH20brrO1
+	 fqpozhAmHnOEiY3BuNOV0faAHbD/UZGzyrYbp1fj3Ol8RyAlJF82rXFBjyHP9CCEYlw2h3DrzRYd
+	 xIbmCmPmY+u+ZqS8HsJMvSVmIg3kyDMOnVItT/wPkJV/UCDokaiec2smZqSnHRo4syiCw7cf5B30
+	 M2TyzQeQBT6/YlgVvZbjpNBR+lZ+c/Tn0ozZKT4zbHS89FOkWFDxvTq4Jif6S+AaABOFlNL60Rc+
+	 C6mbxQv/u9SAbjQ9s+j21rxFZWCfS+zLTUIDKOolWaMeV62Kt5Y2VndykooL30WmVhpyR/VgaLSZ
+	 KdHfiSQyobyE1w+oUzDLK25KbwpazsUbSpaj2YI1F8UsGypudJJhV6YxLTHuGGgeGK4ceuJPQ6x6
+	 E/F6PwqukyZP1jhNg=
+X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
+From: Jingyi Sun <1045704958@qq.com>
+To: Damien Le Moal <dlemoal@kernel.org>,
+	Niklas Cassel <cassel@kernel.org>
+Cc: linux-ide@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Jingyi Sun <1045704958@qq.com>,
+	stable@vger.kernel.org
+Subject: [PATCH v2] ata: libata-transport: avoid 32-bit overflow in ata_show_ering()
+Date: Mon, 14 Dec 2026 21:13:15 +0800
+X-OQ-MSGID: <20261214131315.697-1-1045704958@qq.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-ide@vger.kernel.org
 List-Id: <linux-ide.vger.kernel.org>
 List-Post: <mailto:linux-ide@vger.kernel.org>
@@ -51,59 +80,47 @@ List-Unsubscribe: <mailto:linux-ide+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ide+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] ata: libata-transport: avoid 32-bit overflow in
- ata_show_ering()
-To: Jingyi Sun <1045704958@qq.com>, Niklas Cassel <cassel@kernel.org>
-Cc: linux-ide@vger.kernel.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-References: <tencent_D8D371F7755DB58A56A17CF877349216E407@qq.com>
-Content-Language: en-US
-From: Damien Le Moal <dlemoal@kernel.org>
-Organization: Western Digital Research
-In-Reply-To: <tencent_D8D371F7755DB58A56A17CF877349216E407@qq.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 12/14/26 19:14, Jingyi Sun wrote:
-> In ata_show_ering(), rem is a u32 remainder in [0, HZ - 1] and
-> NSEC_PER_SEC is 1000000000L. On 32-bit architectures where long is
-> 32 bits, rem * NSEC_PER_SEC overflows 32-bit arithmetic for every
-> rem >= 5 (95% of timestamps at HZ=100, 98% at HZ=250, and 99.5% at
-> HZ=1000) before dividing by HZ.
-> 
-> For example, at HZ=100 with rem=50 (0.500000000 s), the wrapped value
-> prints 027553597 instead of 500000000.
-> 
-> Widen rem to u64 and use div_u64() so the sub-second nanosecond field
-> is computed accurately on 32-bit architectures.
-> 
-> Fixes: f3f99d37e668 ("ata: fix "ering" sysfs time printing")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Jingyi Sun <1045704958@qq.com>
-> ---
->  drivers/ata/libata-transport.c | 3 ++-
->  1 file changed, 2 insertions(+), 1 deletion(-)
-> 
-> diff --git a/drivers/ata/libata-transport.c b/drivers/ata/libata-transport.c
-> index 95862dc34419..a9fae8465201 100644
-> --- a/drivers/ata/libata-transport.c
-> +++ b/drivers/ata/libata-transport.c
-> @@ -394,7 +394,8 @@ static int ata_show_ering(struct ata_ering_entry *ent, void *void_arg)
->  	seconds = div_u64_rem(ent->timestamp, HZ, &rem);
->  	arg->written += sprintf(arg->buf + arg->written,
->  				"[%5llu.%09lu]", seconds,
-> -				rem * NSEC_PER_SEC / HZ);
-> +				(unsigned long)div_u64((u64)rem * NSEC_PER_SEC,
-> +						       HZ));
+In ata_show_ering(), rem is a u32 remainder in [0, HZ - 1] and
+NSEC_PER_SEC is 1000000000L. On 32-bit architectures where long is
+32 bits, rem * NSEC_PER_SEC overflows 32-bit arithmetic for every
+rem >= 5 (95% of timestamps at HZ=100, 98% at HZ=250, and 99.5% at
+HZ=1000) before dividing by HZ.
 
-Please change the format to "[%5llu.%09llu]" and remove the cast to unsigned long.
+For example, at HZ=100 with rem=50 (0.500000000 s), the wrapped value
+prints 027553597 instead of 500000000.
 
->  	arg->written += get_ata_err_names(ent->err_mask,
->  					  arg->buf + arg->written);
->  	return 0;
+Widen rem to u64, use div_u64(), and update the format specifier to
+"[%5llu.%09llu]" so the sub-second nanosecond field is computed and
+printed accurately on 32-bit architectures.
 
+Fixes: f3f99d37e668 ("ata: fix "ering" sysfs time printing")
+Cc: stable@vger.kernel.org
+Signed-off-by: Jingyi Sun <1045704958@qq.com>
+---
+Changes in v2:
+- Change format specifier to "[%5llu.%09llu]" and drop the
+  (unsigned long) cast as suggested by Damien Le Moal.
 
+ drivers/ata/libata-transport.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/ata/libata-transport.c b/drivers/ata/libata-transport.c
+index 95862dc34419..368d98ce5be1 100644
+--- a/drivers/ata/libata-transport.c
++++ b/drivers/ata/libata-transport.c
+@@ -393,8 +393,8 @@ static int ata_show_ering(struct ata_ering_entry *ent, void *void_arg)
+ 
+ 	seconds = div_u64_rem(ent->timestamp, HZ, &rem);
+ 	arg->written += sprintf(arg->buf + arg->written,
+-				"[%5llu.%09lu]", seconds,
+-				rem * NSEC_PER_SEC / HZ);
++				"[%5llu.%09llu]", seconds,
++				div_u64((u64)rem * NSEC_PER_SEC, HZ));
+ 	arg->written += get_ata_err_names(ent->err_mask,
+ 					  arg->buf + arg->written);
+ 	return 0;
 -- 
-Damien Le Moal
-Western Digital Research
+2.43.0
+
