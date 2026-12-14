@@ -1,56 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797232109;
-	b=chBHqBJCdu6orq4pr2nH4xPzKC1RGgY0ZzUq/AkkreLUH1xdl9EMdtN9eoCD3i5HOOlO
-	 CM2dCQ9t07aE8CBwU1xsLcXSmDtIw7pK5vYvOvdXgCAQH58l5MG760JfY2R0HU9P5pmWL
-	 7AMrRpU73delSWqQTIROOowRgerSz7jwEqlrDPrY3R8cphcQNUtGO3LRcTFvNw7lUoDor
-	 m4YxOKU0eyApJsFeKOxqP7a4XfiF/7WLYQa45pHmB5W3EDEmmFGO5e/XH8dgM/eT/4a9+
-	 v5E/uWKRxuD5ydWej1orYnMujGh0/1e5MPlfb0NOnnsMjMCxb7AhjD6QTiF6LC9J2VA==
+	t=1797232593;
+	b=z6GqsEuVQLpz+ImMcfV74uk74oIXA9d404pS39PeWR7gdapkmevOfNrm6ACD+JgLUDiY
+	 fy8KV61XAALkU0c50/UikpnLNosTO200uXPZbEPw8aZRM3ShOUY0AYmTvBvK4Zxp2KCm5
+	 LDcg/TNXdKwGV//VgKF0P50xZsrCrfuzAlVgYjTUm5Ujf7mH0+FKN9Us/eTMJpVACrUmm
+	 trTK+F+ABZ3xICJAsXk8IL11JM3z0ZnARMTF31uuCfA02qG5aQ5pcynVTO4Kco1vizIYZ
+	 px/9Q6wIBeRmryb/gLmwPymB11x6Pdglms5wu9dRVxq4JGGibFs4LHeN7Du88re3NQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797232109;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=AhWb5FdHK0idO388++ROsQ/q4TpaMg7ubCXcLAT1f2U=;
-	b=drSETJNtH2ZcOb+G4L4vln2exyFx/9Z7J3KQo9Z7EsjyA99HZBu4ntoqGL3/qgcjthwR
-	 ghYNzg7GbNYdCRigxkR7gMVBhaNca3Y0qCf3tqzeHo+jvSPM9WTj5OfUbQUi7O08hcV/j
-	 I5tjHzZsoIBwAlrwiV2pqFaAIjCh4jn6l8ZZOlXDYxrkR6Qzs7aoW0GlHslt7ewbambis
-	 ykzGtiKznvHiKumqn/wuO1U7mRaWglsjbX/uGUcgyKK7vboqUSi7bXjyFb9K30R2MAaPi
-	 eJiGkGxluOqlF1ZlTgFCaucI4REvrnw/1yDfOFUBQ2F3fkvqrB6rxATN70ZH2Js4/NQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797232593;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=tqjIzG/+9ztGVt5tgtnuRGaMd2GhmGUQ5XCtG93U+T8=;
+	b=aYEHb0ENeN35wfxTKEODy2KRaljyZi4OIfCMni1GPtI7uMv6gCO3uRb/u8UZClLkXsZ1
+	 f2ZKNUNnTQ4rTfw45ABWEIbtEinBOzwqL1foqEAhQABHSIorFR7YfkQKQ3Q/PZmg7JcXT
+	 lv5iuuc/Mf7Wq12xxd8x6IzCvdzG0+XaTCVopAl4CmLVacS1J4T16nHzFjTl0R6jT840D
+	 oSARMu3k3IohMIkubL4smp4Qcy27ywcfSKkDUQndwsk0Le38esM4gdV5gAFLWDO97hfET
+	 uP5A8ZODzcj9qbGIPG6SpLNF+pFmuK1jvHfkaX1c0cuQO+5/J3lilr3kqopju6h8PCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RyQ4mO1O;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=F+Uu5WJj;
+	arc=none smtp.remote-ip=209.85.214.177
+Received: from mail-pl1-f177.google.com (mail-pl1-f177.google.com [209.85.214.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CAD4606A327
-	for <linux-ide@vger.kernel.org>; Mon, 14 Dec 2026 07:08:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD918606A31D
+	for <linux-ide@vger.kernel.org>; Mon, 14 Dec 2026 07:16:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD918606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RyQ4mO1O
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 746C81F01563;
-	Mon, 14 Dec 2026 07:08:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797232108;
-	bh=AhWb5FdHK0idO388++ROsQ/q4TpaMg7ubCXcLAT1f2U=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=RyQ4mO1OhEW2KQf/KrmfiR3Dr7cf4LR8FwNyROmYksod/pcuOQu/5YB2lGCxCblNl
-	 ZwL3JpzBxRAaVpZU1Pwy69K2BXhP/GBVNs9SPBZOzgLADkPVC8F46hfboN69DtVyO3
-	 Sjml45CHHliAaS4gFAh3TeHubMBzVxU989UUfYH78yJH5sII2XlpmkakEDln7AZVcw
-	 heHV323mX/UndeZnEw0WbeaJ6gmqqvPjx5q1FO2qhYIEU7pzsYq3uZtq2asgbz8a5D
-	 7nQSGYtuSu22yoo9dbmVXGbTw6gkypX5ZDMT/qJfcREZ5a2K7RTu8V7TzSXQBPrP2d
-	 1+/82RGAvExKQ==
-Message-ID: <sashiko-outbox-267955@kernel.org>
-From: sashiko-bot@kernel.org
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=F+Uu5WJj
+Received: by mail-pl1-f177.google.com with SMTP id d9443c01a7336-2f04e3bf46dso24910015ad.2
+        for <linux-ide@vger.kernel.org>; Sun, 13 Dec 2026 23:16:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1797232592; x=1797837392; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=tqjIzG/+9ztGVt5tgtnuRGaMd2GhmGUQ5XCtG93U+T8=;
+        b=F+Uu5WJjmMpTs30I3GUECRtIs5YccjjCwTUFvwKf2WTaD1wix/YZ1KJYuN5QEktzCF
+         9jeZEvTKE6h2As1JM1Kp3SK8wwoF7+RnQruz4ZY+qOSAQVuo6dUaTxn/OdzPXbqpJd84
+         TiCMBtZqZW2Pu9PxA3muimjPxxjIJTNID9s2+ZtBBVzD8bXwdSVG1Z48xL07M9nztYyg
+         He9Y/oeLqA8cmHGErzn6Al7kfce/w3CFgy4iIWLauDK7wyMdQGAdBJSQkPisTuDy0cVE
+         nwtUSGXcgnI584Yr6tH4kGvNlJohYWfbba6pOb8VG3xzUaA/vSCpOOVjh1rJXy4AtH4f
+         euvw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797232592; x=1797837392;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=tqjIzG/+9ztGVt5tgtnuRGaMd2GhmGUQ5XCtG93U+T8=;
+        b=p85sb181zEQNCPckNwgrapzUsqNNWH2WDU7i7Wx7Vhd6lt7IoZQPvm6QMtgWq6RYHG
+         32mTexs3vwFVK7lWyKnIY9/aEsrAedOJGDgo8xP1LTzM09ACyNw0kzWqoAFFEHm6xj+L
+         f5yUJnwQEkT4A3AT6gwvXObbSB6VhDPwvhTEvsNZTyC00lX1aEBI0pZOid7sO95OruR1
+         xNDdnui8ia+oTX0a0WouTHQxTNIXSHy1/z7JNbOFw9zXAxk84od0oP20dL8eNZ/wxS6u
+         PSWFijeiJ/Zb32PM8xUVhBMwQ+kjyDqe453LD1W894DgKfhy/QqG8lxMtMaiJhPMe2nr
+         nbgw==
+X-Gm-Message-State: AB4q+uEQrHLCkuB+gEK+tnteWozm7hGJNqKog5pdOKIEdlxoHY+TfmIw
+	kVaN9v4KYGN+bUcFXdiUyk/QG6NAvTKsp0Gy8evPBZh7e2ouCamPl6blfo4XLFyl1Dg=
+X-Gm-Gg: AZFdTZdChW7AY83dgxx766wLr463Mbcwj3ezDNDwMPhGrcnBgMf+sFownfHvfisrozd
+	39ukcDWO3FKuVc1et7mazyRbWc3e9gXeU5YB3UHa3EtUEYM1IQ0Vn5c35zfQVi0xm/K0R4Ex3aU
+	SWrq5PJFsJKO+nwHziywxtZuRze/vYMxxlIx8sK3d9DSNv56etxj9htphFQ9soaZP4hnhCcZJSb
+	XAR/3is+y6ZdPQbfRR/VmZmIRvhcCZicR0U65ftTFNUlgpLI/8ank08KHoollQAA5dKlzLFW3uN
+	BWqHAXK6Qmw5ePBQ6BcBOoU3+0XVgZ4zRWBve+smSCD3+nBvBn02A85C1MsQWpZGwew9UniYo5H
+	3kIuWKDzLoTR2DNfhOxUlCkhbULXm/NIzOJg2svgjnsoVPDals412FInjwGpnyzAAWbXNYffJ6+
+	gIwomq1CXVB+jLh3OFWZco2rQdObEhCeg9pXS7BGifWgmV3lVosxZEpDVpPUwzyuizVlzwzvmaK
+	0oKrhMBuk+1hKbEnUFEEtAetM5uBprGFF6Nc892fhCzJBOgWLL7Yvt0hWvkJr7CbWmIUu9chlSY
+	vUcbq+5CpDz5jaSqZyrMoXM5df6gZV4=
+X-Received: by 2002:a17:903:11c7:b0:2f1:6b63:14a9 with SMTP id d9443c01a7336-2f4a9212817mr43302505ad.4.1797232591736;
+        Sun, 13 Dec 2026 23:16:31 -0800 (PST)
+Received: from localhost ([122.172.83.31])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b82a61e6sm31616705ad.0.2026.12.13.23.16.30
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 13 Dec 2026 23:16:30 -0800 (PST)
+Date: Mon, 14 Dec 2026 12:46:28 +0530
+From: Viresh Kumar <viresh.kumar@linaro.org>
+To: Damien Le Moal <dlemoal@kernel.org>
+Cc: linux-ide@vger.kernel.org, Niklas Cassel <cassel@kernel.org>
 Subject: Re: [PATCH] ata: pata_arasan_cf: delete
  include/linux/pata_arasan_cf_data.h
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Damien Le Moal" <dlemoal@kernel.org>, linux-ide@vger.kernel.org
-Cc: cassel@kernel.org
-In-Reply-To: <20261214070138.102229-1-dlemoal@kernel.org>
+Message-ID: <ax-XzGcipTQLjZ0K@vireshk-B250M-D3H>
 References: <20261214070138.102229-1-dlemoal@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-ide@vger.kernel.org
 List-Id: <linux-ide.vger.kernel.org>
 List-Post: <mailto:linux-ide@vger.kernel.org>
@@ -60,98 +95,28 @@ List-Unsubscribe: <mailto:linux-ide+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ide+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 07:08:28 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261214070138.102229-1-dlemoal@kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] ata: deleting pata_arasan_cf_data.h breaks
-  arch/arm/mach-spear/spear1310.c
-- [Low] ata: stale MAINTAINERS entry for deleted
-  include/linux/pata_arasan_cf_data.h
-- [Low] ata: pata_arasan_cf: private struct arasan_cf_pdata leaves dead
-  pdata code
---
+On 14-12-26, 16:01, Damien Le Moal wrote:
+> The file include/linux/pata_arasan_cf_data.h defines he data structure
+> arasan_cf_pdata together with some clock rates and the inline function
+> set_arasan_cf_pdata(). This inline function is used nowhere and the data
+> structure and clock rate macros used only in the driver code in
+> drivers/ata/pata_arasan_cf.c.
+> 
+> Clean this up by moving the data structure definition directly in the
+> driver file and deleting include/linux/pata_arasan_cf_data.h.
+> 
+> Signed-off-by: Damien Le Moal <dlemoal@kernel.org>
+> ---
+>  drivers/ata/pata_arasan_cf.c        | 24 ++++++++++++++-
+>  include/linux/pata_arasan_cf_data.h | 47 -----------------------------
+>  2 files changed, 23 insertions(+), 48 deletions(-)
+>  delete mode 100644 include/linux/pata_arasan_cf_data.h
 
-commit ab64688a04985af92baeaca5e796af457aad992b
-Author: Damien Le Moal <dlemoal@kernel.org>
+Acked-by: Viresh Kumar <viresh.kumar@linaro.org>
 
-ata: pata_arasan_cf: delete include/linux/pata_arasan_cf_data.h
-
-This commit moves struct arasan_cf_pdata and its clock and quirk macros
-into drivers/ata/pata_arasan_cf.c and deletes
-include/linux/pata_arasan_cf_data.h.
-
-> diff --git a/drivers/ata/pata_arasan_cf.c b/drivers/ata/pata_arasan_cf.c
-> index 23717a6fd9a1d..70af0997b7ba3 100644
-> --- a/drivers/ata/pata_arasan_cf.c
-> +++ b/drivers/ata/pata_arasan_cf.c
-
-[ ... ]
-
-> @@ -177,6 +176,29 @@
->  	#define GIRQ_CF		(1)
->  	#define GIRQ_XD		(1 << 1)
-> =20
-> +struct arasan_cf_pdata {
-> +	u8 cf_if_clk;
-> +	#define CF_IF_CLK_100M			(0x0)
-> +	#define CF_IF_CLK_75M			(0x1)
-> +	#define CF_IF_CLK_66M			(0x2)
-> +	#define CF_IF_CLK_50M			(0x3)
-> +	#define CF_IF_CLK_40M			(0x4)
-> +	#define CF_IF_CLK_33M			(0x5)
-> +	#define CF_IF_CLK_25M			(0x6)
-> +	#define CF_IF_CLK_125M			(0x7)
-> +	#define CF_IF_CLK_150M			(0x8)
-> +	#define CF_IF_CLK_166M			(0x9)
-> +	#define CF_IF_CLK_200M			(0xA)
-> +	/*
-> +	 * Platform specific incapabilities of CF controller is handled via
-> +	 * quirks
-> +	 */
-> +	u32 quirk;
-> +	#define CF_BROKEN_PIO			(1)
-> +	#define CF_BROKEN_MWDMA			(1 << 1)
-> +	#define CF_BROKEN_UDMA			(1 << 2)
-> +};
-
-[Severity: Low]
-Now that struct arasan_cf_pdata is private to drivers/ata/pata_arasan_cf.c,
-can any platform code still populate dev.platform_data with it?
-
-Without external users, struct arasan_cf_pdata, the dev_get_platdata()
-checks in cf_init() and arasan_cf_probe(), CF_BROKEN_PIO, and the unused
-CF_IF_CLK_* macros become dead code.  Dropping struct arasan_cf_pdata and
-its platform_data handling while keeping only the constants the driver
-actually uses would be simpler.
-
-> diff --git a/include/linux/pata_arasan_cf_data.h b/include/linux/pata_ara=
-san_cf_data.h
-> deleted file mode 100644
-> index 9fade5dd2e869..0000000000000
-> --- a/include/linux/pata_arasan_cf_data.h
-> +++ /dev/null
-
-[Severity: Low]
-MAINTAINERS still lists include/linux/pata_arasan_cf_data.h under the
-LIBATA PATA ARASAN COMPACT FLASH CONTROLLER section, which will trigger
-get_maintainer.pl --self-test warnings.  Should that F: entry be removed
-in this commit?
-
-[ ... ]
-
-> -#include <linux/platform_device.h>
-
-[Severity: High]
-Does deleting include/linux/pata_arasan_cf_data.h break builds with
-CONFIG_MACH_SPEAR1310 enabled?
-
-arch/arm/mach-spear/spear1310.c still includes this header, and
-spear1310_dt_init() relies on it transitively including
-linux/platform_device.h for platform_device_register_simple().  That
-include should be replaced with linux/platform_device.h, matching
-arch/arm/mach-spear/spear1340.c.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214070138.1022=
-29-1-dlemoal@kernel.org?part=3D1
+-- 
+viresh
