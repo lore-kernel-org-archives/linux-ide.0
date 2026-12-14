@@ -1,92 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797223443;
-	b=ZwBkG+LAXS+bbAusFULOw/WdJpclEhMcLPslTZMTNJd+9p2yEL098FmpGrJVa8l3TR5K
-	 ouPDo1/KI8jUtHOg2QsZ78O0uYgoEnZ+XfqfX+RmchKfCd3ufGBbyk9henK6XvF5pgTNm
-	 z4STPINqyvyVTJvPrnljX08zHaD9y0xDR7/ZEO9mqr/8NbMrzjmN/tWlkoIxAoich4v69
-	 8PaW9NbQCjsjvm/aYVpwPebSdB4fc/6OMl9dSi49REX7fFLEwX55rjCYOJzIL2A8j99S2
-	 V1GuPwBTY03vPp+qusKVAlF2FuCMGVTI6TnVBxjpDN6hVT+EA3Lz3q6OZEfzlAW3fyg==
+	t=1797225537;
+	b=lwvvJmBtxjOwU57oz3LnbHLDwIppTrBa5pBW2+f4MkM+lYbOFy6985G43rWmKeDc8hmK
+	 InbLH/8xmLC0DWR5UVMUr47HqK+n84m+B2mEX5isybZ8AZtTWsmIL8WsiJHj9OzqMd7Km
+	 DAqiYRZI7rCpM5gWvlZ5OHafBibY3UmCf5b/PMv0QjD2XycwY2io7nfzbK6JukX2nPEHQ
+	 b+1O6DQDWjcU2r/cSs0B4HtM7uiIPGo4Gqomk6G/OlJW6g3fUbPIG+PHgSzsgmy5Rigsf
+	 hwkZw6+VZIzTeTf7BOESCu4x/tTtfqpJ/6L47ZMN1g1f5oH/mqi6rh0vkvz6NuCC7RQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797223443;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=0UnAjUTz/icWoqUnNr1sP9dUoYFC+Inr23hCb3Kl4/8=;
-	b=neHM78akTm4xwQsOKZlZMkaoV/LULSHAkbPndJdSfMG6abf7YEjtlilTV/SQOJZSTWeh
-	 wMXt+8TMWDHziLznzlgjbw3UNOUSUurwffyCNlPKpOCiaIwKqPHcHxELqD5jHU/G7wnij
-	 1AAKpziSlGpWAZ/k/sPJJ8mAPSaqxvwhTZqpAmVzTcSwIysLzWr+vuwJFc5LucnSkl9TL
-	 1ojL6v9B5awUKPuZcDCcgGbqTH2x4I5g631Q5tmkxOThYdWzWqVwAfa5NBxz1qQyMJlPd
-	 XnVgbZMbltrMeD9FkVty5Ab6XULfeB29p9DN5qbb93Rac6U0QAkdRYNl8OpnlST2WNA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797225537;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:Organization:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=I8nKDvdUYi5oQDC4eCQoOiK59qY6WBo/VAnXoRkdoKc=;
+	b=eD1Ulnbeby+A85FgVFwbPBEKx8HmSoTf5iTJ2rL7izc8Pq4g/cRfGg6ydAz1JS8urZp5
+	 1g1EHxpLUPXZCYrS+Oqu82mFhELnKAces16f0YRb1/3wN8As54BRNv8NFgpgduDIXDT60
+	 PrTIJWPNarArGzb9XmfwmC6vDAcH6Ov7XIzCNfEWp7QfLH3Lw5jO6CYxWBMzYXaqy+Pbb
+	 O6LieKzCue0i65vvIyhFau/OfdZWwQhQHmIypzd+DFCSvsg1+TtS25H7TGUwdBHlVfzE+
+	 MvnxfErvNNSGd71tXYKwFOlSCyA6ezVTwnz0Kg4a1ZOQG5asYm3VFxFku0ceQEYjlnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=X7Yc9PHN;
-	arc=none smtp.remote-ip=209.85.215.171
-Received: from mail-pg1-f171.google.com (mail-pg1-f171.google.com [209.85.215.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aN5TRKM9;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C299B606A327
-	for <linux-ide@vger.kernel.org>; Mon, 14 Dec 2026 04:44:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C299B606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3156E606A31D;
+	Mon, 14 Dec 2026 05:18:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=X7Yc9PHN
-Received: by mail-pg1-f171.google.com with SMTP id 41be03b00d2f7-ce1525052a1so947465a12.2
-        for <linux-ide@vger.kernel.org>; Sun, 13 Dec 2026 20:44:02 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797223442; x=1797828242; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=0UnAjUTz/icWoqUnNr1sP9dUoYFC+Inr23hCb3Kl4/8=;
-        b=X7Yc9PHNmevgwUminHPsidUnxX4B4GyzYxUctNEJ6EhVcTUiM2JHTYQ7KNhEoDygQG
-         gSVkJBlRneUU4XFZnc4zYCU8tgqCtxpM6jPCZ5c2xtfErMDUT1bNvweffTmaDO9tosYQ
-         TqVO9G7NSiAJgqCcEFcZ4eH5GUKlxftsjjMUTNHzdxWtfQqp17fy0It4mY38a6qAcMVn
-         8BZV5KZSsey0Q4WlxWrA0SGRo+RMpbsesnatdL/XMxwpHMRkgHLJNFnKQXOoEPotfw8l
-         8H0pDAz5fh/Bgkm5kli9TW3MQ28EJ4YOq1x1GeHugWrRp1/EJohSJ+cFytQakGKgIdwF
-         TC2Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797223442; x=1797828242;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=0UnAjUTz/icWoqUnNr1sP9dUoYFC+Inr23hCb3Kl4/8=;
-        b=XisVakpM1uzfDN/jcbdQvenD5XzrzoBVfNVRJ3yKC7DnP7gmvrSEJKlx9av9IIFV0i
-         sEyCYDpmGdBAb1jQkNa8wNmOQc76dfYxEP3IZD0pSBniWA25AAxxOdf4Lpy5qt7GGj26
-         Zz14mb3mz8bWrNjbaQrVftTncqo4cTTCMJ1p73UaBq6xQTrQYSUu2LV/wYWK5eV9oWTi
-         jCFek30TjVZh2dcmhxWXj5eiQA6WrlTe7EgHOPzCoVfNw+4QtAsgt2D67R2AlRxrlP9x
-         zfQizV3tjZgGxvJJ9QhCGF7HjAhcwFWdssCjmG29Gygv2Mv7MMsv4GBjrbXto0BkQcmM
-         sAMQ==
-X-Forwarded-Encrypted: i=1; AL+hErEUPSGI8mTP3bSxMAyNopVJLcJIcy4iP16w8unDiJn/Z/LlP+X8okYsa3MlQqo0ubt3z9NLrGG9/bE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9pc/cI7B0UhTAdCm6q9XBC72vPyrqIcp04hif2sKmMsN436sin
-	Erlp2tGILcSEprWmcN28B+snD+ey+UGq/q2wrYzi7CrVc1BaaF78cdaUqykEtxmQqpI=
-X-Gm-Gg: AZFdTZdyGKgAJAjcSYejgdextlgeX9HElK8sxUmsAanMrEh62AqYTpzB2ywasPewXGk
-	/Jv8zhvu8BWwi0eLcTGF0CtF4BEi8LPm6efCIvc/blP/xaJ70Je+tNBo6FtI4AzEbZVhkjP3zbe
-	jtjk4imJcvB5V3rEgMENyCpOwWGTzYAg7fDadjw5cT8JtsAxPj30l6jfGVX+Be/sgMmzYXu4yvP
-	CddzRYSE3TOX0pV8NdyLemjdOyDH5dmA3u/4RtL5+NnIjbPmmAGs7dhXPKnWMVSASRl1Dw79gRZ
-	ia4H2ZumHhfSqJ8LE4FhwEponOEb3MTTMVJ2NfRDbPHa463DSEQEKmSVmQmPFLM/WbStSZhkgXZ
-	qpXU5jBt761gPKn2mcSfT60Jk/NHxGI5yqEJRq3kPppogdMkJy8V+awW/9NqPQ8kDeLM/D7ev2f
-	+d8PscPAL8pYsmMvje0kK6JJ8W/pgvNNQp8FKFL+gLYCZigge2UQf5wdsB/1bgnIVOO9F2AbGvV
-	ldLZLnqVKXXj5lOo1r28RvDcJ3ErwKTADXMEdvLFE9A61IT+e4FdO0rNQJiciEOkCadr3oCPnN2
-	X1pzAYPM3tdY8SCUHSpx50ySIEGDkw==
-X-Received: by 2002:a05:6a21:e113:b0:425:b22e:f0ce with SMTP id adf61e73a8af0-425b22ef775mr499131637.32.1797223441849;
-        Sun, 13 Dec 2026 20:44:01 -0800 (PST)
-Received: from localhost ([122.172.83.31])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce1bbbcda97sm2186571a12.10.2026.12.13.20.44.00
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 20:44:01 -0800 (PST)
-From: Viresh Kumar <viresh.kumar@linaro.org>
-To: Damien Le Moal <dlemoal@kernel.org>,
-	Niklas Cassel <cassel@kernel.org>
-Cc: Viresh Kumar <viresh.kumar@linaro.org>,
-	linux-ide@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH V2] MAINTAINERS: Drop entry for pata_arasan_cf
-Date: Mon, 14 Dec 2026 10:13:56 +0530
-Message-ID: <31c43a37e5ad6a9cc0544c4c60c2d478a883d363.1797223386.git.viresh.kumar@linaro.org>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aN5TRKM9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EB8ED1F01563;
+	Mon, 14 Dec 2026 05:18:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797225537;
+	bh=I8nKDvdUYi5oQDC4eCQoOiK59qY6WBo/VAnXoRkdoKc=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=aN5TRKM9rtCGN+KLkDu+uOnLWrTUAOz3qcFFUfC/x+30PVgnTbcLd/isssqwvJE+g
+	 o3SI1HGjw1o/JCQ0U66B9d94Ftm8nPYTJSvVTO/rcxq0IucJUFrKpo6VGB0VnmRW4N
+	 pAbJKtSUrBklzGEtiXihM/xpauHUH3s/TXhKjfcDDYMD0QoOe4y0fXKECPRPeRCqQA
+	 hUDGsK8Nx6osNEQ51mPB70VQaFg+VvwlSGdYevAR0hJDfLcpgEDXdQd0QbnMs2sGwt
+	 GqD3XJ9VUGLaUfu6EAqZl2Sw1jvTpu09//fuHbuJ7N8oupfsYhfZJNF8FkZVEz7uyu
+	 u2hcbdMMpCNDA==
+Message-ID: <258fec29-ee45-4a02-b57a-4ec9e554aaa4@kernel.org>
+Date: Mon, 14 Dec 2026 14:18:54 +0900
 X-Mailing-List: linux-ide@vger.kernel.org
 List-Id: <linux-ide.vger.kernel.org>
 List-Post: <mailto:linux-ide@vger.kernel.org>
@@ -96,44 +51,68 @@ List-Unsubscribe: <mailto:linux-ide+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ide+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 6/9] ata: pata_atiixp: Compare PIO mode index against
+ wanted_pio
+To: Lee Jones <lee@kernel.org>
+Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org,
+ Niklas Cassel <cassel@kernel.org>, ATI Inc <hyu@ati.com>,
+ Jeff Garzik <jeff@garzik.org>, linux-ide@vger.kernel.org
+References: <20261211114020.3542807-1-lee@kernel.org>
+ <20261211114020.3542807-7-lee@kernel.org>
+Content-Language: en-US
+From: Damien Le Moal <dlemoal@kernel.org>
+Organization: Western Digital Research
+In-Reply-To: <20261211114020.3542807-7-lee@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-I no longer have access to the hardware or time to maintain this
-driver. Drop the entry for pata_arasan_cf.
+On 12/11/26 20:40, Lee Jones wrote:
+> In atiixp_set_dmamode(), wanted_pio is a raw PIO mode index (0, 3, or
+> 4), whereas adev->pio_mode stores an XFER_PIO_* constant offset by
+> XFER_PIO_0.  Comparing them directly is always true and needlessly
+> reprograms PIO timings on every DMA setup.
+> 
+> Subtract XFER_PIO_0 from adev->pio_mode before comparing with
+> wanted_pio, matching atiixp_set_piomode().
+> 
+> Fixes: 669a5db411d8 ("[libata] Add a bunch of PATA drivers.")
+> Closes: https://sashiko.dev/#/bug/linux-a0c20819-a4f9-42af-a06f-e7d4e643779b
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Lee Jones <lee@kernel.org>
+> ---
+> Cc: Damien Le Moal <dlemoal@kernel.org>
+> Cc: Niklas Cassel <cassel@kernel.org>
+> Cc: ATI Inc <hyu@ati.com>
+> Cc: Jeff Garzik <jeff@garzik.org>
+> Cc: linux-ide@vger.kernel.org
+> 
+>  drivers/ata/pata_atiixp.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/drivers/ata/pata_atiixp.c b/drivers/ata/pata_atiixp.c
+> index 4c612f9543f6..a9eda86aa3e6 100644
+> --- a/drivers/ata/pata_atiixp.c
+> +++ b/drivers/ata/pata_atiixp.c
+> @@ -193,7 +193,7 @@ static void atiixp_set_dmamode(struct ata_port *ap, struct ata_device *adev)
+>  		wanted_pio = 0;
+>  	else BUG();
+>  
+> -	if (adev->pio_mode != wanted_pio)
+> +	if (adev->pio_mode - XFER_PIO_0 != wanted_pio)
 
-Signed-off-by: Viresh Kumar <viresh.kumar@linaro.org>
----
-V2: Drop the entry itself and add .h to libata.
+I would prefer:
 
- MAINTAINERS | 8 +-------
- 1 file changed, 1 insertion(+), 7 deletions(-)
+	if (adev->pio_mode != XFER_PIO_0 + wanted_pio)
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 93abbb315065..6ac0e8c9b935 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -15215,13 +15215,6 @@ Q:	http://patchwork.linuxtv.org/project/linux-media/list/
- T:	git git://linuxtv.org/mkrufky/tuners.git
- F:	drivers/media/dvb-frontends/lgdt3305.*
- 
--LIBATA PATA ARASAN COMPACT FLASH CONTROLLER
--M:	Viresh Kumar <vireshk@kernel.org>
--L:	linux-ide@vger.kernel.org
--S:	Maintained
--F:	drivers/ata/pata_arasan_cf.c
--F:	include/linux/pata_arasan_cf_data.h
--
- LIBATA PATA FARADAY FTIDE010 AND GEMINI SATA BRIDGE DRIVERS
- M:	Linus Walleij <linusw@kernel.org>
- L:	linux-ide@vger.kernel.org
-@@ -15255,6 +15248,7 @@ F:	Documentation/devicetree/bindings/ata/
- F:	drivers/ata/
- F:	include/linux/ata.h
- F:	include/linux/libata.h
-+F:	include/linux/pata_arasan_cf_data.h
- 
- LIBETH COMMON ETHERNET LIBRARY
- M:	Alexander Lobakin <aleksander.lobakin@intel.com>
+As that matchees the description of pio_mode being a value starting from
+XFER_PIO_0. Any objection?
+
+>  		atiixp_set_pio_timing(ap, adev, wanted_pio);
+>  	spin_unlock_irqrestore(&atiixp_lock, flags);
+>  }
+
+
 -- 
-2.53.0
-
+Damien Le Moal
+Western Digital Research
