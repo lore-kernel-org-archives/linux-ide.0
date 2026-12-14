@@ -1,75 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.164
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797243291;
-	b=GpAWfol/7bgnBkDogdohMBnz6W+Y2MLSOaPyh/MR4RGRSZMWunUo7Rs7+ZG5U92tm7ux
-	 vcHpDYzbUOtkgXeEj2vXfSq5jV4CM/Mx4wBB/s7Lrg4JNkb5uqdr/VPbOAw9RxSFx/kUF
-	 YCBp7ybbiXoI8IAcMsoyleJFCWBbdnac9Je7pAHQQrAHZxwF/Hs+rZuKs2wnaUbMzgaXz
-	 Bn/KF6qUbO5pw4nP7nD0fyh19ilarhsE/wi8V8fZLAhF6AYQP0yYkHKFNmJQEwmlHSQV6
-	 Urztkvb6qLvfkj97XdcpQEl0DR1gcIL5eTZmgKXnrJDoeSJkr0l6TO5GHnl3pP2JuqA==
+	t=1797245563;
+	b=lurKORn+wpOy5lDJrW4SytT5SmLoockajHv9JaRHaVMaluFLq1czi+mXHvGPwqrrmenD
+	 9VOtXil1jYtZmZVZZht6Ogl0jTy61V0+zSu4wldH4DUbs4SrbbfomCcej72SVKYIMvH1S
+	 2aPe1bybt+JJ2BGiJa/5HgQq1CT8JuBvabxbaVReOf4PWkNZX3mQPmpYZlqKMRAfO9zRV
+	 GWO0PIfTKScwdyOS2WiDaDEJDo6DX9/An4X9Vs0Ma9sWi3GDmsaYIrtZDPBeP5FSa7Poh
+	 vzJaCt0iRpFESn2xPqLjg4in9X25VIKYFLB0DE/nXtdcMsHSMFIp4JFYLLx+5kuof2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797243291;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=wfNvsJVAA7lKIbwIQc49QK0cq9aiymfCOTsxDlRPOnw=;
-	b=Jn0ODzr0G680Df8X5sdlp5IJTkhuhkTiJA4pmi5HmTRLPPwE4c7RBZVMvotap9mHapi3
-	 ZF1hOkTrNKVSykl2OthPt6999pbbCD+O8NhO1yPtXQwutq7gERmAHhkPQ2AyTcivFKlW8
-	 HnH3+n/jXtiiAJSgY3sFPvNcvW5LWkvORWZuPjVNSLIfpe5UtDJdUha9tVv30jLvjNjEa
-	 XVwWbZW44Ywul4fEP9lv5lBuV2SEpzrAdigeocapWufFBj6nbHKh4FPnKymICqhYlgHAq
-	 Ntov8gUuuHyAJBhbCwFIVlvp8ChNi+D1JR6Wxi/kzrKlrYfF8B/xfvbHTEiL294f43w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797245563;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=pCGND7/+wTml2lbenhGjFkvwr4Ad0+PwKVimHlcHZUU=;
+	b=e1tQDmInutPwW8IYeAM2lAcVECmXXv39ib9Jv/ziffzzUirdM5niiz03jrw40KjwdstY
+	 LZD/rHBKALyiatHBeNwqmS2/aJKgE0IPYOmvr83dnmB+SLr4UzJ07hRU3xNfQntzgh0uW
+	 WWqNI/nvNvBf719hUh6cP7gk1PYA8QvWWVM1okXHJshz5MTDMGs4rLuN3OkOtZHqcXQn8
+	 idQcMVN9jA0Ux9tgzxFPNZ49z1IelaCA6TpPyOteCt2RzB/j72GSzzUnxJ2hctISK8y/V
+	 qlXeJE7TLuuQlQ6vITCeA7cMqlHhUUy5GqvFwNwu7errdqbhNisKeB8N3UTAupZ1Uiw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=QCXHBxxo;
-	arc=none smtp.remote-ip=203.205.221.164
-Received: from out203-205-221-164.mail.qq.com (out203-205-221-164.mail.qq.com [203.205.221.164])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iY3tG0Zi;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CB5D606A327;
-	Mon, 14 Dec 2026 10:14:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3CB5D606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9D88606A31D;
+	Mon, 14 Dec 2026 10:52:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=QCXHBxxo
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1797243262; bh=wfNvsJVAA7lKIbwIQc49QK0cq9aiymfCOTsxDlRPOnw=;
-	h=From:To:Cc:Subject:Date;
-	b=QCXHBxxohpqvaV4I1h3svniJ0Kkpr0eWcAbv3HsP4CAD9WwQJMItCRdNv84DWnkK6
-	 4n1zr6q7nkBXPHongMT6ZlzXRbWk8HV3GTjH5Qp+2yZyn7DY//B8jcm/+dtcEUfEQD
-	 1HZPFW0nEbzXWuvWGhl7G41PdvDHEjOu4BM8IofY=
-Received: from DESKTOP-6LNKCJL.localdomain ([111.199.66.152])
-	by newxmesmtplogicsvrszc43-0.qq.com (NewEsmtp) with SMTP
-	id 3891C681; Mon, 14 Dec 2026 18:14:09 +0800
-X-QQ-mid: xmsmtpt1797243249twm51nijc
-Message-ID: <tencent_D8D371F7755DB58A56A17CF877349216E407@qq.com>
-X-QQ-XMAILINFO: OQac6g2KrvnWU22YPhADwfoPYHiZbjUwM+ZCkofHhbRmH1p4Yjcw3MYFSOyuLc
-	 /VQW3KUMvfSSmUipHQisidIPu/DJDiB8OcDuLnXstkfrNufqfDDir+GTo7NRRxCszpNUXME9E+yv
-	 lZD7FKP9bGzKS41KhyKLzkCz6mUyA6KY8WAk6iWnveCkHJjgOl/o8Q87nQ2Vqqy8JSGKKCfSnZRo
-	 csOyegM2j8oVXQdJHe/uZZRdGlIptCR3Bsj+uwonmFov4zUoRvJ+RUDgGLby3JwLpt1Mgr9QQ3lX
-	 OF9IPQGv6FOU8jSi/y4eZvXuY57CxlcnByHDKEC6K0u+nCPiUNz+rFZg6gU/TqCAAusA8y6FRROf
-	 oWzIGb33WTJm2lvHz1+EDmLGb/mV4UnX2vSZ5o2ZmenFDDBoB/iwPj5q6q+0EVdaoOcqgubl7k5p
-	 XwVbnrj6McdO76YLaN93U1dYSn/uBp+7x7vLLKucVCkbC5Z5pDIPZCMX6P49kHBXxqERflsIJKNw
-	 EE0vxwcFRAmCEzyu1+VdEyXpf7skwEKoxzIbLyZirGmeQ9UEk9nLV86mSD18DVhnAVblP2NTG5od
-	 0kKQs1P9N6Iim2B/CJCgWCWJQLsGTzSbxf/ug17Ymp0aKxnboTHPnsi/xGqwwB0M1VGyWHJJ1PbR
-	 vNXrq02ym+B2Ano1jGxqJjs/8YRFBNCHl5oknqB9hZWDV0zDSHTpu2tdjACH9XAWj9VrB9KQIXTn
-	 L60tFYsqFFFBkaSC4yKuKKWBIwri8YihMCHKe4u42pSamYBbl+8+QU7psaapPRetJ8M79b1huaTv
-	 7Q6GvFTbSU1TvjBreukqKahxUhh7ss/031DLscxyeQW85vpTrtZ3qD0B6JIw4VnBXAbEAIUFqdaR
-	 MibGHAtZkaxmKaLGHEFDR3Ybv3Xynhbq1OOGczrqu9P7GmW3AEfIE6t5RuHUY9jk6JuIJled/qnB
-	 HjUbkojPxIxZG8GKasAajvOIhG8MwAsSV+SDU29ItF5jpLQCx95mC1HYkcfQM3n9IVYd4MzktKpE
-	 bCSA42l5EDGFmuFiDR22uK2IQAUIKxra88ro4lv1QLfqZWKQrjwMI9J80diAS93WclauPNWw==
-X-QQ-XMRINFO: Mp0Kj//9VHAxzExpfF+O8yhSrljjwrznVg==
-From: Jingyi Sun <1045704958@qq.com>
-To: Damien Le Moal <dlemoal@kernel.org>,
-	Niklas Cassel <cassel@kernel.org>
-Cc: linux-ide@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Jingyi Sun <1045704958@qq.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] ata: libata-transport: avoid 32-bit overflow in ata_show_ering()
-Date: Mon, 14 Dec 2026 18:14:06 +0800
-X-OQ-MSGID: <20261214101406.109326-1-1045704958@qq.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iY3tG0Zi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0391A1F00936;
+	Mon, 14 Dec 2026 10:52:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797245563;
+	bh=pCGND7/+wTml2lbenhGjFkvwr4Ad0+PwKVimHlcHZUU=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=iY3tG0ZiKhx9V/6ngFawq/wXLMw2A2W6mEdvvavAVdGqehRPOrEZMusIUnGk0wl+9
+	 GQKhKtySIIB1MEfFkeGzT32n1x6dvmlZL3VpApA1zI1wJ2Bnb73TZhUM1/8xp9xKAw
+	 /2Or9jv/H3F72uC8MGEnAwqEqU4RMzUPjLdxMGhOHz2hFhGujNrLFMvIzfPNhWIEiq
+	 hsl9T3V1U3ic2rwPhuuJUSRnEa58M63zt1V8QD697lm/moknVMR9njq6hArewWd0W/
+	 U6nxDFnsapgIgS96THh3eWfSaS8wQrQcLAFSooVUMELNkWxuCHfuMa0/NCtjzYv3BB
+	 s7H0n/JNYGdZw==
+Date: Mon, 14 Dec 2026 10:52:39 +0000
+From: Lee Jones <lee@kernel.org>
+To: Damien Le Moal <dlemoal@kernel.org>
+Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org,
+	Niklas Cassel <cassel@kernel.org>, ATI Inc <hyu@ati.com>,
+	Jeff Garzik <jeff@garzik.org>, linux-ide@vger.kernel.org
+Subject: Re: [PATCH 6/9] ata: pata_atiixp: Compare PIO mode index against
+ wanted_pio
+Message-ID: <20261214105239.GF4353@kernel.org>
+References: <20261211114020.3542807-1-lee@kernel.org>
+ <20261211114020.3542807-7-lee@kernel.org>
+ <258fec29-ee45-4a02-b57a-4ec9e554aaa4@kernel.org>
 X-Mailing-List: linux-ide@vger.kernel.org
 List-Id: <linux-ide.vger.kernel.org>
 List-Post: <mailto:linux-ide@vger.kernel.org>
@@ -79,41 +60,54 @@ List-Unsubscribe: <mailto:linux-ide+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ide+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <258fec29-ee45-4a02-b57a-4ec9e554aaa4@kernel.org>
 
-In ata_show_ering(), rem is a u32 remainder in [0, HZ - 1] and
-NSEC_PER_SEC is 1000000000L. On 32-bit architectures where long is
-32 bits, rem * NSEC_PER_SEC overflows 32-bit arithmetic for every
-rem >= 5 (95% of timestamps at HZ=100, 98% at HZ=250, and 99.5% at
-HZ=1000) before dividing by HZ.
+On Mon, 14 Dec 2026, Damien Le Moal wrote:
 
-For example, at HZ=100 with rem=50 (0.500000000 s), the wrapped value
-prints 027553597 instead of 500000000.
+> On 12/11/26 20:40, Lee Jones wrote:
+> > In atiixp_set_dmamode(), wanted_pio is a raw PIO mode index (0, 3, or
+> > 4), whereas adev->pio_mode stores an XFER_PIO_* constant offset by
+> > XFER_PIO_0.  Comparing them directly is always true and needlessly
+> > reprograms PIO timings on every DMA setup.
+> > 
+> > Subtract XFER_PIO_0 from adev->pio_mode before comparing with
+> > wanted_pio, matching atiixp_set_piomode().
+> > 
+> > Fixes: 669a5db411d8 ("[libata] Add a bunch of PATA drivers.")
+> > Closes: https://sashiko.dev/#/bug/linux-a0c20819-a4f9-42af-a06f-e7d4e643779b
+> > Cc: stable@vger.kernel.org
+> > Signed-off-by: Lee Jones <lee@kernel.org>
+> > ---
+> > Cc: Damien Le Moal <dlemoal@kernel.org>
+> > Cc: Niklas Cassel <cassel@kernel.org>
+> > Cc: ATI Inc <hyu@ati.com>
+> > Cc: Jeff Garzik <jeff@garzik.org>
+> > Cc: linux-ide@vger.kernel.org
+> > 
+> >  drivers/ata/pata_atiixp.c | 2 +-
+> >  1 file changed, 1 insertion(+), 1 deletion(-)
+> > 
+> > diff --git a/drivers/ata/pata_atiixp.c b/drivers/ata/pata_atiixp.c
+> > index 4c612f9543f6..a9eda86aa3e6 100644
+> > --- a/drivers/ata/pata_atiixp.c
+> > +++ b/drivers/ata/pata_atiixp.c
+> > @@ -193,7 +193,7 @@ static void atiixp_set_dmamode(struct ata_port *ap, struct ata_device *adev)
+> >  		wanted_pio = 0;
+> >  	else BUG();
+> >  
+> > -	if (adev->pio_mode != wanted_pio)
+> > +	if (adev->pio_mode - XFER_PIO_0 != wanted_pio)
+> 
+> I would prefer:
+> 
+> 	if (adev->pio_mode != XFER_PIO_0 + wanted_pio)
+> 
+> As that matchees the description of pio_mode being a value starting from
+> XFER_PIO_0. Any objection?
 
-Widen rem to u64 and use div_u64() so the sub-second nanosecond field
-is computed accurately on 32-bit architectures.
+Thank you.  I will look into both of your suggestions.
 
-Fixes: f3f99d37e668 ("ata: fix "ering" sysfs time printing")
-Cc: stable@vger.kernel.org
-Signed-off-by: Jingyi Sun <1045704958@qq.com>
----
- drivers/ata/libata-transport.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/ata/libata-transport.c b/drivers/ata/libata-transport.c
-index 95862dc34419..a9fae8465201 100644
---- a/drivers/ata/libata-transport.c
-+++ b/drivers/ata/libata-transport.c
-@@ -394,7 +394,8 @@ static int ata_show_ering(struct ata_ering_entry *ent, void *void_arg)
- 	seconds = div_u64_rem(ent->timestamp, HZ, &rem);
- 	arg->written += sprintf(arg->buf + arg->written,
- 				"[%5llu.%09lu]", seconds,
--				rem * NSEC_PER_SEC / HZ);
-+				(unsigned long)div_u64((u64)rem * NSEC_PER_SEC,
-+						       HZ));
- 	arg->written += get_ata_err_names(ent->err_mask,
- 					  arg->buf + arg->written);
- 	return 0;
 -- 
-2.43.0
-
+Lee Jones
