@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797225845;
-	b=FzKOxga+eBL/luzDWNKrMdyvcFManVWL1JbQfW8dJtNSA1SwDoLkeXhqd4RqW4Wi41xl
-	 YEmkr06qYh3xTxaO5sysE6r1aphulVuCZzeLt/Ty17kaaWAv5WnTKP+qJ3+2CCJOE/A5e
-	 QZPlGJzUT+dN0em1giW8TvbFvn8cyZ1eN8i00XYGXL29YzPji1xgYDGi5XDZKsVmn/XBK
-	 Im+Gt6anMhD24drfNEnkq5DTQKCtVAR9Hoo2eTJT75w/yrSbFl1er+QcwCf1l0a9X1PDK
-	 F4Iw8nJQ/WFTlG/m+KFHkUgjaZsBREElS3ljvrQiycindslClh3LLEZK5TU4v23Zs8Q==
+	t=1797230401;
+	b=uZlvU3pvzqyr5gCq66g6BWZU+UjYvhoaUtP4hpS+1ZtxxBHPlbTmEiDY22fDTEpygivK
+	 N+Lyu5EX4VKJqyEQloCk0ZMOWEXoeCkclbvq69SGnEFWQoMGW1qg5dZUpZI3bIoH61x2K
+	 RuWLKqgwotBFb2GnRIcet6Q3oRCgpNueeG7UQAuxbNn6KUMPRzKw0ARNXApn1WmXxoM3g
+	 ZDKU6evjLJz5jRljjXRL7d+wRqIpk75IUmVdIPhVyvrLQQrDnJ0Ngt2WUwcjLdOHEUttK
+	 PzVH9bdeMC6/XMGhqnZVOAhPy8MClJOHYTzg+Hv/zvWT0+olc8LJnDEEi4fxPaFhCqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797225845;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797230401;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:Organization:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=BF72Sm07dhBlVaXzWdCU5GKMqkjPSeYCfxCKGaj0rGw=;
-	b=fPFg/8vmv/CDBy0W6jApzFVgct1iD0YbjIgBJITZiLOKH3ay5SBOqFNttUxsmGjBUAtE
-	 nngvDb6bwh6VYrFS1jfnpGXKohpifKLNscw5VQNTTgjN9EKz+9MyDhfZ8Sgsx7R64bcwD
-	 rKbyNw+73SnwIrU5Ve+Hk+LmYAe8912qFiwTQMeHo1zc7vOPkQj5+e1oWEjROA2SxstnS
-	 sanQ1AemQsgMGCq53T2wZuKHThLuIVRKeHzQXFsrnNUs05QRI2e6fq4XQlzdQWDHI7s/7
-	 cLq+1f4rXp11Mdi+a8Oh+tEghjdqRL1nXetmSBkI4WQK6WeOss+idB6UIGfxLDPx2Cw==
+	 Subject:To:References:Content-Language:From:Organization:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=MbhXlylJAR/kCx5sb+bLiZF/1vq5i7O0a6ua8LEw2tU=;
+	b=tLEOOOIj4W8DxWT47Ai9O3eUQdcSN8swFX7Mf+S+SdJNJuuojWz+SmMJkGimUnIefrTb
+	 Vrg/t+GcF6zuUtX0gXno9D+FcZ/2Ma2tGaYuOXaC9BPA8TAlvXHCxfAmcxuXbZS1fug6A
+	 TkimGG0prqvfMdcTsO7oCAOpWn37juM2zRnKGTrTCmS9Q4z6RhZ4YJrYobDRbFCcGLAR+
+	 zOE9zBfKkNgCLXeRrRULB5YBrffdqTOHi6XTqHLjZH9DdirLe70wVDwlR4jHbHBEeHMyZ
+	 6bqhla3uEu7bV1hyS6m8VHucgQn2zZHd4eAEJU2bxOOBspw6NmcDkaU9MODplnXfMMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SwtCZ9T8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kzqFZD0J;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AE3A606A31D;
-	Mon, 14 Dec 2026 05:24:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E18B7606A687
+	for <linux-ide@vger.kernel.org>; Mon, 14 Dec 2026 06:40:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SwtCZ9T8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A24E91F00936;
-	Mon, 14 Dec 2026 05:24:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kzqFZD0J
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 34FE11F01563;
+	Mon, 14 Dec 2026 06:40:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797225844;
-	bh=BF72Sm07dhBlVaXzWdCU5GKMqkjPSeYCfxCKGaj0rGw=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=SwtCZ9T8Tttlv2q4ZOUz63Xqu8r8baUq4JmmRwEtQjmsyxAaLOBPUuDj8WQtElUUT
-	 5bh4uytRDLRMywdG4jT37fCIVTgwlY7LBP7X6K4oX4knLRKIEWLJOrF3R7sZ/z11Oq
-	 Yo4Qi0wZIKUw3tkrwDluU6VvMllIky4hvXGZEIptJnpO2NNsJxH3vdiOj0EXM5SO/S
-	 a9jLvzVK2ki9vKlm+hlfre1OeubKz8TRepcCNDSvbvSYChYQ1OVo9dtsJp4RKjU4HB
-	 EN6FPedrL0ButYFnXM7ePAxPY2RyGMkMFsCrtNGQSFwebSPR8x9NxsPby9ob9WvQm3
-	 NFQUoq7KbSXUg==
-Message-ID: <fee1fc89-ad4b-4d43-ac00-d692dd64caf7@kernel.org>
-Date: Mon, 14 Dec 2026 14:24:02 +0900
+	s=k20260515; t=1797230400;
+	bh=MbhXlylJAR/kCx5sb+bLiZF/1vq5i7O0a6ua8LEw2tU=;
+	h=Date:Subject:To:References:From:In-Reply-To;
+	b=kzqFZD0JYv67JPA37zoq4t0flFOb4kCWum91Xhp3j990b1MTfRTf4auR2JKQaS9la
+	 AGEcd8AXsFwik0pswRXntxcUx/Yn7/Xdm/C7/cPReJAYbaWb0QMSeuV9isMpoIhIlf
+	 SGgnb0ozguU0Pgw9oIViyUVWFHBPi9n2CTwOqE2ydRhhht7P7NGz+pTJ79jm0z5ve/
+	 PCxNLWCJ39B0qR7dQi7qJfdvVh8wWFt48Qv/LN8fWRQMJWU2qE9wlUGRRtZYLZYPG/
+	 Dtol1cl8GArY68+ESJ37SuNZsBlaOQFMi7oln0oLVlAgLGHS8GtoodfllkeOSC5Swk
+	 q1HLnNalVIEkw==
+Message-ID: <d5850519-0d70-4482-8295-e5a14c1373eb@kernel.org>
+Date: Mon, 14 Dec 2026 15:39:57 +0900
 X-Mailing-List: linux-ide@vger.kernel.org
 List-Id: <linux-ide.vger.kernel.org>
 List-Post: <mailto:linux-ide@vger.kernel.org>
@@ -52,139 +52,42 @@ List-Owner: <mailto:linux-ide+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 9/9] ata: libata-core: Iterate all matching libata.force
- entries per device
-To: Lee Jones <lee@kernel.org>
-Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org,
- Niklas Cassel <cassel@kernel.org>, "Martin K. Petersen" <mkp@kernel.org>,
- linux-ide@vger.kernel.org
-References: <20261211114020.3542807-1-lee@kernel.org>
- <20261211114020.3542807-10-lee@kernel.org>
+Subject: Re: [PATCH next] ahci: Fix ahci_led_show() to actually return the
+ status of all the leds
+To: David Laight <david.laight.linux@gmail.com>,
+ Niklas Cassel <cassel@kernel.org>, linux-ide@vger.kernel.org
+References: <20261213113437.1425558-1-david.laight.linux@gmail.com>
 Content-Language: en-US
 From: Damien Le Moal <dlemoal@kernel.org>
 Organization: Western Digital Research
-In-Reply-To: <20261211114020.3542807-10-lee@kernel.org>
+In-Reply-To: <20261213113437.1425558-1-david.laight.linux@gmail.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 12/11/26 20:40, Lee Jones wrote:
-> ata_force_get_fe_for_dev() returns only the first ata_force_tbl entry
-> matching a device's port and device number.  When multiple
-> comma-separated libata.force parameters apply to the same device,
-> ata_force_quirks() and ata_dev_get_max_sec_quirk_value() inspect only
-> the first entry and silently ignore all subsequent quirk or max_sec
-> overrides.
+On 12/13/26 20:34, David Laight wrote:
+> The code loops through the links and calls printf() for each.
+> The return value is the total number of bytes written by all the printf()
+> but they all write to the start of the buffer.
+> Replace the printf() with sysfs_emit_at() so the full output is generated.
 > 
-> Pass an index cursor to ata_force_get_fe_for_dev() so callers iterate
-> through every matching entry in ata_force_tbl.
+> If the output buffer isn't zeroed (I think it is in current kernels)
+> then the read may leak random kernel memory following the first '\0'.
+
+sysfs emit handles that.
+
 > 
-> Fixes: 873abd72b8b5 ("ata: libata: Add ata_force_get_fe_for_dev() helper")
-> Closes: https://sashiko.dev/#/bug/linux-1748ca30-c90a-4890-b35b-2e821c01dd90
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Lee Jones <lee@kernel.org>
-> ---
-> Cc: Damien Le Moal <dlemoal@kernel.org>
-> Cc: Niklas Cassel <cassel@kernel.org>
-> Cc: "Martin K. Petersen" <mkp@kernel.org>
-> Cc: linux-ide@vger.kernel.org
-> 
->  drivers/ata/libata-core.c | 41 +++++++++++++++++++++++----------------
->  1 file changed, 24 insertions(+), 17 deletions(-)
-> 
-> diff --git a/drivers/ata/libata-core.c b/drivers/ata/libata-core.c
-> index 6e5d8b0061cf..ff3289c9fba9 100644
-> --- a/drivers/ata/libata-core.c
-> +++ b/drivers/ata/libata-core.c
-> @@ -488,19 +488,18 @@ static void ata_force_xfermask(struct ata_device *dev)
->  }
->  
->  static const struct ata_force_ent *
-> -ata_force_get_fe_for_dev(struct ata_device *dev)
-> +ata_force_get_fe_for_dev(struct ata_device *dev, int *idx)
->  {
->  	const struct ata_force_ent *fe;
->  	int devno = dev->link->pmp + dev->devno;
->  	int alt_devno = devno;
-> -	int i;
->  
->  	/* allow n.15/16 for devices attached to host port */
->  	if (ata_is_host_link(dev->link))
->  		alt_devno += 15;
->  
-> -	for (i = 0; i < ata_force_tbl_size; i++) {
-> -		fe = &ata_force_tbl[i];
-> +	for (; *idx < ata_force_tbl_size; (*idx)++) {
-> +		fe = &ata_force_tbl[*idx];
->  		if (fe->port != -1 && fe->port != dev->link->ap->print_id)
->  			continue;
->  
-> @@ -508,6 +507,7 @@ ata_force_get_fe_for_dev(struct ata_device *dev)
->  		    fe->device != alt_devno)
->  			continue;
->  
-> +		(*idx)++;
->  		return fe;
->  	}
->  
-> @@ -527,19 +527,19 @@ ata_force_get_fe_for_dev(struct ata_device *dev)
->   */
->  static void ata_force_quirks(struct ata_device *dev)
->  {
-> -	const struct ata_force_ent *fe = ata_force_get_fe_for_dev(dev);
-> +	const struct ata_force_ent *fe;
-> +	int idx = 0;
->  
-> -	if (!fe)
-> -		return;
-> +	while ((fe = ata_force_get_fe_for_dev(dev, &idx))) {
-> +		if (!(~dev->quirks & fe->param.quirk_on) &&
-> +		    !(dev->quirks & fe->param.quirk_off))
-> +			continue;
->  
-> -	if (!(~dev->quirks & fe->param.quirk_on) &&
-> -	    !(dev->quirks & fe->param.quirk_off))
-> -		return;
-> +		dev->quirks |= fe->param.quirk_on;
-> +		dev->quirks &= ~fe->param.quirk_off;
->  
-> -	dev->quirks |= fe->param.quirk_on;
-> -	dev->quirks &= ~fe->param.quirk_off;
-> -
-> -	ata_dev_notice(dev, "FORCE: modified (%s)\n", fe->param.name);
-> +		ata_dev_notice(dev, "FORCE: modified (%s)\n", fe->param.name);
-> +	}
->  }
->  #else
->  static inline void ata_force_pflags(struct ata_port *ap) { }
-> @@ -4559,9 +4559,16 @@ static u64 ata_dev_get_max_sec_quirk_value(struct ata_device *dev)
->  	u64 val = 0;
->  
->  #ifdef CONFIG_ATA_FORCE
-> -	const struct ata_force_ent *fe = ata_force_get_fe_for_dev(dev);
-> -	if (fe && (fe->param.quirk_on & ATA_QUIRK_MAX_SEC) && fe->param.value)
-> -		val = fe->param.value;
-> +	{
-> +		const struct ata_force_ent *fe;
-> +		int idx = 0;
-> +
-> +		while ((fe = ata_force_get_fe_for_dev(dev, &idx))) {
-> +			if ((fe->param.quirk_on & ATA_QUIRK_MAX_SEC) &&
-> +			    fe->param.value)
-> +				val = fe->param.value;
+> This has been broken since the code was added in 2008.
+> Clearly unused! The output isn't even that useful, with multiple 'links'
+> (whatever they are) you need the link number as well as the led value.
+> Compare with the led_store() code which extracts the link number
+> from high bites of the value (why isn't it "link:value" ??).
 
-We could break out of the loop here. If there are other force max_sectors for
-the same device, that a bad use of the kernel parameter and we can ignore the
-other values.
+This is not describing anything related to the fix. So I will drop this when I
+apply.
 
-The above suggestion keeps the first value specified, while your code keeps the
-last value. So yes, this is really splitting hair :)
+I will also address Sashiko comments about this commit message. No need to resend.
 
-> +		}
-> +	}
->  #endif
->  	if (val)
->  		goto out;
-
+Thanks.
 
 -- 
 Damien Le Moal
