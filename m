@@ -1,56 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797245563;
-	b=lurKORn+wpOy5lDJrW4SytT5SmLoockajHv9JaRHaVMaluFLq1czi+mXHvGPwqrrmenD
-	 9VOtXil1jYtZmZVZZht6Ogl0jTy61V0+zSu4wldH4DUbs4SrbbfomCcej72SVKYIMvH1S
-	 2aPe1bybt+JJ2BGiJa/5HgQq1CT8JuBvabxbaVReOf4PWkNZX3mQPmpYZlqKMRAfO9zRV
-	 GWO0PIfTKScwdyOS2WiDaDEJDo6DX9/An4X9Vs0Ma9sWi3GDmsaYIrtZDPBeP5FSa7Poh
-	 vzJaCt0iRpFESn2xPqLjg4in9X25VIKYFLB0DE/nXtdcMsHSMFIp4JFYLLx+5kuof2A==
+	t=1797251646;
+	b=JV4oZH5vG3VqGDPX98VLRsxda3liDTH2EVIhtNhqD5VZSzkcVP7BK7p20n9ECy3j2lj+
+	 qcAK3YJsMs2LabMvNJAL5gsuj+vSLApRWmcNrOl+1P9IKZDy9GgPwfb46tvNcWPqsM0CW
+	 ssbOamGT1eRwejBWzviszplNC46NExKYA/ThTlFnx1rdC52srhBcESJmPwPcFHapxfjY3
+	 zakL9WhRWr1x/zHd6RrgxqPk6gOOuCY/PC1F/hZVT7de8mnJ2xZLle3BapqioISHGaxeB
+	 5WYgSYDTTK6J42ChfKr8/VbZkvqmm/WEdjQy3rZIjN31+KBrJhcXl4KvEi0+2jwB6Cg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797245563;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=pCGND7/+wTml2lbenhGjFkvwr4Ad0+PwKVimHlcHZUU=;
-	b=e1tQDmInutPwW8IYeAM2lAcVECmXXv39ib9Jv/ziffzzUirdM5niiz03jrw40KjwdstY
-	 LZD/rHBKALyiatHBeNwqmS2/aJKgE0IPYOmvr83dnmB+SLr4UzJ07hRU3xNfQntzgh0uW
-	 WWqNI/nvNvBf719hUh6cP7gk1PYA8QvWWVM1okXHJshz5MTDMGs4rLuN3OkOtZHqcXQn8
-	 idQcMVN9jA0Ux9tgzxFPNZ49z1IelaCA6TpPyOteCt2RzB/j72GSzzUnxJ2hctISK8y/V
-	 qlXeJE7TLuuQlQ6vITCeA7cMqlHhUUy5GqvFwNwu7errdqbhNisKeB8N3UTAupZ1Uiw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797251646;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:Organization:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=crt3UaYoMBW7dz0+JOjBNy8ucFwDeTtHAKcSusxYmQc=;
+	b=ocIHsDMkZfefhar5vKGV16coAYriXmSAe1sRNYnaW04SRpgACLGxXsqBoU2qF1Gs2KqK
+	 gYgIQPHV0mewmoVEGFZiV9TLYl2Xvm+KQ7U2L1ryw+ezVRhw66iO5HVmyd3EgjJvwXxBL
+	 1hOTk5CDVRVArMXDMZtMgx+7rLzTCnmINRY2faRx4VyYP1RV1qL9SH98X0GutFpee+oEo
+	 F0KvZc5/hHxO/BvvqyJVAxpun/n1NEg2xwgLRA0+tYjXt69I643G6xSz6Jha8kzHd7qYH
+	 a1uEsvnVg1Ymom3INjTCci1nDnJPspyBLWFA72TDa+CFdoSLntyOtk8iuMT51GLN5GA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iY3tG0Zi;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZO7zDCEY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9D88606A31D;
-	Mon, 14 Dec 2026 10:52:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9A81606A31D;
+	Mon, 14 Dec 2026 12:34:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iY3tG0Zi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0391A1F00936;
-	Mon, 14 Dec 2026 10:52:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZO7zDCEY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 755661F01563;
+	Mon, 14 Dec 2026 12:34:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797245563;
-	bh=pCGND7/+wTml2lbenhGjFkvwr4Ad0+PwKVimHlcHZUU=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=iY3tG0ZiKhx9V/6ngFawq/wXLMw2A2W6mEdvvavAVdGqehRPOrEZMusIUnGk0wl+9
-	 GQKhKtySIIB1MEfFkeGzT32n1x6dvmlZL3VpApA1zI1wJ2Bnb73TZhUM1/8xp9xKAw
-	 /2Or9jv/H3F72uC8MGEnAwqEqU4RMzUPjLdxMGhOHz2hFhGujNrLFMvIzfPNhWIEiq
-	 hsl9T3V1U3ic2rwPhuuJUSRnEa58M63zt1V8QD697lm/moknVMR9njq6hArewWd0W/
-	 U6nxDFnsapgIgS96THh3eWfSaS8wQrQcLAFSooVUMELNkWxuCHfuMa0/NCtjzYv3BB
-	 s7H0n/JNYGdZw==
-Date: Mon, 14 Dec 2026 10:52:39 +0000
-From: Lee Jones <lee@kernel.org>
-To: Damien Le Moal <dlemoal@kernel.org>
-Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org,
-	Niklas Cassel <cassel@kernel.org>, ATI Inc <hyu@ati.com>,
-	Jeff Garzik <jeff@garzik.org>, linux-ide@vger.kernel.org
-Subject: Re: [PATCH 6/9] ata: pata_atiixp: Compare PIO mode index against
- wanted_pio
-Message-ID: <20261214105239.GF4353@kernel.org>
-References: <20261211114020.3542807-1-lee@kernel.org>
- <20261211114020.3542807-7-lee@kernel.org>
- <258fec29-ee45-4a02-b57a-4ec9e554aaa4@kernel.org>
+	s=k20260515; t=1797251646;
+	bh=crt3UaYoMBW7dz0+JOjBNy8ucFwDeTtHAKcSusxYmQc=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=ZO7zDCEYD5OUGMn5ZBxmBgLH4Lvqd6RUNR+Pj7C/COD3KVEIhK/azptUtH8/FGX+v
+	 yhOjEGZ25yvt20Wo302zyCqAKMilFAaALhWv++GRKmot2GujFwpQHVxkIWYWnffShZ
+	 lYjV1NyhYC3n93hAmPs7jfe4EgSIkycThjO1oo0tCFuqrAjgauw8E6WmiQQWhzYEZu
+	 qXCNmQXBU8wsxhs8qB6P4xZ3Xo7gxT+DnsynyHRj7liR7IbMS8qkuzi/7A3NRsnPC7
+	 mh6d1jwyOuWWm5H5jQegl7/iulhe6Xa5HgWliWrqx0Er+P+ezGIq5Bjz3FVUALr3L5
+	 Tz86P4buxESyA==
+Message-ID: <19858953-89c0-4212-a3af-e75d20e00bd0@kernel.org>
+Date: Mon, 14 Dec 2026 21:34:03 +0900
 X-Mailing-List: linux-ide@vger.kernel.org
 List-Id: <linux-ide.vger.kernel.org>
 List-Post: <mailto:linux-ide@vger.kernel.org>
@@ -60,54 +51,59 @@ List-Unsubscribe: <mailto:linux-ide+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ide+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <258fec29-ee45-4a02-b57a-4ec9e554aaa4@kernel.org>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] ata: libata-transport: avoid 32-bit overflow in
+ ata_show_ering()
+To: Jingyi Sun <1045704958@qq.com>, Niklas Cassel <cassel@kernel.org>
+Cc: linux-ide@vger.kernel.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+References: <tencent_D8D371F7755DB58A56A17CF877349216E407@qq.com>
+Content-Language: en-US
+From: Damien Le Moal <dlemoal@kernel.org>
+Organization: Western Digital Research
+In-Reply-To: <tencent_D8D371F7755DB58A56A17CF877349216E407@qq.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Mon, 14 Dec 2026, Damien Le Moal wrote:
+On 12/14/26 19:14, Jingyi Sun wrote:
+> In ata_show_ering(), rem is a u32 remainder in [0, HZ - 1] and
+> NSEC_PER_SEC is 1000000000L. On 32-bit architectures where long is
+> 32 bits, rem * NSEC_PER_SEC overflows 32-bit arithmetic for every
+> rem >= 5 (95% of timestamps at HZ=100, 98% at HZ=250, and 99.5% at
+> HZ=1000) before dividing by HZ.
+> 
+> For example, at HZ=100 with rem=50 (0.500000000 s), the wrapped value
+> prints 027553597 instead of 500000000.
+> 
+> Widen rem to u64 and use div_u64() so the sub-second nanosecond field
+> is computed accurately on 32-bit architectures.
+> 
+> Fixes: f3f99d37e668 ("ata: fix "ering" sysfs time printing")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Jingyi Sun <1045704958@qq.com>
+> ---
+>  drivers/ata/libata-transport.c | 3 ++-
+>  1 file changed, 2 insertions(+), 1 deletion(-)
+> 
+> diff --git a/drivers/ata/libata-transport.c b/drivers/ata/libata-transport.c
+> index 95862dc34419..a9fae8465201 100644
+> --- a/drivers/ata/libata-transport.c
+> +++ b/drivers/ata/libata-transport.c
+> @@ -394,7 +394,8 @@ static int ata_show_ering(struct ata_ering_entry *ent, void *void_arg)
+>  	seconds = div_u64_rem(ent->timestamp, HZ, &rem);
+>  	arg->written += sprintf(arg->buf + arg->written,
+>  				"[%5llu.%09lu]", seconds,
+> -				rem * NSEC_PER_SEC / HZ);
+> +				(unsigned long)div_u64((u64)rem * NSEC_PER_SEC,
+> +						       HZ));
 
-> On 12/11/26 20:40, Lee Jones wrote:
-> > In atiixp_set_dmamode(), wanted_pio is a raw PIO mode index (0, 3, or
-> > 4), whereas adev->pio_mode stores an XFER_PIO_* constant offset by
-> > XFER_PIO_0.  Comparing them directly is always true and needlessly
-> > reprograms PIO timings on every DMA setup.
-> > 
-> > Subtract XFER_PIO_0 from adev->pio_mode before comparing with
-> > wanted_pio, matching atiixp_set_piomode().
-> > 
-> > Fixes: 669a5db411d8 ("[libata] Add a bunch of PATA drivers.")
-> > Closes: https://sashiko.dev/#/bug/linux-a0c20819-a4f9-42af-a06f-e7d4e643779b
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Lee Jones <lee@kernel.org>
-> > ---
-> > Cc: Damien Le Moal <dlemoal@kernel.org>
-> > Cc: Niklas Cassel <cassel@kernel.org>
-> > Cc: ATI Inc <hyu@ati.com>
-> > Cc: Jeff Garzik <jeff@garzik.org>
-> > Cc: linux-ide@vger.kernel.org
-> > 
-> >  drivers/ata/pata_atiixp.c | 2 +-
-> >  1 file changed, 1 insertion(+), 1 deletion(-)
-> > 
-> > diff --git a/drivers/ata/pata_atiixp.c b/drivers/ata/pata_atiixp.c
-> > index 4c612f9543f6..a9eda86aa3e6 100644
-> > --- a/drivers/ata/pata_atiixp.c
-> > +++ b/drivers/ata/pata_atiixp.c
-> > @@ -193,7 +193,7 @@ static void atiixp_set_dmamode(struct ata_port *ap, struct ata_device *adev)
-> >  		wanted_pio = 0;
-> >  	else BUG();
-> >  
-> > -	if (adev->pio_mode != wanted_pio)
-> > +	if (adev->pio_mode - XFER_PIO_0 != wanted_pio)
-> 
-> I would prefer:
-> 
-> 	if (adev->pio_mode != XFER_PIO_0 + wanted_pio)
-> 
-> As that matchees the description of pio_mode being a value starting from
-> XFER_PIO_0. Any objection?
+Please change the format to "[%5llu.%09llu]" and remove the cast to unsigned long.
 
-Thank you.  I will look into both of your suggestions.
+>  	arg->written += get_ata_err_names(ent->err_mask,
+>  					  arg->buf + arg->written);
+>  	return 0;
+
 
 -- 
-Lee Jones
+Damien Le Moal
+Western Digital Research
