@@ -1,47 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.30.148.35
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797312870;
-	b=oExWU3sS+l3ks+hPyo/r1vzKuCun++YLRj1UbK0Hj86f4WljjJaTu9HFsrIYsb3AHBoV
-	 1CR7HVIrt2ImasKPcpd/96A1Uye2TVIhr1edy9jsXl4P15A8d/2u1SLmUY4oJGkjI/qTb
-	 7lQF55q12pghu+G+P60zLLTVJzkZOpRClPyN6z3pc7rQsgsOVkDCDadiDoIak9N+IsJXZ
-	 Tu80h5I6+eBT03Qscc2XOsEscOx2Jd1/Mnz0zaVBsC30KZrAJch2jBCt9etVXvcu6hQZN
-	 qLYPzZdjD4Ddfo5Ao5pkqkX/EKU0qYhgl50foHg7xAVwFks7EH5+UNdrTlf/ZWNANIQ==
+	t=1797323845;
+	b=KCYFtG4bF1w8Z2sghGKIi2jA1+uNpN+st7pMSTc+oMgYsCUOUFzI538kAcstOPZuxO/q
+	 1TGC3+uamedou2akRgoiVor5lSfI/yCVyEjJcR+LSpVeWfrKXrgkAI5vZilkKrWkoP6AY
+	 vvVuCAGXvxqoB6soWh8pvlwPaQNjBr7SyZTtFOwp3NHi4MKOdn9OjOYAEyqpXCWpGlIb3
+	 l0PCAxJPpeQVJcSQfsNqGIN1Q6m05xBwgkt/GBaXnxdVDNXP5geHIWVmhqd8tr38pE1Lp
+	 K7XIyWl5531/zKjrMwGZcRefkeoa+liGuMjtsI1+4mNPOhioFVUEOPdJmZ21sNGGkhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797312870;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:Organization:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=AR10iomPaTv+D0Ssj5Q2CVRCKiki6X9ODC9ESM0EDBo=;
-	b=N4A7BaOVe0Qmne8HN2tYFP+L1bzD5ZXIDsXsjzN3PFhUfj9FZtPvJwA7cXd61potUrEZ
-	 98P0aY2otntCEDNhUeyP2AcUCWAoL8EXY58VeW9gheWKDvO0QdvbgfSyZnGBceAf0txN/
-	 6pXL75j6mdxyH4goW0HPTGpCfw7L0Pxz+aA+yKjHAypBUgqlfoAqzMc7JoM9hQMeEgm00
-	 Jo6DpA3FgN8BAYoDhKvrP8FxiMhI5KGAt78SIVSPAwpWGl8pbkcQ3GlhI7ENXwPSBlK7C
-	 mLE1wzFa5kKiu5GxrEIE5bnOaKdCe05Y4+qgC6V7fms87SDHFPmf7+kAs5LuDsVNFEA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797323845;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 X-Zmail-TransId:X-Mailer:Message-ID:Date:Mime-Version:From:To:Cc:
+	 Subject:Content-Type:X-MAIL:X-TLS:X-ENVELOPE-SENDER:X-SOURCE-IP:
+	 X-CLEAN:X-Fangmail-Anti-Spam-Filtered:X-Fangmail-MID-QID;
+	bh=b3dHbmzvGctNUme0lz/6qfK7rwIycCIHSjmGnesne7A=;
+	b=OYAwgnnWppIekAOuZnqFYjTbixlFZeP7Y8Mg0ocadP69ilwLKk+nAp3Dxuc95qHnUuQb
+	 gtFgHjBczcTUXLbqhDpwvuEqkS5zYcSTnVAyULzypnRTFstSwmCj9IIjJg7QgfzT2UvoI
+	 YxQ4xhqL9LpvFkI6NWk5hw7yHRtRC0NJZakQnlT2IYlqidYKAHRwEMQrc7sqUah/ZkMDf
+	 cDVcFi8b+M/kBR8n1ReUU/Yb2gN9pILEEAu/gZiq43UA1aoyDhbZUK1AmTZ4uJ3V6/Ibl
+	 GgAz/hPPy66JKDwYgLPDol+oCeEPBfdOGsfuwoOqCPFTswTrh0g1rZ6l+XgIz3Tk6Tw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gtKQSkqq;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=zte.com.cn;
+	spf=pass smtp.mailfrom=zte.com.cn;
+	dkim=pass header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=156BT8X+;
+	arc=none smtp.remote-ip=160.30.148.35
+Received: from mxhk.zte.com.cn (mxhk.zte.com.cn [160.30.148.35])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8701606A31D;
-	Tue, 15 Dec 2026 05:34:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D80C606A31D;
+	Tue, 15 Dec 2026 08:37:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D80C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=zte.com.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zte.com.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gtKQSkqq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DDB681F01564;
-	Tue, 15 Dec 2026 05:34:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797312870;
-	bh=AR10iomPaTv+D0Ssj5Q2CVRCKiki6X9ODC9ESM0EDBo=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=gtKQSkqqe0wzu9sofirYj4a702E2pdDQiDdlS6+th/ulh4188//7+seS5QEInT1C6
-	 2tmh4QsuNepuZ1p9GaWRhDCI4MP674thpTAOB9HUPzoph7MD6f0fTTWQPJ+NRagxkH
-	 y9cSMrn2qkB/x+TeOBsluUonHXV/GFFtL+MVX72xE1EolpHqAy2kcQkS1KdVSdUg8U
-	 xz8Tb3XfbR2tJBehMLftB/D59eY+4Np10vXbVGkaopmRPDDorNNLfJpRhmzMS/yn+h
-	 CmM7n4LIwvzemVaMuE8fkktpazqz4FyIAXeHKo9Tksvd+DxIkwPjmR9rN3bgkjxXWh
-	 jehwjmkPKTKBQ==
-Message-ID: <dc29e41f-48c1-4f07-ad96-0fbe57555644@kernel.org>
-Date: Tue, 15 Dec 2026 14:34:26 +0900
+	dkim=pass (2048-bit key, unprotected) header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=156BT8X+
+Received: from mse-fl1.zte.com.cn (unknown [10.5.228.132])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mxhk.zte.com.cn (FangMail) with ESMTPS id 4jpVm21ljQz8Xrnt;
+	Tue, 15 Dec 2026 16:37:22 +0800 (CST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=zte.com.cn;
+	s=z202610; t=1797323842;
+	bh=mELWW8KoZwEHEizlhhDlQG6pNJucckeMDQVJSs82qdw=;
+	h=Date:From:To:Cc:Subject;
+	b=156BT8X+X6so5LJkza6xTTMY9cwWQphB/Eq+kVClA84/Zp1ndNuS6nBmp+40XAJPd
+	 8GZGij9ovwFg5U0rdLTG6Q2mDPS3jwVQ2oreeNPjIQlfRVl8FKv4n0t3tjVRgVyEgz
+	 hiAzcUsjyX5cswBtCQ6vl7d0J8cJicHeQoC8sRCioj5zxMBdC3gCxCLNUJ/V0eoAWG
+	 rchxtlO+tIL/4R3gC4zhXwIM5tz1ZrpYZ9KSLtbwFS36HNhwnXWW3/27sjDgqGbymV
+	 h/3WaQb27UgGhtXMwVW1lxeS7EabcxEsFZGJQFC6eUsqRg4TFUMgutmQKyHZKmnvlr
+	 PnkDwXH2f1UEg==
+Received: from xaxapp05.zte.com.cn ([10.99.98.109])
+	by mse-fl1.zte.com.cn with SMTP id 6BF8bARU064231;
+	Tue, 15 Dec 2026 16:37:10 +0800 (+08)
+	(envelope-from shao.mingyin@zte.com.cn)
+Received: from mapi (xaxapp01[null])
+	by mapi (Zmail) with MAPI id mid32;
+	Tue, 15 Dec 2026 16:37:12 +0800 (CST)
+X-Zmail-TransId: 2af96b20fc383d9-08011
+X-Mailer: Zmail v1.0
+Message-ID: <20261215163712432Zf9lWCSO37SDQsHq3KCde@zte.com.cn>
+Date: Tue, 15 Dec 2026 16:37:12 +0800 (CST)
 X-Mailing-List: linux-ide@vger.kernel.org
 List-Id: <linux-ide.vger.kernel.org>
 List-Post: <mailto:linux-ide@vger.kernel.org>
@@ -50,39 +69,96 @@ List-Subscribe: <mailto:linux-ide+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-ide+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ide+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/9] ata: Fix probe unwind, DMA, and lifecycle issues
-To: Lee Jones <lee@kernel.org>
-Cc: linux-kernel@vger.kernel.org, "Grant R. Guenther" <grant@torque.net>,
- "Martin K. Petersen" <mkp@kernel.org>,
- Alexandre Torgue <alexandre.torgue@st.com>, ATI Inc <hyu@ati.com>,
- Francesco Virlinzi <francesco.virlinzi@st.com>,
- Hannes Reinecke <hare@kernel.org>, Jeff Garzik <jgarzik@pobox.com>,
- Jens Axboe <axboe@kernel.dk>, linux-arm-kernel@lists.infradead.org,
- linux-ide@vger.kernel.org, Mans Rullgard <mans@mansr.com>,
- Mark Miesfeld <mmiesfeld@amcc.com>, Niklas Cassel <cassel@kernel.org>,
- Ondrej Zary <linux@zary.sk>, Patrice Chotard <patrice.chotard@foss.st.com>,
- Stefan Roese <sr@denx.de>, Tejun Heo <tj@kernel.org>,
- Viresh Kumar <vireshk@kernel.org>
-References: <20261211114020.3542807-1-lee@kernel.org>
-Content-Language: en-US
-From: Damien Le Moal <dlemoal@kernel.org>
-Organization: Western Digital Research
-In-Reply-To: <20261211114020.3542807-1-lee@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0
+From: <shao.mingyin@zte.com.cn>
+To: <dlemoal@kernel.org>, <cassel@kernel.org>, <linux-ide@vger.kernel.org>
+Cc: <linux-kernel@vger.kernel.org>, <stable@vger.kernel.org>
+Subject: =?UTF-8?B?W1BBVENIXSBhdGE6IGxpYmF0YTogZml4IGxiYV8yOF9vaygpL2xiYV80OF9vaygpIG92ZXJmbG93?=
+Content-Type: text/plain;
+	charset="UTF-8"
+X-MAIL:mse-fl1.zte.com.cn 6BF8bARU064231
+X-TLS: YES
+X-ENVELOPE-SENDER: shao.mingyin@zte.com.cn
+X-SOURCE-IP: 10.5.228.132 unknown Tue, 15 Dec 2026 16:37:22 +0800
+X-CLEAN: YES
+X-Fangmail-Anti-Spam-Filtered: true
+X-Fangmail-MID-QID: 6B20FC42.000/4jpVm21ljQz8Xrnt
 
-On 12/11/26 20:40, Lee Jones wrote:
-> These issues were reported by Sashiko.
-> 
-> This series fixes nine probe-unwind, DMA-mapping, error-handling, and
-> lifecycle bugs across libata and ATA controller drivers.
+From: Shao Mingyin <shao.mingyin@zte.com.cn>
 
-I applied 1 to 4, 6, 7 and 9 to for-7.5.
-Patches 5 and 8 had comments from Sashiko that I think are valid and need to be
-addressed. Thanks!
+lba_28_ok() and lba_48_ok() check the end of a transfer with an addition
+that can wrap.  A READ(16) or WRITE(16) command submitted through SG_IO
+can carry any 64-bit LBA, so an out-of-range block can pass the check and
+then be encoded into the ATA taskfile registers with the high bits
+dropped.  For example, the non-NCQ LBA28 path accepts block U64_MAX with
+a one-sector transfer and encodes LBA 0x0fffffff, which is valid data on
+a disk of at least 128 GiB.
 
+Reject the starting block when it is already outside the addressable
+range, then check the end of the transfer as before.  This keeps the
+existing endpoint and sector-count limits and only rejects requests that
+would have wrapped.
+
+Fixes: c6a33e2464ed ("[PATCH] libata CHS: LBA28/LBA48 optimization (revise #6)")
+Fixes: 97b697a11b07 ("[libata] LBA28/LBA48 off-by-one bug in ata.h")
+Cc: stable@vger.kernel.org
+Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
+---
+Tested on 7.4.0-rc5-next-20261130 (QEMU/TCG, one vCPU).  The first case
+uses a QEMU HARDDISK on ich9-ahci and a two-sector READ(16) at LBA
+0xffffffffffffffff, which makes the end-point addition in lba_48_ok()
+wrap to zero:
+
+  case                     unpatched                patched
+  READ(16) U64_MAX n=2     issued, then 128 s       rejected at once with
+                           timeout (Emask 0x4),     sense key 0x05, ASC
+                           sense key 0x0b           0x21 (LBA out of range)
+
+The patched kernel returns the error without issuing an ATA command or
+entering error handling.  A one-sector READ(16) at LBA 0 succeeds on both
+kernels, and a one-sector READ(16) at LBA 0xffffffffffffffff is rejected
+by both: with NCQ enabled, the 48-bit check is used and does not wrap for
+a single sector.
+
+The second case disables NCQ with libata.force=noncq and uses a 129 GiB
+QEMU HARDDISK.  A one-sector WRITE(16) at LBA 0xffffffffffffffff is
+issued as an LBA28 write of LBA 0x0fffffff:
+
+  case                     unpatched                patched
+  WRITE(16) U64_MAX n=1    accepted; 0x0fffffff     rejected with sense
+                           reads back 0x5a          key 0x05, ASC 0x21;
+                                                    sector unchanged
+
+The patched kernel returns the error without issuing an ATA command.
+
+ include/linux/ata.h | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/include/linux/ata.h b/include/linux/ata.h
+index c4fac5f8d4806c30481aea42173026cf08b25df5..ee79377fc58f02b27a87e502d7844bb12456cf38 100644
+--- a/include/linux/ata.h
++++ b/include/linux/ata.h
+@@ -1050,13 +1050,17 @@ static inline bool ata_ok(u8 status)
+ static inline bool lba_28_ok(u64 block, u32 n_block)
+ {
+ 	/* check the ending block number: must be LESS THAN 0x0fffffff */
+-	return ((block + n_block) < ((1 << 28) - 1)) && (n_block <= ATA_MAX_SECTORS);
++	return (block < ((u64)1 << 28) - 1) &&
++	       (block + n_block < ((u64)1 << 28) - 1) &&
++	       (n_block <= ATA_MAX_SECTORS);
+ }
+ 
+ static inline bool lba_48_ok(u64 block, u32 n_block)
+ {
+ 	/* check the ending block number */
+-	return ((block + n_block - 1) < ((u64)1 << 48)) && (n_block <= ATA_MAX_SECTORS_LBA48);
++	return (block < ((u64)1 << 48)) &&
++	       (block + n_block - 1 < ((u64)1 << 48)) &&
++	       (n_block <= ATA_MAX_SECTORS_LBA48);
+ }
+ 
+ #define sata_pmp_gscr_vendor(gscr)	((gscr)[SATA_PMP_GSCR_PROD_ID] & 0xffff)
+
+base-commit: 253f86660c1f882fbf554db5eaa34bc5d66dc7e8
 -- 
-Damien Le Moal
-Western Digital Research
+2.43.0
