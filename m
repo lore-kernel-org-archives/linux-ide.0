@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797312548;
-	b=ra/PD4KYHoD2Ly1pwS9vyALtNc+nzfAIpzDeZeQkfdEa5dAlS5qwMoBglxxZe7Kmbt4j
-	 niD3F50brd3xFIIK57hw9yieUjhRSMrD2kiIe6VzNAMXqNfwYv1OWnf7UhO3ROvqWAwG2
-	 Bm5Y65j4mVFmZthxpCO2V5DE0gBw42YqkJ/U9iUrt7/zNvFdue4Z/c9zcSeVfU9N5F9ot
-	 S1QVyiI1TVpvM3r3vtWPgaMtDD4NuqZvc82FrZ35VHGgsILSF2cf6j7N06A+0qAMj8Ezo
-	 nUXcy5c5CkX89FgDrm+ALHPVHVE5FSNtxdn5ZW8WgasNp2cOqMp7VgW9QM2f7oj8kAQ==
+	t=1797312870;
+	b=oExWU3sS+l3ks+hPyo/r1vzKuCun++YLRj1UbK0Hj86f4WljjJaTu9HFsrIYsb3AHBoV
+	 1CR7HVIrt2ImasKPcpd/96A1Uye2TVIhr1edy9jsXl4P15A8d/2u1SLmUY4oJGkjI/qTb
+	 7lQF55q12pghu+G+P60zLLTVJzkZOpRClPyN6z3pc7rQsgsOVkDCDadiDoIak9N+IsJXZ
+	 Tu80h5I6+eBT03Qscc2XOsEscOx2Jd1/Mnz0zaVBsC30KZrAJch2jBCt9etVXvcu6hQZN
+	 qLYPzZdjD4Ddfo5Ao5pkqkX/EKU0qYhgl50foHg7xAVwFks7EH5+UNdrTlf/ZWNANIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797312548;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797312870;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:Content-Language:From:Organization:
 	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=pqGPX5n4CEmQYYuLiF8qg3Z3hgS6iyQBDMUSL6A7Xaw=;
-	b=K33Up95xPgRDO1B1E+GFeHGSKgyHxeQbADIA1LszntDTucIkp+mqRQ+tLvCJ0NRiedG4
-	 hVoojYZcElwg2bVmRQoDEIMeH9pq9/0ODdaRVVdMpxA0ZKhqwKRLnhAeM5vl7mHJHpA+k
-	 X3GATEMIv4POkHYrueJqoKmsJrM2yRXWjHp++lScQaaL/16CaSTOxRQ/QvF+Z1q24LJPF
-	 qF2lZnkurjgS/pVxr5S1q4vJDyVt1ZnMcb5/ohedkurwnNeZmggOW87FAqYpmjvt+2A/o
-	 vJHqKIrCN889qczxQPSSkdhDP92uT6RIJUUKESlfvQt/1g6vaAz1U5hCMGe59D/TjiA==
+	bh=AR10iomPaTv+D0Ssj5Q2CVRCKiki6X9ODC9ESM0EDBo=;
+	b=N4A7BaOVe0Qmne8HN2tYFP+L1bzD5ZXIDsXsjzN3PFhUfj9FZtPvJwA7cXd61potUrEZ
+	 98P0aY2otntCEDNhUeyP2AcUCWAoL8EXY58VeW9gheWKDvO0QdvbgfSyZnGBceAf0txN/
+	 6pXL75j6mdxyH4goW0HPTGpCfw7L0Pxz+aA+yKjHAypBUgqlfoAqzMc7JoM9hQMeEgm00
+	 Jo6DpA3FgN8BAYoDhKvrP8FxiMhI5KGAt78SIVSPAwpWGl8pbkcQ3GlhI7ENXwPSBlK7C
+	 mLE1wzFa5kKiu5GxrEIE5bnOaKdCe05Y4+qgC6V7fms87SDHFPmf7+kAs5LuDsVNFEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KRO5GDUF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gtKQSkqq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5651606A31D;
-	Tue, 15 Dec 2026 05:29:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8701606A31D;
+	Tue, 15 Dec 2026 05:34:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KRO5GDUF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC48E1F00936;
-	Tue, 15 Dec 2026 05:29:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gtKQSkqq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DDB681F01564;
+	Tue, 15 Dec 2026 05:34:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797312547;
-	bh=pqGPX5n4CEmQYYuLiF8qg3Z3hgS6iyQBDMUSL6A7Xaw=;
+	s=k20260515; t=1797312870;
+	bh=AR10iomPaTv+D0Ssj5Q2CVRCKiki6X9ODC9ESM0EDBo=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=KRO5GDUFAdvf0SwfMO0rNvmwMF1mwcHOhmxQKCeche84R3rtV4q+UVt6IvIm2/U7l
-	 4Dkm7vpYl6lnKyFtkNc8grlo7XYW7a+VuaW9eLwMNb/YjWMLA6DyX3dQ5NhCaicb7s
-	 KXM8mk66E36MIcyHPqV4VmtGWLEMGjdijjOMMmSzC1hlopbz7CgdNUebtntoioP/d2
-	 F4bnnVpGtDRJrCMAaovfmoncGHVX4P7N2MK109fFJ8YSBkVYcgPO3aqmm9WYopsGKE
-	 VpP1s96K+BfM70DX4LaAcMISq8eZmPF5lOe23/9DXA1rA/CPJmWRYo/vO4Kv8HKJH7
-	 R69Yql/7K9pfQ==
-Message-ID: <f383261e-7656-4bb9-8c22-9f9c5dcec3d3@kernel.org>
-Date: Tue, 15 Dec 2026 14:29:05 +0900
+	b=gtKQSkqqe0wzu9sofirYj4a702E2pdDQiDdlS6+th/ulh4188//7+seS5QEInT1C6
+	 2tmh4QsuNepuZ1p9GaWRhDCI4MP674thpTAOB9HUPzoph7MD6f0fTTWQPJ+NRagxkH
+	 y9cSMrn2qkB/x+TeOBsluUonHXV/GFFtL+MVX72xE1EolpHqAy2kcQkS1KdVSdUg8U
+	 xz8Tb3XfbR2tJBehMLftB/D59eY+4Np10vXbVGkaopmRPDDorNNLfJpRhmzMS/yn+h
+	 CmM7n4LIwvzemVaMuE8fkktpazqz4FyIAXeHKo9Tksvd+DxIkwPjmR9rN3bgkjxXWh
+	 jehwjmkPKTKBQ==
+Message-ID: <dc29e41f-48c1-4f07-ad96-0fbe57555644@kernel.org>
+Date: Tue, 15 Dec 2026 14:34:26 +0900
 X-Mailing-List: linux-ide@vger.kernel.org
 List-Id: <linux-ide.vger.kernel.org>
 List-Post: <mailto:linux-ide@vger.kernel.org>
@@ -52,28 +52,36 @@ List-Owner: <mailto:linux-ide+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] ata: annotate ports member of struct ata_host with
- __counted_by()
-To: Dmitry Antipov <dmantipov@yandex.ru>, Niklas Cassel <cassel@kernel.org>,
- Kees Cook <kees@kernel.org>
-Cc: linux-ide@vger.kernel.org, linux-hardening@vger.kernel.org
-References: <20261211144711.503834-1-dmantipov@yandex.ru>
+Subject: Re: [PATCH 0/9] ata: Fix probe unwind, DMA, and lifecycle issues
+To: Lee Jones <lee@kernel.org>
+Cc: linux-kernel@vger.kernel.org, "Grant R. Guenther" <grant@torque.net>,
+ "Martin K. Petersen" <mkp@kernel.org>,
+ Alexandre Torgue <alexandre.torgue@st.com>, ATI Inc <hyu@ati.com>,
+ Francesco Virlinzi <francesco.virlinzi@st.com>,
+ Hannes Reinecke <hare@kernel.org>, Jeff Garzik <jgarzik@pobox.com>,
+ Jens Axboe <axboe@kernel.dk>, linux-arm-kernel@lists.infradead.org,
+ linux-ide@vger.kernel.org, Mans Rullgard <mans@mansr.com>,
+ Mark Miesfeld <mmiesfeld@amcc.com>, Niklas Cassel <cassel@kernel.org>,
+ Ondrej Zary <linux@zary.sk>, Patrice Chotard <patrice.chotard@foss.st.com>,
+ Stefan Roese <sr@denx.de>, Tejun Heo <tj@kernel.org>,
+ Viresh Kumar <vireshk@kernel.org>
+References: <20261211114020.3542807-1-lee@kernel.org>
 Content-Language: en-US
 From: Damien Le Moal <dlemoal@kernel.org>
 Organization: Western Digital Research
-In-Reply-To: <20261211144711.503834-1-dmantipov@yandex.ru>
+In-Reply-To: <20261211114020.3542807-1-lee@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 12/11/26 23:47, Dmitry Antipov wrote:
-> Annotate flexible array member of 'struct ata_host' with '__counted_by()'
-> attribute to improve array bounds checking when CONFIG_UBSAN_BOUNDS is
-> enabled, and adjust ata_host_alloc() to use convenient kzalloc_flex().
+On 12/11/26 20:40, Lee Jones wrote:
+> These issues were reported by Sashiko.
 > 
-> Signed-off-by: Dmitry Antipov <dmantipov@yandex.ru>
+> This series fixes nine probe-unwind, DMA-mapping, error-handling, and
+> lifecycle bugs across libata and ATA controller drivers.
 
-Applied to for-7.5. Thanks!
-
+I applied 1 to 4, 6, 7 and 9 to for-7.5.
+Patches 5 and 8 had comments from Sashiko that I think are valid and need to be
+addressed. Thanks!
 
 -- 
 Damien Le Moal
