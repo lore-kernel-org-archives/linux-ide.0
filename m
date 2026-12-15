@@ -1,95 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797282184;
-	b=YIDI1l9zoLReSIw5RfSJbS+sV/8GQXhTnT6PXcc17WYBhEztpq2YXKwPcJHmbDzXUPNl
-	 zD2zM1V2ZDkxVBcCpWbvxMmp5pF+gG04A0izSgOcdbGts3BS60jZG2YZK+1JduYN2Y3+V
-	 ZG/vn+huXE0hhYWa9+VQKcJOsUeXY9y6Z9I+rb5PLfbd4X2kJDpMW6QhxWSEEdqgunDoo
-	 5uHTO6APMMAI/WrwEYmglwxj86UhbtqquMh+U71Nx7rlDnzBu6kkQcMnDR/2fK16Xl8Fc
-	 p7RH/c00yFvKFFIzfMq/K0tut1vKqd8EP3xb3zLWktDoDNvts1CiAPp3i0MSEwSK1/g==
+	t=1797298714;
+	b=5pgjKdvJ1alswn19h663XQ16S/ENeg6eCpQgceaJAshViMbRZaTRhqX2Rm/jBchFR1Uq
+	 aB9DwvtXiNFvDRRUmXY+QwcD7PKjjjPPfhBcZKsZuDiNtGnxscXimA7RmRKw2O7n9sSlP
+	 WAOZ6TNbQMA06nb4RWZ/QF6ki0zApXGCqPK9BKv+Ay2KodnweycPNEZw+5zDblXRZTiId
+	 359lymojDeG4iKPQ7i36mn+0yF0wTfaLZDfvIVaOpEazLFtxo9cnmB97+ojxdIHnfebO/
+	 AtakgLT/vwTWWEzhM/brcWIrOLIp56F3Wj2LtDHIpU1Ud2ew4A4F0bUtxOaMmMv4HhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797282184;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797298714;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=s0AI1irzlcSkuWJh+4O/KWtDLoJd4202owli6INkDu0=;
-	b=khwGkrlcrb3pvjEjGqiqJgnC8kpwkYZn4P4nkpNK4fpQpEacaqA/NhYGc3oY7I2jj+WC
-	 Tm4yPrriiXc99IHvf4o1TZj91WmVnnl6D3+XbABiOFRuViQu9pllkQTff6GZCom9jhhbt
-	 4WNGIWPKsGAfd70qD0c0EkdIZBCb/DAPxMcmN5Ip19cbrFxxP/5KGSAxGgBQuwnAI+Rb0
-	 jKuyWpFE7nvchRfLAfeEoMvOx9GrG074baS0CXRhvmhsfocdYPeSIN3L1Vy463kzwnkW5
-	 ijdDh5uSQhDuYKZDio2SFsqTJeLEz1/KedkiJO537vPT8gaeCM7co4hv+LiC5pTBoeQ==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=dN/nfxp1QMcCfQWomffYbVfpBbtU0rAwayFd5C6T4S8=;
+	b=m8cvvFyCV+9P9W9w0dO6CEkXGAiRsfxsfJhvuhKqHiBqJlnwZJ4jJposmuaViIcQTvlc
+	 qAAZzRWsKfvgzKQ4IYV5VU1qqV6FbRuyHroCg/Pj6JFEQKqeVCFJofMStCTvCQPSgOOpW
+	 6QnQ1Vj+vJqpePoJnvVTIjvJiy7sU8RGt9HHPx2TXGmkadkReR8zQCsItkEtI42qWTjne
+	 F1U4G4X8eHW3RhOhKZct0/CiX1spLTcksmCp/tU6gBUEQmTNhEoSeeESFgUNpoO0r9D96
+	 KgSf6rWw7RpI3rFgswqsFfQk8dkK//2txrorG9FzA7zrH0+UQDFrfstBXcCJ8vZzD1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YDQG4uOS;
-	arc=none smtp.remote-ip=209.85.221.51
-Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0eX9XvtL;
+	arc=none smtp.remote-ip=209.85.210.54
+Received: from mail-ot1-f54.google.com (mail-ot1-f54.google.com [209.85.210.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6502606A31D
-	for <linux-ide@vger.kernel.org>; Mon, 14 Dec 2026 21:03:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6502606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78F32606A31D
+	for <linux-ide@vger.kernel.org>; Tue, 15 Dec 2026 01:38:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78F32606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YDQG4uOS
-Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4c84abcb7bdso20278f8f.1
-        for <linux-ide@vger.kernel.org>; Mon, 14 Dec 2026 13:03:03 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0eX9XvtL
+Received: by mail-ot1-f54.google.com with SMTP id 46e09a7af769-8652e4a214bso132489a34.0
+        for <linux-ide@vger.kernel.org>; Mon, 14 Dec 2026 17:38:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797282182; x=1797886982; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=s0AI1irzlcSkuWJh+4O/KWtDLoJd4202owli6INkDu0=;
-        b=YDQG4uOSN43NtCZrFKDpLtoPvlXr2Uh/8wvEXGdaAw/BuPdkkudEVl5Dn8fHhtF6gw
-         Jyc6xMirtr8ljVDmMJAAqbOQjZ25uXEKQdfXa+ln3eYZTveCD/0xYQQZI9urEz5C3O4z
-         vAkOYFOsZRDYTzXCVX5Rj0kejhpoxwKrpA8T6jP+0QyUtnt6KQjGX4fbwUoKSLXwoH09
-         /XPpKCaQYr3StXOQd/h6aStEKUoJMO4fGK3GRor0I0Xbx3ZJYM0loo0xYYi4krTaoklp
-         HQVObUtu5DJDSD8Xtkn1BfmxQU5J1gmL01MQkewXkNIFBn+ANT7eTAAagy6ODq9Qnb/S
-         t3tg==
+        d=gmail.com; s=20260707; t=1797298713; x=1797903513; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=dN/nfxp1QMcCfQWomffYbVfpBbtU0rAwayFd5C6T4S8=;
+        b=0eX9XvtLZiXIcOpvpPp5v+9ySMvzSqJze5ovNZ7ceRfmWPFcZyBLr4m/pritrDNGGz
+         S2MLqgCZMU5tdWWpk66URtQXYaYIolDuJXom6Eju58/Kzfzrsub3K6jznk+BH5zNKJvu
+         MXa46WiS5ml+UTeThbhr/VgVSWGesdqfOw06X1abR2k0R9j/lrzXvJSaXQWYDKjPD66Q
+         RCP5oXe7nlqNJIe8RLP8aqF8iJxmm5sroeu91Qr7BLXdxJ70Lc0sGv1jzz9uSEuulGIc
+         1CgWRzd6w6CfvneFNThqp2n/fIVM2Llq4rnTVRgrLoCL8fLcVKka8HQ/BE9/3O/mTlw1
+         kayA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797282182; x=1797886982;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=s0AI1irzlcSkuWJh+4O/KWtDLoJd4202owli6INkDu0=;
-        b=Sle4JP/BLRvnn9biAPhiQEchxmA3MeTNh0rS8sUete7hRtTcnAVymrjerq5FfbScOb
-         kE+EkIJ3cWRaUnjf9Ysry6TgIPOm660EW8731yf7eLNUeGPqEvLCqHvt5jKtDsTe75kP
-         fhkX4a7WOzvEBIe4S7SUWl08HD1W3lk9z8IbpMftVIP4D7mv7gr1KRdmba3flH0bQNIf
-         8lgfRkKSHNRyGJiTtJSyZGhuAhpdIKxb/E09G297UjRBNNrY2dRHaV7dXOusZQiqwzCz
-         GxZ6oVICa1kXScyIjDJdWK9gsFIzay59pvdXuJQJZch9knMV3XkrNvxsIGa6GVd7KHKs
-         D2jQ==
-X-Forwarded-Encrypted: i=1; AL+hErFxKS4VQKJZhoXro1Jqk6/uG7SjUqnmNdrwr440S/X/0bmOiQvXUG+09H7IA0+2fLmpzaOZSPfFGx4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGzk8RODgCLUgVhiZrqLUwsVqW1tJfZFb4MVIl3E2D/pCwE3hS4
-	WQJHnzJ3ausSFchWYxGJgH5vUYY1QqzyNjLyeLX9iBREnwfQty7QqCICa4Da33C3
-X-Gm-Gg: AZFdTZc9I6HUAX5iXRdwwDVCrK/QWGdVNXqChbPXaMzYDDKzWQSNbF6CiEsMI6EXrv8
-	w1Kd4GOObDr05ES+XNIw53HXvmoI5Wn5nWAoBjlWLfrQHyYSLflzBUYDmK4ORBA7M3aFjf2Wtyi
-	KqVx81/sOl1LXTvsS5Wra2tVk5uHf+BXQV+qHR0YNyVsPMHOaQ1qZcAFA9d/z8eB5aPpOK57Ek/
-	TsqSVOOIoid9V34KhcFbNp5yJZnIJ7veTFzG/OzLRlkO4CpJSHjySPhbUSgfEKm+PZaJZIWuRRU
-	ilbZbY35mr5QtZYbqtexZtUXkB162INn3tdNBuwGwtAWWGveUZUYqGK1X+1MQoE5SUo7g4nlTbj
-	iCIZWbo52a1K7DnG7JKRnpv4Bg4R16M2TViH+WNyBzKbyjA4K5BFFabCGCYkuCgE6cNElr5ArfZ
-	5tYu9Met5c+PwTbDBGZgcSxM3+vo3y9YV/U6zPY1qyHJZ23pIis693bAA9F94NTCsd7GwB+6iLG
-	0Zmx8iEQ+aGGC1UsgYYv8NolH21siDY7moYLBrFFb6MDAcWuCIqZ9GHnDdFEcEn/M8zwud1mrBf
-	roN49KrXiC3KksPAlwyn73cScowMGnt22mXbyknndTzlSq2PnXnoI2Zt73gVT1dJyA==
-X-Received: by 2002:a05:6000:61e:b0:4a7:518f:bea6 with SMTP id ffacd0b85a97d-4e55823f498mr13160831f8f.28.1797282181786;
-        Mon, 14 Dec 2026 13:03:01 -0800 (PST)
-Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e90186eba5sm478417f8f.6.2026.12.14.13.03.01
+        d=1e100.net; s=20260707; t=1797298713; x=1797903513;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=dN/nfxp1QMcCfQWomffYbVfpBbtU0rAwayFd5C6T4S8=;
+        b=z5GN9/877xy3p/rhuoOyJNpohqjHJsdku7+zJneC9N9dzNXuMRsNMZVRfp/COtcVAc
+         vfgWslgib6qMMedVQ9379ohWZ9zu5QepaRqFpKm4mhYC8GDU/PcDl/QSQor+H4YPCni4
+         VC6sW2cac0DTzUpyCkKB6AKfhDcRWqdxuMtn4Cgt44T77+VQUgPoGDnfpqQ9vsX5hKmq
+         hi1PTo/SVpeHrSJgkZYyqgAqrPYjhSaRCdUf2jX+sw7XCRrnAee8ivWvaAKKXvjQADRs
+         8fbtK5UBxXRUFUkGd8QnVP6MaWldKAQXAOsNl4sOAfLmiHksyWhTBEv57+MVdkrVz+E6
+         OjfQ==
+X-Gm-Message-State: APuU4Z/diEqMmcHZX6/SiQ0fi5LRR0Cc9BDhpH1nb2wQRN8x7gaV0jTf
+	9kqJ477GJWP2UPhOiqrxfJHYMAX1auftZHwQrxpGpmegelZrmvNT9OoRomwlsA==
+X-Gm-Gg: AZFdTZf0pYYpu1YQ/KSh1eM+umhwd6QG+CuF6Wq6gMZLeihbopplTb5GVFDe5tMsYH8
+	vNK4QHa1GySXMe/xZVq0u9TmSTs/aaoOCf3SDbrkmvTWXDXOZBGi3Gc8sfB4cA3sAarnyhEahtp
+	JRIW5xmKBbNzE/IPfek4vXvlBPBSWxMyMs/gK2dKC4pezoOncAcL088GaP2nc/cBC7zA/oL/iyD
+	m1zZexkxn0SEIBevoQWBGD25aR1K+qpym0JbUZYEbUW0BBblhmcjcykid2zXLQufm0y/Llyv1xP
+	OpObn7ONDQQ2BerxzQDA9Wm4mzWgebotoRgpMfZaB3T1HEsoIib6YFif0ionMDXnKLQVq8aTGXM
+	HXRGwxMq2qPYVN8r3dWDk6KRrLgIwApV/3+kfhLKILA7hS3UsnvpRiV0rI6NFExA3SVwy5OCTEV
+	PmyXqCHsMufAVmWMA0ZhmYF47sQIkVZOeqs6TXg9gEAFvDus+fn5Pvd6SuYotCvPPzXtVXZSUkS
+	TjuCzt/tzFU48XAfa6cw/05Ggq5S2Gv8dBIzK4Ml71WaNqbncEuKV8bsNkTGLKk+LRM3Zs3eQdm
+	HppEDuUQyI93lo425hcObL8OXsJFh6nKvxMbLUfIQko1qEADY74c9uvDiNKTxctsSj+zwEWmBk5
+	F/3WWoa95dpz74YfJe+UiqZcyoNpP9Tjsnl3j0sSUp9akbtHAiBYlly7XOcMp61weUO/Whmld+d
+	y6b1XOtHNwb/hR
+X-Received: by 2002:a05:6830:6746:b0:862:a9cc:75cb with SMTP id 46e09a7af769-865509d9665mr679389a34.34.1797298713352;
+        Mon, 14 Dec 2026 17:38:33 -0800 (PST)
+Received: from tempest-testimage-cc-centos9-stream-server-1191361818 (chi-dyn-129-114-108-164.tacc.chameleoncloud.org. [129.114.108.164])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-865889984e0sm545819a34.0.2026.12.14.17.38.32
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 13:03:01 -0800 (PST)
-Date: Mon, 14 Dec 2026 21:03:00 +0000
-From: David Laight <david.laight.linux@gmail.com>
-To: Damien Le Moal <dlemoal@kernel.org>
-Cc: Niklas Cassel <cassel@kernel.org>, linux-ide@vger.kernel.org
-Subject: Re: [PATCH next] ahci: Fix ahci_led_show() to actually return the
- status of all the leds
-Message-ID: <20261214210300.3213fc30@pumpkin>
-In-Reply-To: <d5850519-0d70-4482-8295-e5a14c1373eb@kernel.org>
-References: <20261213113437.1425558-1-david.laight.linux@gmail.com>
-	<d5850519-0d70-4482-8295-e5a14c1373eb@kernel.org>
-X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
+        Mon, 14 Dec 2026 17:38:33 -0800 (PST)
+From: Yuho Choi <oss.patchbox@gmail.com>
+To: Damien Le Moal <dlemoal@kernel.org>,
+	Niklas Cassel <cassel@kernel.org>
+Cc: linux-ide@vger.kernel.org,
+	Yuho Choi <oss.patchbox@gmail.com>
+Subject: [PATCH] ata: pata_sis: read the LPC bridge revision before pci_dev_put()
+Date: Tue, 15 Dec 2026 01:38:21 +0000
+Message-ID: <20261215013828.2422064-2-oss.patchbox@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-ide@vger.kernel.org
 List-Id: <linux-ide.vger.kernel.org>
 List-Post: <mailto:linux-ide@vger.kernel.org>
@@ -99,46 +95,52 @@ List-Unsubscribe: <mailto:linux-ide+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ide+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On Mon, 14 Dec 2026 15:39:57 +0900
-Damien Le Moal <dlemoal@kernel.org> wrote:
+sis_init_one() gets the LPC bridge with pci_get_slot(), drops the
+reference with pci_dev_put() and then reads lpc_bridge->revision, when
+the bridge may already be freed.
 
-> On 12/13/26 20:34, David Laight wrote:
-> > The code loops through the links and calls printf() for each.
-> > The return value is the total number of bytes written by all the printf()
-> > but they all write to the start of the buffer.
-> > Replace the printf() with sysfs_emit_at() so the full output is generated.
-> > 
-> > If the output buffer isn't zeroed (I think it is in current kernels)
-> > then the read may leak random kernel memory following the first '\0'.  
-> 
-> sysfs emit handles that.
+Read the revision before dropping the reference, as pata_sl82c105 does
+since commit 7700a31039cd ("ata: pata_sl82c105: fix bridge revision
+use-after-free").
 
-My guess is that current kernels return a lot of trailing '\0'.
-But I didn't check older versions and I don't think I've a system
-to test it on.
-It was found by code inspection.
-(Fixing the build having changing to sysfs_emit(struct { char c;} *, ...).)
+Fixes: 44c10138fd4b ("PCI: Change all drivers to use pci_device->revision")
+Signed-off-by: Yuho Choi <oss.patchbox@gmail.com>
+---
+There is no reproduction test: QEMU does not emulate the SiS IDE controller,
+so this is compile-tested only (W=1, x86_64 with CONFIG_PATA_SIS=y) on 
+libata for-7.4-fixes 948b5510768d.
 
-> > This has been broken since the code was added in 2008.
-> > Clearly unused! The output isn't even that useful, with multiple 'links'
-> > (whatever they are) you need the link number as well as the led value.
-> > Compare with the led_store() code which extracts the link number
-> > from high bites of the value (why isn't it "link:value" ??).  
-> 
-> This is not describing anything related to the fix. So I will drop this when I
-> apply.
+ drivers/ata/pata_sis.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-I should have moved that bit below the --- when I edited the commit email.
+diff --git a/drivers/ata/pata_sis.c b/drivers/ata/pata_sis.c
+index 8262f4f8e6e7..7b28992bede5 100644
+--- a/drivers/ata/pata_sis.c
++++ b/drivers/ata/pata_sis.c
+@@ -834,6 +834,7 @@ static int sis_init_one (struct pci_dev *pdev, const struct pci_device_id *ent)
+ 		u16 trueid;
+ 		u8 prefctl;
+ 		u8 idecfg;
++		u8 sbrev;
+ 
+ 		/* Try the second unmasking technique */
+ 		pci_read_config_byte(pdev, 0x4a, &idecfg);
+@@ -847,9 +848,10 @@ static int sis_init_one (struct pci_dev *pdev, const struct pci_device_id *ent)
+ 			if (lpc_bridge == NULL)
+ 				break;
+ 			pci_read_config_byte(pdev, 0x49, &prefctl);
++			sbrev = lpc_bridge->revision;
+ 			pci_dev_put(lpc_bridge);
+ 
+-			if (lpc_bridge->revision == 0x10 && (prefctl & 0x80)) {
++			if (sbrev == 0x10 && (prefctl & 0x80)) {
+ 				chipset = &sis133_early;
+ 				break;
+ 			}
 
-> 
-> I will also address Sashiko comments about this commit message. No need to resend.
-
-Two stupid typos - thanks.
-
-> 
-> Thanks.
-> 
+base-commit: 948b5510768d82e9578ffcc7ecd1817c42c665a4
+-- 
+2.56.1
 
