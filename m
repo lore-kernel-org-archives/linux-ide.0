@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797312424;
-	b=i/oQzOWXB1Ex1Gcb+sVWr9vMnqMRJwYlf3Yt15zUg1QLXlS8aWzgNfyB8ZALk5r8a2Tz
-	 u4jhQZmWpEDr6xVeBPAqWtKKEQcymtsdNRYEGXgxijrMsjp73moSkNmgEK/jd26nDa5It
-	 YhhAz0JGvuZnWx8t9EmO+qsm9RsvzloFx3+hUIau5f9gH69qZlBFvAjaTTvBnTU0+jU3Q
-	 hCpoh9W7iBe5fXHjLJ4yQGWUBzjRlCdGmURNQnqB8ZyEvrTD1mCWxALAkGeiklR3PQri0
-	 ZFodByBle5muFjuVI2k5gei/bd1fMNwVWQOcWw7+2LtgOYWTNbHouUzy7eQT62JCRUw==
+	t=1797312548;
+	b=ra/PD4KYHoD2Ly1pwS9vyALtNc+nzfAIpzDeZeQkfdEa5dAlS5qwMoBglxxZe7Kmbt4j
+	 niD3F50brd3xFIIK57hw9yieUjhRSMrD2kiIe6VzNAMXqNfwYv1OWnf7UhO3ROvqWAwG2
+	 Bm5Y65j4mVFmZthxpCO2V5DE0gBw42YqkJ/U9iUrt7/zNvFdue4Z/c9zcSeVfU9N5F9ot
+	 S1QVyiI1TVpvM3r3vtWPgaMtDD4NuqZvc82FrZ35VHGgsILSF2cf6j7N06A+0qAMj8Ezo
+	 nUXcy5c5CkX89FgDrm+ALHPVHVE5FSNtxdn5ZW8WgasNp2cOqMp7VgW9QM2f7oj8kAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797312424;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797312548;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:Content-Language:From:Organization:
 	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=yEpiayMVwZdaDjVwKgQCzfpj+DkHPKBKvb9mmaSdV28=;
-	b=UB9sW5Lyz2oRtfTlNeFlGZ7l2iv+x9y7bjUmnXU16TlAheKPGtCYZkcoKM4umtLzsVSW
-	 wkkBFiNLSwiIFrYLapW2boxA1q5KEnkLhZ6MNQkw04sjEm6kPq1S20BkgzRKJ9bTlErvl
-	 GPp5787Kv0XOBoGPvkaWGMCiSQ+BtSoER7ZPdzvEagxBMheR8LsPFg5aKhwupI5VSKc2g
-	 I109sfBEtprBvrFDlrU6knE4zkUQtNjis59elLUHQ82Yc+UBWElk8XA6itowLoI4M8cht
-	 vRYwC3PaAsbh6x02h4mo2Aa5T+FjhsR4qdUcx9OnPZ/ofJ6XvbFlb1VBHTLbwkzYgmg==
+	bh=pqGPX5n4CEmQYYuLiF8qg3Z3hgS6iyQBDMUSL6A7Xaw=;
+	b=K33Up95xPgRDO1B1E+GFeHGSKgyHxeQbADIA1LszntDTucIkp+mqRQ+tLvCJ0NRiedG4
+	 hVoojYZcElwg2bVmRQoDEIMeH9pq9/0ODdaRVVdMpxA0ZKhqwKRLnhAeM5vl7mHJHpA+k
+	 X3GATEMIv4POkHYrueJqoKmsJrM2yRXWjHp++lScQaaL/16CaSTOxRQ/QvF+Z1q24LJPF
+	 qF2lZnkurjgS/pVxr5S1q4vJDyVt1ZnMcb5/ohedkurwnNeZmggOW87FAqYpmjvt+2A/o
+	 vJHqKIrCN889qczxQPSSkdhDP92uT6RIJUUKESlfvQt/1g6vaAz1U5hCMGe59D/TjiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S0eddqEw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KRO5GDUF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92287606A31D;
-	Tue, 15 Dec 2026 05:27:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5651606A31D;
+	Tue, 15 Dec 2026 05:29:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S0eddqEw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A2B51F00936;
-	Tue, 15 Dec 2026 05:27:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KRO5GDUF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC48E1F00936;
+	Tue, 15 Dec 2026 05:29:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797312424;
-	bh=yEpiayMVwZdaDjVwKgQCzfpj+DkHPKBKvb9mmaSdV28=;
+	s=k20260515; t=1797312547;
+	bh=pqGPX5n4CEmQYYuLiF8qg3Z3hgS6iyQBDMUSL6A7Xaw=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=S0eddqEwvy0B01qGeVM6/wdFaaKru60cpAkdJUnamWmemF5ETIegNHtrxC62LxVYm
-	 DR00C90I84ROTZ64tmyZlnakaDDjQ3PDipEZ1dm2q7NspsunffY52kSU9MA2GcvsKj
-	 J3OArTK+khIlKRr7WrqoA0l/9dUeDMKVGUjITawhqfEqQrRI9G8m1if4UUIoEi60NI
-	 DUuDo11t2c9EG84s9OgW0Fzs8qrpIz0PYXVeY9pqoBr3/B6R3hCblMM7yr+wMj5C+w
-	 LAz0go0bEBM4sbHwo1v8MyczVH7WPHMh54VNJnvrnmJljKPBj7OenXDVc+pP7d/MWG
-	 vj2ucD0kulHcg==
-Message-ID: <c81c7d8b-a334-4c67-ba64-86cc48e249a4@kernel.org>
-Date: Tue, 15 Dec 2026 14:27:01 +0900
+	b=KRO5GDUFAdvf0SwfMO0rNvmwMF1mwcHOhmxQKCeche84R3rtV4q+UVt6IvIm2/U7l
+	 4Dkm7vpYl6lnKyFtkNc8grlo7XYW7a+VuaW9eLwMNb/YjWMLA6DyX3dQ5NhCaicb7s
+	 KXM8mk66E36MIcyHPqV4VmtGWLEMGjdijjOMMmSzC1hlopbz7CgdNUebtntoioP/d2
+	 F4bnnVpGtDRJrCMAaovfmoncGHVX4P7N2MK109fFJ8YSBkVYcgPO3aqmm9WYopsGKE
+	 VpP1s96K+BfM70DX4LaAcMISq8eZmPF5lOe23/9DXA1rA/CPJmWRYo/vO4Kv8HKJH7
+	 R69Yql/7K9pfQ==
+Message-ID: <f383261e-7656-4bb9-8c22-9f9c5dcec3d3@kernel.org>
+Date: Tue, 15 Dec 2026 14:29:05 +0900
 X-Mailing-List: linux-ide@vger.kernel.org
 List-Id: <linux-ide.vger.kernel.org>
 List-Post: <mailto:linux-ide@vger.kernel.org>
@@ -52,38 +52,28 @@ List-Owner: <mailto:linux-ide+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] ata: libata-transport: avoid 32-bit overflow in
- ata_show_ering()
-To: Jingyi Sun <1045704958@qq.com>, Niklas Cassel <cassel@kernel.org>
-Cc: linux-ide@vger.kernel.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-References: <tencent_A897533577555DD70A2D2126783CB4D91607@qq.com>
+Subject: Re: [PATCH] ata: annotate ports member of struct ata_host with
+ __counted_by()
+To: Dmitry Antipov <dmantipov@yandex.ru>, Niklas Cassel <cassel@kernel.org>,
+ Kees Cook <kees@kernel.org>
+Cc: linux-ide@vger.kernel.org, linux-hardening@vger.kernel.org
+References: <20261211144711.503834-1-dmantipov@yandex.ru>
 Content-Language: en-US
 From: Damien Le Moal <dlemoal@kernel.org>
 Organization: Western Digital Research
-In-Reply-To: <tencent_A897533577555DD70A2D2126783CB4D91607@qq.com>
+In-Reply-To: <20261211144711.503834-1-dmantipov@yandex.ru>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 12/14/26 22:13, Jingyi Sun wrote:
-> In ata_show_ering(), rem is a u32 remainder in [0, HZ - 1] and
-> NSEC_PER_SEC is 1000000000L. On 32-bit architectures where long is
-> 32 bits, rem * NSEC_PER_SEC overflows 32-bit arithmetic for every
-> rem >= 5 (95% of timestamps at HZ=100, 98% at HZ=250, and 99.5% at
-> HZ=1000) before dividing by HZ.
+On 12/11/26 23:47, Dmitry Antipov wrote:
+> Annotate flexible array member of 'struct ata_host' with '__counted_by()'
+> attribute to improve array bounds checking when CONFIG_UBSAN_BOUNDS is
+> enabled, and adjust ata_host_alloc() to use convenient kzalloc_flex().
 > 
-> For example, at HZ=100 with rem=50 (0.500000000 s), the wrapped value
-> prints 027553597 instead of 500000000.
-> 
-> Widen rem to u64, use div_u64(), and update the format specifier to
-> "[%5llu.%09llu]" so the sub-second nanosecond field is computed and
-> printed accurately on 32-bit architectures.
-> 
-> Fixes: f3f99d37e668 ("ata: fix "ering" sysfs time printing")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Jingyi Sun <1045704958@qq.com>
+> Signed-off-by: Dmitry Antipov <dmantipov@yandex.ru>
 
 Applied to for-7.5. Thanks!
+
 
 -- 
 Damien Le Moal
