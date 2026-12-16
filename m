@@ -1,65 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797377137;
-	b=vcV5T9L2rmMfXbmw61vzlE57PAMvH7FMfGjx+arFjyuZqhhCnvzwYzVLMzjDbHJ9ZuLm
-	 I7gN4tj74ayafXrpfRaIMlSXiZCcpyLSrPNBAt0gR+mmvaU0w4wl4M9SpynC9zKhOIDFm
-	 DUPDvpPe7bK9qsO5qAB20mPGTz+Lulae7fAXAcxX0we/9YQoIxX8RzMH1Ugg05YsFtTho
-	 lujjF3zp0+uVkyWs4mX92EvCWhwYUffllx1XNHH0b0p+iH8BVsOMsPVNTi/2fKq8Ill4B
-	 pmL67HllC3RW4oGe4yqaJv5nO9OeQOkKMSKXqtM/1UVyQ4ls8RBgFyBTIMCXUrAev8Q==
+	t=1797407611;
+	b=5nLOxADIxtT7FY+APVg09+OrwbS0kv9IEWA5o84giZUNPeR3/18XVcvYQXhtoMLuOAdp
+	 R+VDwK3gQFgDc4FI4jsaNJmeMUID018vKKUq5hornm3NgeOtGr5A/jHiJgL/bqnORxcpC
+	 FN4j9xBNnz0EGnSHYpSv0L6gpoT1ZJCv3ID8NBudiSj+/j12p704s/lf2NFgGYS42PzGC
+	 qJbBTUVbuJeTyZWtPoehd7nPn8gUH8WDeVWEqAiKZiTm6lR/nE339PdKiJdDahmtBUq8/
+	 4+Hy8MY1fw2wukd7P1fsIPYBgOIzGWAv/KlrLRH0KCdeQhblE+2M/NaQl3j4lNNX6jw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797377137;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Content-Language:To:
-	 Cc:From:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=Lm6pjvKw+vfa2w6UlofaRXxlcyGtcpdx18/Pp2HHbzo=;
-	b=GI9sXTwdztFUUETArWkUSM0+Ep8JBbvFvdrq2/wcNVYj/pJJ/XEt0CNpDMAXsVM4Nypu
-	 DGoM3VgHiZGBR3BT1Ru043mLMEtAelLF1U6BetbIjr+BP9wBPq0cthOB3m+N+a/2kNDfc
-	 DevIJhel01BBnHhYTjrTQo2DGFBNlyvy+5dKNp8FdG2QI5i+Ken8yQdrSQzSoEWrVabPO
-	 crQs95Qg9ZsdYK+6sW0JzsqlGcRgqA9Op+2s7hOZULSVtHmRGvCl4QwlCzilqV7WDGngg
-	 hP06BwWjKg1/I2ZpVsFjtaKKYsG+BXOu53Zi8FBc0oJd8F2palA0LG7Q7ijOFy92VHw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797407611;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Cc:Subject:To:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=1xuPV70wweryijx40/hzPY7QbK+rwJ6m4gLhFFZlWQY=;
+	b=PV5cDtdrLWyAnTM5wcMZb5dMXI3fiKGxMF0unxvUuwLH4TNhjlHS4u4qZ4M9w220i43J
+	 VXa2jJ0ZhlzhU/PaT/oWDdnVq28hafFL2rip9xHdte3lY6NBOoJY52OwnJY2mInsvAGxZ
+	 sVD5XN8R9mNAw7DHSeNa7VdXE7EdwmweYpb2TjYIGMny4NwXpdmS1UxNnwn5nc/tPrDip
+	 6pMC3gUzLPYPdtw8Lh8kqixM8fklSVaCjQ5Di0NZi/aikFFvR3SWi/ORLjv+F/8840Gxi
+	 Gi21pqxUaSgCJJXe0Oiu7QUX0P0WLbHxWJv0eTfbnZiBpGmAAl55dUELucm6TlRWU+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=acm.org;
-	spf=pass smtp.mailfrom=acm.org;
-	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b="JC4/vVgb";
-	arc=none smtp.remote-ip=199.89.1.14
-Received: from 011.lax.mailroute.net (011.lax.mailroute.net [199.89.1.14])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Jrs3xFIG;
+	arc=none smtp.remote-ip=192.198.163.18
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EC42606A31F;
-	Tue, 15 Dec 2026 23:25:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8EC42606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C294606A32C;
+	Wed, 16 Dec 2026 07:53:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C294606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=JC4/vVgb
-Received: from localhost (localhost [127.0.0.1])
-	by 011.lax.mailroute.net (Postfix) with ESMTP id 4jptSv6FZLz1XLX6n;
-	Tue, 15 Dec 2026 23:25:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
-	content-transfer-encoding:content-type:content-type:subject
-	:subject:from:from:content-language:user-agent:mime-version:date
-	:date:message-id:received:received; s=mr01; t=1797377129; x=
-	1799969130; bh=Lm6pjvKw+vfa2w6UlofaRXxlcyGtcpdx18/Pp2HHbzo=; b=J
-	C4/vVgbf2qsSL6fWKWKCWUYSU+U0GyUoCBF2yIxgEkTmUSJ4cuCBknrnVxLyJB0l
-	Ehjc4IA9VHS+ny6qmkJCvyiElWINvaIhZCEHuiiuwpn99KdDKCSWR5lG9ZwBlKHg
-	rf+5bZRpPCRrEy6T8qFxLaYMvTqb6nyyCGBHHVEDahOIz6xKUhzlV/Rg24/uSyZJ
-	7Sl4m28pELG0r0LFNjfOYF4ytgAKV9zH8d6AM8Ous/aaiWGaF90RSO2rxLHdbnbP
-	iwDI4JYObzHdnp/Crsssi5Sh1FsyDVRE749zKhV3DjWThO4w1uU+wChGzV38Iy6k
-	lpx3EsdMJWKEwPcyutFZA==
-X-Virus-Scanned: by MailRoute
-Received: from 011.lax.mailroute.net ([127.0.0.1])
- by localhost (011.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
- id C2Igkf9o3_2s; Tue, 15 Dec 2026 23:25:29 +0000 (UTC)
-Received: from [IPV6:2a00:79e0:2ed2:d:572e:9480:39b:1543] (unknown [104.135.182.43])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: bvanassche@acm.org)
-	by 011.lax.mailroute.net (Postfix) with ESMTPSA id 4jptSn07yVz1XMYJp;
-	Tue, 15 Dec 2026 23:25:28 +0000 (UTC)
-Message-ID: <3666576e-e12f-4811-8ebe-8c501691d463@acm.org>
-Date: Tue, 15 Dec 2026 15:25:28 -0800
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Jrs3xFIG
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797407610; x=1828943610;
+  h=message-id:date:mime-version:cc:subject:to:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=1xuPV70wweryijx40/hzPY7QbK+rwJ6m4gLhFFZlWQY=;
+  b=Jrs3xFIGmgL+Yr9H43IpWJ8fWbVZJ5aZbSOAUqetz96znFAv9XLfWKFO
+   qezK5rllp8/StNEKOprvEqLDUwT8yqkSwxhUw9lfBFYWykfLJ1PVQS3h1
+   cPHHpBJ+3EcI0aGxKuqGOBSIjPRBjW+sa5Le6OYZ99gYZLd/E3i4Ucs7m
+   PSVMZE+lPso31p3iqUgf4L315UMLnn0RKx/BXo5vf37oNReftrAWlAR45
+   EkIw8/+FZoMX8sxZRs5eFM98zq+zHGCEPRdUcylVaJbB1l1wfSHWBXlZP
+   4Pfjz2pJ1sIlE/UPekqO8uKNCirjm0OSdtW8N0/fn3r8cvkO80VODUzWH
+   g==;
+X-CSE-ConnectionGUID: LzjHsPcBRKW16SkN9LDsBA==
+X-CSE-MsgGUID: uVc2MLWVS7254crECeZu+w==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6488738"
+X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
+   d="scan'208";a="6488738"
+Received: from fmviesa013.fm.intel.com ([10.60.135.153])
+  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 23:53:28 -0800
+X-CSE-ConnectionGUID: GRl1fRncS5+GtZZWFw4UAw==
+X-CSE-MsgGUID: +9TUoE4rSi2KV5BfcPttPA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
+   d="scan'208";a="19258320"
+Received: from unknown (HELO [10.238.1.144]) ([10.238.1.144])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 23:53:23 -0800
+Message-ID: <3fbda995-3f70-4a8a-b699-76b9d7ba6a73@linux.intel.com>
+Date: Wed, 16 Dec 2026 15:53:20 +0800
 X-Mailing-List: linux-ide@vger.kernel.org
 List-Id: <linux-ide.vger.kernel.org>
 List-Post: <mailto:linux-ide@vger.kernel.org>
@@ -70,121 +73,142 @@ List-Owner: <mailto:linux-ide+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
+Cc: baolu.lu@linux.intel.com, =?UTF-8?Q?=C5=81ukasz_Sobala?=
+ <lsobala1@gmail.com>, Baolu Lu <baolu.lu@linux.dev>,
+ linux-block@vger.kernel.org, linux-ide@vger.kernel.org,
+ iommu@lists.linux.dev, linux-kernel@vger.kernel.org,
+ sashiko-reviews@lists.linux.dev, Johnathan Chan
+ <johnathanc@novasilicon.dev>, =?UTF-8?B?xaBpbW9uIFBvc3DDrWNoYWw=?=
+ <70sp@protonmail.com>, Thorsten Leemhuis <regressions@leemhuis.info>,
+ Bart Van Assche <bvanassche@acm.org>, Jason Gunthorpe <jgg@ziepe.ca>,
+ Joerg Roedel <joro@8bytes.org>, Damien Le Moal <dlemoal@kernel.org>,
+ Jens Axboe <axboe@kernel.dk>, David Woodhouse <dwmw2@infradead.org>,
+ Will Deacon <will@kernel.org>, Niklas Cassel <cassel@kernel.org>,
+ Aigeus <info@aigeus.net>, regressions@lists.linux.dev
+Subject: Re: [PATCH v5] iommu/vt-d: Disable superpages on Haswell when
+ integrated
+To: Tobias Laas <tobias.laas@posteo.de>,
+ Laurence Oberman <loberman@redhat.com>
+References: <52E424E0-407D-40B8-BEB7-B1EBBF504C55@posteo.de>
+ <20261211230317.809355-1-lsobala1@gmail.com>
+ <CAMmVqTFKC57F0bqvw8G6WmPAyU6m0j_MV3qgFV86XnWMB6MFtg@mail.gmail.com>
+ <691caaea93878178f90805465a34c10e5f0d9538.camel@redhat.com>
+ <1D6C3FC3-9A6D-4D4B-A8D9-1FC7F3D0B8A6@posteo.de>
 Content-Language: en-US
-To: "lsf-pc@lists.linux-foundation.org" <lsf-pc@lists.linux-foundation.org>
-Cc: linux-fsdevel@vger.kernel.org, linux-mm@kvack.org,
- linux-block@vger.kernel.org, linux-scsi@vger.kernel.org,
- linux-ide@vger.kernel.org, linux-nvme@lists.infradead.org,
- llvm@lists.linux.dev, Marco Elver <elver@google.com>,
- Peter Zijlstra <peterz@infradead.org>
-From: Bart Van Assche <bvanassche@acm.org>
-Subject: [LSF/MM/BPF TOPIC] Advancing compile-time thread-safety analysis
+From: Baolu Lu <baolu.lu@linux.intel.com>
+In-Reply-To: <1D6C3FC3-9A6D-4D4B-A8D9-1FC7F3D0B8A6@posteo.de>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-During the Linux 7.0 merge window compiler-based context and locking
-analysis was merged into Linus' master branch [1, 2]. That series
-replaced the Sparse context tracking with Clang's more advanced 
-capability analysis. In addition to the existing __acquires(),
-__releases() and __must_hold() annotations, __cond_acquires() has been
-improved significantly and __guarded_by() has been introduced to support
-capability analysis. Since my 2026 LSF/MM/BPF topic on this subject [3],
-adoption has grown from 7 Makefiles to more than 70, including block/,
-drivers/scsi/, drivers/ata/, drivers/nvme/host/, drivers/ufs/, and fs/ext2/.
+On 12/15/2026 4:46 PM, Tobias Laas wrote:
+> Intel Haswell client processors have two DMAR units, one for the
+> integrated graphics (dmar0) and one for all other devices (dmar1). While
+> the latter supports superpages, they must be disabled when the integrated
+> graphics is enabled to avoid DMAR faults. According to section 3.1 of
+> volume 1 of the Intel Haswell client datasheets (328897-010, 328901-006
+> and 329001-007), the BIOS is required to disable superpages in this case,
+> but unfortunately some implementations fail to do so.
+> 
+> This can result in DMAR faults such as:
+> DMAR: DRHD: handling fault status reg 3
+> DMAR: [DMA: Write NO_PASID] Request device [0000:00:1f.2] fault addr
+> 0xff400000 [fault reason 0x0c] non-zero reserved fields in PTE
+> 
+> Before v6.13-rc1, the superpage level used was the smallest common
+> denominator across all DMAR units. Since the Haswell graphics DMAR unit
+> reports SLLPS = 0, superpages were not used when the integrated graphics
+> was enabled. In this case, the BIOS exposes two DMAR units; it only
+> exposes one DMAR unit when integrated graphics is disabled.
+> 
+> Commit c376a3456d8b ("iommu/vt-d: Remove domain_update_iommu_cap()")
+> changed this by determining the supported superpage level independently
+> for each DMAR unit. So the non-graphics DMAR unit can now use superpage
+> mappings even though the graphics DMAR unit does not support them,
+> resulting in the faults described above.
+> 
+> Various non-graphics devices can trigger these when intel_iommu=on,
+> including an NVIDIA GeForce GTX 970 passed through to a QEMU/KVM guest,
+> an AMD Radeon RX 5500 XT, and the Intel AHCI controller (device 1f.2).
+> 
+> The issue is more easily triggered with commit 9b8b84879d4a ("block:
+> Increase BLK_DEF_MAX_SECTORS_CAP") 6.17-rc1, which increased the default
+> max_sectors limit from 2560 to 8192. Since a superpage mapping can be used
+> for I/O requests when max_sectors >= 4089, this change uncovers the problem
+> on my system: the kernel fails to mount the rootfs (XFS) on a SATA SSD
+> connected to the Intel AHCI controller due to DMAR faults.
+> 
+> The issue can also be reproduced with the following commands:
+> echo 4096 > /sys/block/sda/queue/max_sectors_kb # Only needed before
+>                                                  # v6.17-rc1
+> echo 64 > /proc/sys/vm/nr_hugepages
+> fio --name=sp --filename=/dev/sda --direct=1 --readonly \
+>      --rw=read --bs=2M --iomem=mmaphuge --iodepth=8 --ioengine=libaio \
+>      --runtime=30 --time_based
+> 
+> Since booting with intel_iommu=on,sp_off avoids the problem, disable
+> superpages early during boot with a PCI class fixup when a Haswell
+> integrated graphics device is present (using INTEL_HSW_IDS from
+> include/drm/intel/pciids.h ).
+> 
+> The issue appears to be limited to Haswell client processors: earlier
+> Intel Core generations do not support superpages in their IOMMUs, while
+> both DMAR units support superpages starting with Broadwell.
+> 
+> Tested on an ASRock H97M Pro4 mainboard (BIOS P2.30) with an Intel Core
+> i5-4590 CPU and a Samsung SSD 860 PRO 1TB (FW: RVM02B6Q).
+> 
+> Fixes: c376a3456d8b ("iommu/vt-d: Remove domain_update_iommu_cap()")
+> Reported-by: Johnathan Chan<johnathanc@novasilicon.dev>
+> Closes:https://lore.kernel.org/20260929151832.80069-1-johnathanc@novasilicon.dev
+> Reported-by: Šimon Pospíchal<70sp@protonmail.com>
+> Closes:https://lore.kernel.org/56ce85d5-e0b9-407c-9a86-708111a8a509@linux.intel.com
+> Reported-by: Aigeus<info@aigeus.net>
+> Closes:https://lore.kernel.org/4jYFZS1pGVz2ScQ9@mailsubfra1001.protonmail.ch
+> Reported-by: Tobias Laas<tobias.laas@posteo.de>
+> Closes:https://lore.kernel.org/5ad27a97aafbc08a8702d5b90d09cd59@posteo.de
+> Reported-by: Łukasz Sobala<lsobala1@gmail.com>
+> Closes:https://lore.kernel.org/CAMmVqTEg=iT5- 
+> MqKZpr3iKepk3RZH2qAUQJjB6ihbuFLbxAJBQ@mail.gmail.com
+> Suggested-by: Bart Van Assche<bvanassche@acm.org>
+> Suggested-by: Laurence Oberman<loberman@redhat.com>
+> Suggested-by: Łukasz Sobala<lsobala1@gmail.com>
+> Suggested-by: Baolu Lu<baolu.lu@linux.intel.com>
+> Link:https://askubuntu.com/q/1565093
+> Link:https://bugzilla.kernel.org/show_bug.cgi?id=220693
+> Link:https://bugzilla.kernel.org/show_bug.cgi?id=221545
+> Link:https://bugs.debian.org/1112627
+> Link:https://github.com/omacom/omarchy/issues/12550
+> Link:https://github.com/omacom/omarchy/issues/14160
+> Link:https://lore.kernel.org/03b47c34-ba4b-e91a-21a9-086dffdf8dce@yawk.at
+> Signed-off-by: Tobias Laas<tobias.laas@posteo.de>
+> Co-developed-by: Johnathan Chan<johnathanc@novasilicon.dev>
+> Signed-off-by: Johnathan Chan<johnathanc@novasilicon.dev>
+> Co-developed-by: Šimon Pospíchal<70sp@protonmail.com>
+> Signed-off-by: Šimon Pospíchal<70sp@protonmail.com>
+> Reviewed-by: Laurence Oberman<loberman@redhat.com>
+> Tested-by: Łukasz Sobala<lsobala1@gmail.com>
+> Tested-by: Johnathan Chan<johnathanc@novasilicon.dev>
+> Cc:stable@vger.kernel.org
+> ---
+> Chnages in v5:
+> - Move the early return from the for loop to a separate if statement for
+>    better readability (suggested by Baolu Lu)
+> - Skip the quirk if no iommu was detected to avoid a misleading log entry
+>    (suggested by Łukasz Sobala)
+> - Add Łukasz Sobala's report
+> Changes in v4:
+> - Resending because my email client broke the lines incorrectly
+> Changes in v3:
+> - Minor update of the loop to only call risky_device when there is a match
+>    to avoid warnings for devices where the quirk does not apply
+>    (identified by Sashiko AI review)
+> Changes in v2:
+> - Fixed a logical error in the description identified by Sashiko AI review
+> - Merged the 60 DECLARE_PCI_FIXUP_HEADER into a single
+>    DECLARE_PCI_FIXUP_CLASS_HEADER re-using INTEL_HSW_IDS from
+>    include/drm/intel/pciids.h as suggested by Sashiko AI review
+> ---
+>   drivers/iommu/intel/iommu.c | 32 ++++++++++++++++++++++++++++++++
+>   1 file changed, 32 insertions(+)
 
-While Clang's capability analysis has already proven useful for
-finding locking bugs at compile time, experience with enabling it
-across more subsystems has revealed that several features considered
-essential by the Linux kernel community are still missing from Clang's
-thread-safety analysis. These features are:
-    * Annotating functions that return an ERR_PTR() value. ERR_PTR() error
-      values fall in the range [(unsigned long)-MAX_ERRNO, (unsigned 
-long)-1].
-      This is not yet supported by Clang. Today Clang only supports two 
-sets of
-      return values for conditional locking functions: zero and not zero.
-    * Supporting idiomatic return value checks such as
-      `if (mutex_lock_interruptible(&lock) < 0)` without having to
-      rewrite existing callers to test `!= 0`.
-    * Verifying that the implementation of a function annotated with
-      __cond_acquires() or __cond_acquires_shared() is consistent with
-      its annotation. Even with the latest development version of Clang,
-      annotating a function with __cond_acquires*() suppresses analysis of
-      the function body, just like when adding the __context_unsafe()
-      annotation.
-    * Expressing that a function requires that at least one of a set of
-      synchronization objects is held. Since Clang 23, __guarded_by() 
-accepts
-      multiple arguments for variables.
-      Reads require holding at least one listed lock (shared or exclusive),
-      while writes require holding all listed locks exclusively. By 
-contrast,
-      __must_hold(...) and __must_hold_shared(...) already accept multiple
-      arguments on functions with AND semantics; what is missing for 
-functions
-      is OR (disjunctive) semantics.
-
-To support the first three use cases, I am proposing to (a) modify Clang
-and (b) add support for two new thread-safety attributes and the 
-return_range
-attribute in Clang. A Clang prototype that verifies the consistency of
-conditional locking code with conditional locking annotations is 
-available in
-[4]. Additionally, I'm proposing to add the following Clang attributes:
-
-* try_acquire_capability_range(first, last, cap, ...) and
-     try_acquire_shared_capability_range(first, last, cap, ...)
-   Declare that the listed capability or capabilities are acquired
-   exclusively or shared if and only if the function's return value lies
-   in the closed range [first, last]. For example functions that return
-   an ERR_PTR() value can use [0, (unsigned long)-MAX_ERRNO - 1] so callers
-   checking IS_ERR() are analyzed accurately. Functions
-   returning non-negative values on success and -errno on failure can use
-   [0, INT_MAX].
-* return_range(first, last)
-   Declare that a function's integer or pointer return value is always 
-in the
-   closed range [first, last]. For example, combining 
-return_range(INT_MIN, 0)
-   with try_acquire_capability_range(0, 0, lock) on
-   mutex_lock_interruptible() tells the analyzer that positive return
-   values are impossible, so both `if (ret < 0)` and `if (ret != 0)`
-   work without modifying callers. A range cannot express that
-   mutex_lock_interruptible() only returns 0 or -EINTR, so callers that
-   test `ret == -EINTR` still have to be converted.
-
-During the session I would like to discuss:
-
-* The design and semantics of try_acquire_capability_range,
-   try_acquire_shared_capability_range, return_range, and a syntax for
-   expressing that a function requires holding at least one of a set
-   of synchronization objects.
-* Next steps toward broader adoption across storage, filesystems,
-   memory management, and eventually tree-wide checking.
-* Whether or not to introduce support for OR (disjunctive) semantics for
-   annotating functions.
-
-Linux kernel code annotated with try_acquire_capability_range*
-annotations is available in [5] (return_range() annotations have not yet
-been added).
-
-Thanks,
-
-Bart.
-
-References:
-[1] Marco Elver, [PATCH v5 00/36] Compiler-Based Context- and
-     Locking-Analysis, LKML, 2025-12-19
-  
-(https://lore.kernel.org/lkml/20251219154418.3592607-1-elver@google.com/).
-[2] Jonathan Corbet, Capability analysis for the kernel, LWN.net, 2025-03-10
-     (https://lwn.net/Articles/1012990/).
-[3] Bart Van Assche, [LSF/MM/BPF TOPIC] Compile-time thread-safety analysis
-     for C code, 2026-02-27
-  
-(https://lore.kernel.org/linux-block/d132a95f-8a24-4cea-b09f-68db804c137b@acm.org/).
-[4] [clang][ThreadSafety] Add try_acquire_capability_range, trylock body
-     verification, and return_range
-     (https://github.com/llvm/llvm-project/pull/250738)
-[5] Bart Van Assche, Linux kernel annotated with thread-safety attributes,
-     November 2026 (https://github.com/bvanassche/linux/tree/thread-safety).
+Queued for iommu/next. Thanks!
