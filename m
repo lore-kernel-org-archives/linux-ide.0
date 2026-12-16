@@ -1,68 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797407611;
-	b=5nLOxADIxtT7FY+APVg09+OrwbS0kv9IEWA5o84giZUNPeR3/18XVcvYQXhtoMLuOAdp
-	 R+VDwK3gQFgDc4FI4jsaNJmeMUID018vKKUq5hornm3NgeOtGr5A/jHiJgL/bqnORxcpC
-	 FN4j9xBNnz0EGnSHYpSv0L6gpoT1ZJCv3ID8NBudiSj+/j12p704s/lf2NFgGYS42PzGC
-	 qJbBTUVbuJeTyZWtPoehd7nPn8gUH8WDeVWEqAiKZiTm6lR/nE339PdKiJdDahmtBUq8/
-	 4+Hy8MY1fw2wukd7P1fsIPYBgOIzGWAv/KlrLRH0KCdeQhblE+2M/NaQl3j4lNNX6jw==
+	t=1797436730;
+	b=ZymRopNFTyLXO8vA409rhCk1DrBMDs3NgVD7GBwGhNLjYe4Dtvn7TT3CShyjcu4/WhW+
+	 deO+DprHf3sdSLhTK0zcbfYJ+oimvdaSiPchI5V0FbZtLA95rH/4B401duM7jWFG6x5WQ
+	 2GPaZ0zqunUmOcHw4bZl3ItSMr9IdKe69WkNkZCdQqV8OhKP8qlyjI5CfSGBClbS8nVVn
+	 i/ooWFcsiHNIaislfoKiLsWGfDhVl7TqgBufIfOnCLPQNL0Tdi2NWevgrselkGI5crKIj
+	 +MoxRVaI6Aoqln10az47GUD6qPZ4Izg+38DgnWhtX3fUh6w1XOGvUbKbHa4hPeWNU2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797407611;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Cc:Subject:To:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=1xuPV70wweryijx40/hzPY7QbK+rwJ6m4gLhFFZlWQY=;
-	b=PV5cDtdrLWyAnTM5wcMZb5dMXI3fiKGxMF0unxvUuwLH4TNhjlHS4u4qZ4M9w220i43J
-	 VXa2jJ0ZhlzhU/PaT/oWDdnVq28hafFL2rip9xHdte3lY6NBOoJY52OwnJY2mInsvAGxZ
-	 sVD5XN8R9mNAw7DHSeNa7VdXE7EdwmweYpb2TjYIGMny4NwXpdmS1UxNnwn5nc/tPrDip
-	 6pMC3gUzLPYPdtw8Lh8kqixM8fklSVaCjQ5Di0NZi/aikFFvR3SWi/ORLjv+F/8840Gxi
-	 Gi21pqxUaSgCJJXe0Oiu7QUX0P0WLbHxWJv0eTfbnZiBpGmAAl55dUELucm6TlRWU+g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436730;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=+3awnHVgDQJdbK/aKmOGJ9gf6UbnMewgoA8V6g5F2jM=;
+	b=BXad8ak6budufLCtO8PhCvkWVObBKZTHBGcU6kpZZx9P8UY84I5YjGBrAuwteP0n7kzd
+	 49Z134OXf18Zq4ewtfhSPL1/NQuy5wSUva62G7eppEUsKYiI6k4NfydDEjTWKz3xpTN3m
+	 2+9R/ifTgXTzUINxMisQ4NsLwRL/PnGPGRxTE73RGKRxYpMwYD18+xBk5VSfNyB0IAlec
+	 Gb/WGnci5osaEGJERlYNcRnHaQUmv+wPhdoypThKBsJ7fWVNu3FsCGiDXAT5ss2oMVDam
+	 gGN0SdCZz+Iai7YitySKj8+5Y1Gz5zGxrqXdJGXMUST8srY6nYypsjMVynhvD4hn4tA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Jrs3xFIG;
-	arc=none smtp.remote-ip=192.198.163.18
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M2lxWzex;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C294606A32C;
-	Wed, 16 Dec 2026 07:53:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C294606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EDCF606A320;
+	Wed, 16 Dec 2026 15:58:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Jrs3xFIG
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797407610; x=1828943610;
-  h=message-id:date:mime-version:cc:subject:to:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=1xuPV70wweryijx40/hzPY7QbK+rwJ6m4gLhFFZlWQY=;
-  b=Jrs3xFIGmgL+Yr9H43IpWJ8fWbVZJ5aZbSOAUqetz96znFAv9XLfWKFO
-   qezK5rllp8/StNEKOprvEqLDUwT8yqkSwxhUw9lfBFYWykfLJ1PVQS3h1
-   cPHHpBJ+3EcI0aGxKuqGOBSIjPRBjW+sa5Le6OYZ99gYZLd/E3i4Ucs7m
-   PSVMZE+lPso31p3iqUgf4L315UMLnn0RKx/BXo5vf37oNReftrAWlAR45
-   EkIw8/+FZoMX8sxZRs5eFM98zq+zHGCEPRdUcylVaJbB1l1wfSHWBXlZP
-   4Pfjz2pJ1sIlE/UPekqO8uKNCirjm0OSdtW8N0/fn3r8cvkO80VODUzWH
-   g==;
-X-CSE-ConnectionGUID: LzjHsPcBRKW16SkN9LDsBA==
-X-CSE-MsgGUID: uVc2MLWVS7254crECeZu+w==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6488738"
-X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
-   d="scan'208";a="6488738"
-Received: from fmviesa013.fm.intel.com ([10.60.135.153])
-  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 23:53:28 -0800
-X-CSE-ConnectionGUID: GRl1fRncS5+GtZZWFw4UAw==
-X-CSE-MsgGUID: +9TUoE4rSi2KV5BfcPttPA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
-   d="scan'208";a="19258320"
-Received: from unknown (HELO [10.238.1.144]) ([10.238.1.144])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 23:53:23 -0800
-Message-ID: <3fbda995-3f70-4a8a-b699-76b9d7ba6a73@linux.intel.com>
-Date: Wed, 16 Dec 2026 15:53:20 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M2lxWzex
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 22DFB1F00936;
+	Wed, 16 Dec 2026 15:58:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797436730;
+	bh=+3awnHVgDQJdbK/aKmOGJ9gf6UbnMewgoA8V6g5F2jM=;
+	h=From:To:Cc:Subject:Date;
+	b=M2lxWzexCd6R5WV6PVsSmPekYKrIuqgync+qxbIqR9mrmFGB78R41sgNOBRU2TQaO
+	 r5KS7T0VXSGOZbItwR7rZ/8u/7pzgHRSLnQHEpj9y6daTlFo2CqrQEElzH1FaMMj9g
+	 dkDZwmJSVOvc9JwR5nOgkxjCTrZhflR4GCmJMi40VeS1AJbwIfD1lq1GfRKJv615Wg
+	 rm7qpEPG5p1LfH87b9BaDlhl0lNzfMxCdj/yLg9ju6Q7fZlWVOcsXeSjBKNHi8jAur
+	 y9b/m6jXvPapixnb9M4OUfLencrB2hQJ0X17XnvzrqTIakGiBCl52TYj5IdHkDfCK3
+	 R8Qh5/VhRJFqg==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org,
+	Patrice Chotard <patrice.chotard@foss.st.com>,
+	Damien Le Moal <dlemoal@kernel.org>,
+	Niklas Cassel <cassel@kernel.org>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	Francesco Virlinzi <francesco.virlinzi@st.com>,
+	Alexandre Torgue <alexandre.torgue@st.com>,
+	Tejun Heo <tj@kernel.org>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-ide@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v2] ata: ahci_st: Resume host if asserting power-down fails during suspend
+Date: Wed, 16 Dec 2026 15:58:35 +0000
+Message-ID: <20261216155845.2474435-1-lee@kernel.org>
+X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
 X-Mailing-List: linux-ide@vger.kernel.org
 List-Id: <linux-ide.vger.kernel.org>
 List-Post: <mailto:linux-ide@vger.kernel.org>
@@ -72,143 +65,73 @@ List-Unsubscribe: <mailto:linux-ide+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ide+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Cc: baolu.lu@linux.intel.com, =?UTF-8?Q?=C5=81ukasz_Sobala?=
- <lsobala1@gmail.com>, Baolu Lu <baolu.lu@linux.dev>,
- linux-block@vger.kernel.org, linux-ide@vger.kernel.org,
- iommu@lists.linux.dev, linux-kernel@vger.kernel.org,
- sashiko-reviews@lists.linux.dev, Johnathan Chan
- <johnathanc@novasilicon.dev>, =?UTF-8?B?xaBpbW9uIFBvc3DDrWNoYWw=?=
- <70sp@protonmail.com>, Thorsten Leemhuis <regressions@leemhuis.info>,
- Bart Van Assche <bvanassche@acm.org>, Jason Gunthorpe <jgg@ziepe.ca>,
- Joerg Roedel <joro@8bytes.org>, Damien Le Moal <dlemoal@kernel.org>,
- Jens Axboe <axboe@kernel.dk>, David Woodhouse <dwmw2@infradead.org>,
- Will Deacon <will@kernel.org>, Niklas Cassel <cassel@kernel.org>,
- Aigeus <info@aigeus.net>, regressions@lists.linux.dev
-Subject: Re: [PATCH v5] iommu/vt-d: Disable superpages on Haswell when
- integrated
-To: Tobias Laas <tobias.laas@posteo.de>,
- Laurence Oberman <loberman@redhat.com>
-References: <52E424E0-407D-40B8-BEB7-B1EBBF504C55@posteo.de>
- <20261211230317.809355-1-lsobala1@gmail.com>
- <CAMmVqTFKC57F0bqvw8G6WmPAyU6m0j_MV3qgFV86XnWMB6MFtg@mail.gmail.com>
- <691caaea93878178f90805465a34c10e5f0d9538.camel@redhat.com>
- <1D6C3FC3-9A6D-4D4B-A8D9-1FC7F3D0B8A6@posteo.de>
-Content-Language: en-US
-From: Baolu Lu <baolu.lu@linux.intel.com>
-In-Reply-To: <1D6C3FC3-9A6D-4D4B-A8D9-1FC7F3D0B8A6@posteo.de>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
-On 12/15/2026 4:46 PM, Tobias Laas wrote:
-> Intel Haswell client processors have two DMAR units, one for the
-> integrated graphics (dmar0) and one for all other devices (dmar1). While
-> the latter supports superpages, they must be disabled when the integrated
-> graphics is enabled to avoid DMAR faults. According to section 3.1 of
-> volume 1 of the Intel Haswell client datasheets (328897-010, 328901-006
-> and 329001-007), the BIOS is required to disable superpages in this case,
-> but unfortunately some implementations fail to do so.
-> 
-> This can result in DMAR faults such as:
-> DMAR: DRHD: handling fault status reg 3
-> DMAR: [DMA: Write NO_PASID] Request device [0000:00:1f.2] fault addr
-> 0xff400000 [fault reason 0x0c] non-zero reserved fields in PTE
-> 
-> Before v6.13-rc1, the superpage level used was the smallest common
-> denominator across all DMAR units. Since the Haswell graphics DMAR unit
-> reports SLLPS = 0, superpages were not used when the integrated graphics
-> was enabled. In this case, the BIOS exposes two DMAR units; it only
-> exposes one DMAR unit when integrated graphics is disabled.
-> 
-> Commit c376a3456d8b ("iommu/vt-d: Remove domain_update_iommu_cap()")
-> changed this by determining the supported superpage level independently
-> for each DMAR unit. So the non-graphics DMAR unit can now use superpage
-> mappings even though the graphics DMAR unit does not support them,
-> resulting in the faults described above.
-> 
-> Various non-graphics devices can trigger these when intel_iommu=on,
-> including an NVIDIA GeForce GTX 970 passed through to a QEMU/KVM guest,
-> an AMD Radeon RX 5500 XT, and the Intel AHCI controller (device 1f.2).
-> 
-> The issue is more easily triggered with commit 9b8b84879d4a ("block:
-> Increase BLK_DEF_MAX_SECTORS_CAP") 6.17-rc1, which increased the default
-> max_sectors limit from 2560 to 8192. Since a superpage mapping can be used
-> for I/O requests when max_sectors >= 4089, this change uncovers the problem
-> on my system: the kernel fails to mount the rootfs (XFS) on a SATA SSD
-> connected to the Intel AHCI controller due to DMAR faults.
-> 
-> The issue can also be reproduced with the following commands:
-> echo 4096 > /sys/block/sda/queue/max_sectors_kb # Only needed before
->                                                  # v6.17-rc1
-> echo 64 > /proc/sys/vm/nr_hugepages
-> fio --name=sp --filename=/dev/sda --direct=1 --readonly \
->      --rw=read --bs=2M --iomem=mmaphuge --iodepth=8 --ioengine=libaio \
->      --runtime=30 --time_based
-> 
-> Since booting with intel_iommu=on,sp_off avoids the problem, disable
-> superpages early during boot with a PCI class fixup when a Haswell
-> integrated graphics device is present (using INTEL_HSW_IDS from
-> include/drm/intel/pciids.h ).
-> 
-> The issue appears to be limited to Haswell client processors: earlier
-> Intel Core generations do not support superpages in their IOMMUs, while
-> both DMAR units support superpages starting with Broadwell.
-> 
-> Tested on an ASRock H97M Pro4 mainboard (BIOS P2.30) with an Intel Core
-> i5-4590 CPU and a Samsung SSD 860 PRO 1TB (FW: RVM02B6Q).
-> 
-> Fixes: c376a3456d8b ("iommu/vt-d: Remove domain_update_iommu_cap()")
-> Reported-by: Johnathan Chan<johnathanc@novasilicon.dev>
-> Closes:https://lore.kernel.org/20260929151832.80069-1-johnathanc@novasilicon.dev
-> Reported-by: Šimon Pospíchal<70sp@protonmail.com>
-> Closes:https://lore.kernel.org/56ce85d5-e0b9-407c-9a86-708111a8a509@linux.intel.com
-> Reported-by: Aigeus<info@aigeus.net>
-> Closes:https://lore.kernel.org/4jYFZS1pGVz2ScQ9@mailsubfra1001.protonmail.ch
-> Reported-by: Tobias Laas<tobias.laas@posteo.de>
-> Closes:https://lore.kernel.org/5ad27a97aafbc08a8702d5b90d09cd59@posteo.de
-> Reported-by: Łukasz Sobala<lsobala1@gmail.com>
-> Closes:https://lore.kernel.org/CAMmVqTEg=iT5- 
-> MqKZpr3iKepk3RZH2qAUQJjB6ihbuFLbxAJBQ@mail.gmail.com
-> Suggested-by: Bart Van Assche<bvanassche@acm.org>
-> Suggested-by: Laurence Oberman<loberman@redhat.com>
-> Suggested-by: Łukasz Sobala<lsobala1@gmail.com>
-> Suggested-by: Baolu Lu<baolu.lu@linux.intel.com>
-> Link:https://askubuntu.com/q/1565093
-> Link:https://bugzilla.kernel.org/show_bug.cgi?id=220693
-> Link:https://bugzilla.kernel.org/show_bug.cgi?id=221545
-> Link:https://bugs.debian.org/1112627
-> Link:https://github.com/omacom/omarchy/issues/12550
-> Link:https://github.com/omacom/omarchy/issues/14160
-> Link:https://lore.kernel.org/03b47c34-ba4b-e91a-21a9-086dffdf8dce@yawk.at
-> Signed-off-by: Tobias Laas<tobias.laas@posteo.de>
-> Co-developed-by: Johnathan Chan<johnathanc@novasilicon.dev>
-> Signed-off-by: Johnathan Chan<johnathanc@novasilicon.dev>
-> Co-developed-by: Šimon Pospíchal<70sp@protonmail.com>
-> Signed-off-by: Šimon Pospíchal<70sp@protonmail.com>
-> Reviewed-by: Laurence Oberman<loberman@redhat.com>
-> Tested-by: Łukasz Sobala<lsobala1@gmail.com>
-> Tested-by: Johnathan Chan<johnathanc@novasilicon.dev>
-> Cc:stable@vger.kernel.org
-> ---
-> Chnages in v5:
-> - Move the early return from the for loop to a separate if statement for
->    better readability (suggested by Baolu Lu)
-> - Skip the quirk if no iommu was detected to avoid a misleading log entry
->    (suggested by Łukasz Sobala)
-> - Add Łukasz Sobala's report
-> Changes in v4:
-> - Resending because my email client broke the lines incorrectly
-> Changes in v3:
-> - Minor update of the loop to only call risky_device when there is a match
->    to avoid warnings for devices where the quirk does not apply
->    (identified by Sashiko AI review)
-> Changes in v2:
-> - Fixed a logical error in the description identified by Sashiko AI review
-> - Merged the 60 DECLARE_PCI_FIXUP_HEADER into a single
->    DECLARE_PCI_FIXUP_CLASS_HEADER re-using INTEL_HSW_IDS from
->    include/drm/intel/pciids.h as suggested by Sashiko AI review
-> ---
->   drivers/iommu/intel/iommu.c | 32 ++++++++++++++++++++++++++++++++
->   1 file changed, 32 insertions(+)
+In st_ahci_suspend(), if st_ahci_assert_pwrdwn() fails after
+ahci_platform_suspend_host() succeeds, the error is returned without
+deasserting the power-down reset control or resuming the host.  Because
+syscfg_reset_program_hw() writes the power-down bit before polling the
+acknowledge bit and does not clear it on timeout, resuming the host
+without deasserting drv_data->pwr would leave the controller powered
+down and unusable.
 
-Queued for iommu/next. Thanks!
+Deassert drv_data->pwr before returning when st_ahci_assert_pwrdwn()
+fails.  If deassertion succeeds, reconfigure the OOB register (as
+st_ahci_resume() does) and call ahci_platform_resume_host(); if
+deassertion fails, log the error and return without accessing MMIO on
+a powered-down controller.
+
+Fixes: 761a8c2765df ("ahci: st: Invoke AHCI Platform Suspend/Resume")
+Closes: https://sashiko.dev/#/bug/linux-56256f75-315b-4a3b-a3e8-41382524c28d
+Cc: stable@vger.kernel.org
+Signed-off-by: Lee Jones <lee@kernel.org>
+---
+
+v1 => v2:
+ - Resent standalone after patches 1-4, 6, 7, and 9 of the original
+   nine-patch ATA series were applied to for-7.5 (patch 5 for libata-sff
+   dropped as calling flush_dcache_{page,folio}() under ap->lock with
+   IRQs disabled is unsafe on ARM VIVT and SMP SH/MIPS)
+ - Deassert drv_data->pwr when st_ahci_assert_pwrdwn() fails, check its
+   return value before touching MMIO, and call st_ahci_configure_oob()
+   prior to ahci_platform_resume_host()
+ - Drop Patrice Chotard's v1 Reviewed-by following the code change
+
+ drivers/ata/ahci_st.c | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/ata/ahci_st.c b/drivers/ata/ahci_st.c
+index 7192769311f4..e564c15c1efd 100644
+--- a/drivers/ata/ahci_st.c
++++ b/drivers/ata/ahci_st.c
+@@ -191,15 +191,25 @@ static int st_ahci_suspend(struct device *dev)
+ {
+ 	struct ata_host *host = dev_get_drvdata(dev);
+ 	struct ahci_host_priv *hpriv = host->private_data;
+-	int err;
++	struct st_ahci_drv_data *drv_data = hpriv->plat_data;
++	int err, ret;
+ 
+ 	err = ahci_platform_suspend_host(dev);
+ 	if (err)
+ 		return err;
+ 
+ 	err = st_ahci_assert_pwrdwn(hpriv, dev);
+-	if (err)
++	if (err) {
++		ret = reset_control_deassert(drv_data->pwr);
++		if (ret) {
++			dev_err(dev, "unable to bring out of pwrdwn\n");
++			return err;
++		}
++
++		st_ahci_configure_oob(hpriv->mmio);
++		ahci_platform_resume_host(dev);
+ 		return err;
++	}
+ 
+ 	ahci_platform_disable_resources(hpriv);
+ 
+-- 
+2.98.0.rc1.278.g4ba0cf19fe-goog
+
