@@ -1,68 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.195.37.255
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797770933;
-	b=C0Hqw1jaekQEs8sI4O49BSCi6ET8vjb8DccAWb7bBzWP4hgA2vhJsmNYxOn9eriz1yjl
-	 rvajJ14Qm/wBoLkILmVlAGf48stLvsBSjGpeZR1gYp3spfXup5ikEV0S5JReywcWO0e+a
-	 U7wEqvbx1SMSyhpA0kwkJ1kzH/lO5UQhZlJL8aeMJh3kTN+8umGicW8wdvCGB2g4ADm+0
-	 v5y3iGgcsSOKohFxghAZ/wryHAtnmMFx1NBd9NBFKtz9wBZ7VVKmpePk13nbFHPz6pWpX
-	 bhBMCRo+qjVARefjGarh3UXKji4A52FhgDZLBywWf/c9Uvhe9YhWj8Fl7hbtHCGpdew==
+	t=1797772118;
+	b=4g+JIB9eG+1DsrjZwCK9+mZ7AZRue76OLvjmzBsyjzG82dNq4158dc64KhjFOARs9t5C
+	 hbttv84KRktWxTyYQCSZ5C0nfLICs9PHHfUNGYmchugyFlt62+hBHbDMsLc1K2tKWbLxF
+	 /QnMJ1lRGxxfz8ymNyMWN7zIFBqvatpPwmiWths+aYNUmtxBNMEnMtfFP5tedMA59urS0
+	 PJWkl/E29O6+yet8lkdgl18+5wv4HKhoVSu9H6BZvAYHg3nrcacqolrnKdN9OOM3ide5c
+	 2VqiAG3Lq+EiuTAHWaPIC7MAms6+nCvCzh2afhRTrI+iGQ8phjOIdplHgtQDyh4UFGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797770933;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=GHTK5dK5JM9lnYQtCdLgPfQyGudGMUfSwRmyR3Z+03g=;
-	b=rPPDagNMpp1Y4WmAQAxR7lKMiBA2j6VCBmTv3ORbIMsi7zhxMqK4dq0/0t6/wwjqZqZ+
-	 y/ELketT1aVf9b+IMnkH/Nu/1HIPdt2C2CSZqS3TZpHanBN5LcB3qx7GCVgn70Uo7u8jS
-	 6lspeA+fL4BN7DST2bL8OyfWF1dYI1l5EhalUlnSoUt+HYJdjTcY4B6/nvxcZqAEUh5t4
-	 U0wCw4rsueEf2QaStLg1TsAcCcND3DXaTHR7mXAo0dbVAL1CvozsR4yZVcyavPUu/k6qo
-	 HBk2lCeGg9vU92yZW6elxnfk7e6b2kvWNqyon4kX4x3Oa2irPysCiH/QlMp7cyNaJBw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797772118;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=jyZFO6WW0/aJ/eu0Qbhn8X0Kbt3tEA6riRYRiakaGuA=;
+	b=Jovczod/m+SIlT5M+zhMO8MF6yAu6V24zRaIQ39lcTBXoMObSvqVcvJh94xdcsWDndsB
+	 vkfdscQ050PuZi5Yfu9nuwHDtMp7Vpa519wI2JCSZGxmdCkDpMZs30lmKsAC8M4HS5Obn
+	 /M6UQtcGgwQyYdbeYOnNDvv8G2bd4LoG2iay+ipEm30pLVqU+AecYEt9UhemSrN7S3By+
+	 LHNKlEm2tc/claYDNPZhalJmA9cXCPtTUkji8MPHVSpHdOXVKq1jF5GX0fMzkuumBEb+M
+	 FIUd9bsT0pqA+d+PrxO1gm7WDeh5w6L4c17Rtzb5ITJQ+JSu6PIydbA3H/tLCyyPQCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=dreschner.net;
-	spf=pass smtp.mailfrom=dreschner.net;
-	dkim=pass header.d=dreschner.net header.i=@dreschner.net header.a=rsa-sha256 header.s=202602 header.b=Y2a5968K;
-	arc=none smtp.remote-ip=159.195.37.255
-Received: from server-g12.dreschner.net (server-g12.dreschner.net [159.195.37.255])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Le9s18wq;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16A28606A31A;
-	Sun, 20 Dec 2026 12:48:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16A28606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=dreschner.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dreschner.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C725C606A31A
+	for <linux-ide@vger.kernel.org>; Sun, 20 Dec 2026 13:08:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key, unprotected) header.d=dreschner.net header.i=@dreschner.net header.a=rsa-sha256 header.s=202602 header.b=Y2a5968K
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=dreschner.net;
-	s=202602; t=1797770924;
-	bh=j1xLlf9OW3BiR5vPm2R3PQA4sswmF2bCSAd3t+61Jio=;
-	h=From:To:Cc:Subject:Date:From;
-	b=Y2a5968K8h+TEwjbD/E0HaW9Bf7vos4A8K8JCjw0NWrPmP4RXWhxuED8T7QeChBSF
-	 8huAlOqO/jdWn9xye099MV5Qh2uc/86jubOMk4vYHzWRLaPFlOeECdc64OFNhCU53E
-	 hJM6bKvTr5grJR5wUZzc+19A3iNtXJDQuTkjJVhvQZnM8uNtGrbyfZQISLy5jm3UBQ
-	 Uq8GkV5/3+STZ6hR8s2W0bgUBn/GzACvk0ppM2zulRC7GnApf0A89+UkmshS2YuWjw
-	 JiuHwaeJfdest6Rx5RfC93xL/y/mkr6w/MhJTMejBk2nZK6EJmX8j5kGETcJEktGuf
-	 +mvMS/m0DDHbYae/GSWkg+S7lGG43wKJi7WcNC2PKN6cyHzv3hQ0xYsXu4JOQgMC6q
-	 Dzw3hsY+AxuuZinNJRYSg9iWeLRAhRUQHZZaFKvhG/5E6zHgZXqUO5qyEAUZ9WikR0
-	 RMLCIixNBnsCT5Pe7IIipmNOkaLn1m+wlNqHZd2auRk8WER4XQMS7YXLVSqjBhhI4/
-	 itNhhfnPuIK1DU/L1xeWqC7I8vjhfNFFIQGGjhaTc2KWL7qFWPZXu++eT1GgL420LH
-	 utJELvjVO6dbugai0Zl49E5OjFJ5TJJV9ybNybFV8IBZMqBJ3cfmUPFbtQ9A9IuUC1
-	 /0nIF1OVfMWohDrqDwGPT11o=
-Received: from tuxedo.lan.heidelberg.dreschner.net (p5dc2d0f4.dip0.t-ipconnect.de [93.194.208.244])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by server-g12.dreschner.net (Postfix) with ESMTPSA id 50E2E5F7F2;
-	Sun, 20 Dec 2026 13:48:44 +0100 (CET)
-From: David Dreschner <kernel-2026@dreschner.net>
-To: dlemoal@kernel.org,
-	cassel@kernel.org
-Cc: linux-ide@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	David Dreschner <kernel-2026@dreschner.net>
-Subject: [RFC PATCH] ata: libata-scsi: avoid stalls when switching between PMP links
-Date: Sun, 20 Dec 2026 13:48:31 +0100
-Message-ID: <20261220124831.736359-1-kernel-2026@dreschner.net>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Le9s18wq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4174E1F000D9;
+	Sun, 20 Dec 2026 13:08:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797772118;
+	bh=jyZFO6WW0/aJ/eu0Qbhn8X0Kbt3tEA6riRYRiakaGuA=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Le9s18wqj/hF9kYZTRYVCQQzDo+DQprcqVD46949NnBUbZe3lbivB4nXn3cHFo2CC
+	 NVmtIoC/M71xrwXPG13Gx/SxDvR18EObuVtSdLftEKTTdBfpuo2enc5Wqdvuua0DHN
+	 nybr5pQr7Baf65ypFbfOnqJQf/8LFyC8jNbU0tlzrUBulhEkXXtZZ8XY8Mv8DgfdiZ
+	 zHu8jp7yVX9mKOtaDtYpFWkcDjuM6REqHq7MGYjLKRIpD7/8e/dKxh0gTP1XAeUZed
+	 0KPAYgzWyEiuHsXPDEw8sDmBNAvlfhOvXVpOq3CwsgnRuGkjyqbxkSuyLnGBI0XKkr
+	 7bmi4a+rdib1A==
+Message-ID: <sashiko-outbox-280362@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [RFC PATCH] ata: libata-scsi: avoid stalls when switching
+ between PMP links
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "David Dreschner" <kernel-2026@dreschner.net>
+Cc: linux-ide@vger.kernel.org, dlemoal@kernel.org, cassel@kernel.org
+In-Reply-To: <20261220124831.736359-1-kernel-2026@dreschner.net>
+References: <20261220124831.736359-1-kernel-2026@dreschner.net>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-ide@vger.kernel.org
 List-Id: <linux-ide.vger.kernel.org>
 List-Post: <mailto:linux-ide@vger.kernel.org>
@@ -72,158 +60,140 @@ List-Unsubscribe: <mailto:linux-ide+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ide+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Sun, 20 Dec 2026 13:08:37 +0000
 
-Behind a port multiplier with command-based switching, only one device can
-have active commands. libata refuses commands for the other devices with
-SCSI_MLQUEUE_HOST_BUSY. If several devices are busy, the port is then often
-idle although commands are waiting:
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] ata: ata_scsi_run_deferred_links() kicks sibling queues
+  during EH
+- [Medium] ata: libata-scsi: wake storm in ata_scsi_run_deferred_links()
+  under ap->lock
+- [Medium] ata: missing queue ref in ata_scsi_run_deferred_links() races
+  with removal
+--
 
- - When the port becomes idle, nothing reruns the queue of a refused
-   device. The SCSI layer does not put it on its starved list in this
-   case, so the command waits for the blk-mq retry, which takes 4 to 8 ms
-   with HZ=250.
- - host_blocked applies to the whole port, so it also stops the device
-   that is using it.
+commit 4bd27a9f22441c31cbe696c2be7b134801d985fe
+Author: David Dreschner <kernel-2026@dreschner.net>
 
-Rerun the queues of the other links when the port becomes idle, and return
-SCSI_MLQUEUE_DEVICE_BUSY to block only the refused device. Both changes are
-needed: each one alone was slower than the current code in one test.
+ata: libata-scsi: avoid stalls when switching between PMP links
 
-4 KiB random reads per second on two SATA SSDs behind an ASM1092R:
+This commit records port-level command deferral in ATA_PFLAG_PORT_DEFERRED,
+returns SCSI_MLQUEUE_DEVICE_BUSY instead of SCSI_MLQUEUE_HOST_BUSY for
+ATA_DEFER_PORT, and reruns sibling PMP link request queues when the port
+becomes idle.
 
-                     before           after
-  both, QD1     7383 + 7364     7437 + 7440
-  both, QD8     8861 + 8836   20675 + 21126
+> diff --git a/drivers/ata/libata-scsi.c b/drivers/ata/libata-scsi.c
+> index cd3d9731dd4fe..e14ebf6a31ee0 100644
+> --- a/drivers/ata/libata-scsi.c
+> +++ b/drivers/ata/libata-scsi.c
+> @@ -1831,6 +1831,37 @@ enum scsi_timeout_action ata_scsi_requeue_deferred=
+_qc(struct ata_port *ap,
 
-With a backport to 6.12, 500 synced writes to btrfs on a RAID1 of these
-SSDs take about 1 s instead of 4.5 s.
+[ ... ]
 
-Claude Code (claude-opus-5-5) found the cause and wrote the patch, the
-tests and this changelog.
+> +static void ata_scsi_run_deferred_links(struct ata_link *link)
+> +{
+> +	struct ata_port *ap =3D link->ap;
+> +	struct scsi_device *sdev;
+> +	int i, pmp;
+> +
+> +	if (likely(!(ap->pflags & ATA_PFLAG_PORT_DEFERRED)) ||
+> +	    ap->nr_active_links)
+> +		return;
+> +
+> +	ap->pflags &=3D ~ATA_PFLAG_PORT_DEFERRED;
+> +
+> +	for (i =3D 1; i < ap->nr_pmp_links; i++) {
+> +		pmp =3D (link->pmp + i) % ap->nr_pmp_links;
+> +		sdev =3D ap->pmp_link[pmp].device[0].sdev;
+> +		if (sdev)
+> +			blk_mq_run_hw_queues(sdev->request_queue, true);
+> +	}
+> +}
 
-Signed-off-by: David Dreschner <kernel-2026@dreschner.net>
----
+[Severity: Medium]
+Can calling blk_mq_run_hw_queues() here without pinning q->q_usage_counter
+race with SCSI device removal and cause a use-after-free of hctx?
 
-Notes:
-    RFC because I would like to know whether you agree with the approach.
-    
-    Tested:
-     - On the SSDs above: 7.4.0-rc2 read-only, and a backport to 6.12.122 that
-       my server now runs with.
-     - In a VM with a simulated port multiplier: link errors, hot unplug, lost
-       commands and a hanging device. Also AHCI without a port multiplier.
-    
-    Not tested: sata_sil24, sata_mv and the PATA drivers that return
-    ATA_DEFER_PORT. The new return value applies to them as well.
-    
-    Known limit: with three or more busy devices, one can miss its turn
-    several times.
-    
-    I also tried to keep the refused commands in libata, in the direction of
-    commit f233124fb36c ("ata: libata-scsi: do not use the deferred QC feature
-    on PMPs with CBS"). Their block layer timeouts keep running, so one hanging
-    device caused I/O errors on the healthy one.
-    
-    I reported the slow writes and ran the tests on my server. Claude Code did
-    the rest, including the VM tests.
+__scsi_remove_device() calls blk_mq_destroy_queue() before
+ata_scsi_sdev_destroy() acquires ap->lock to clear dev->sdev.  Because
+blk_mq_destroy_queue() only waits on q->q_usage_counter and never sets
+BLK_MQ_S_STOPPED, hctx->run_work can be re-armed after
+blk_mq_cancel_work_sync() has returned:
 
- drivers/ata/libata-scsi.c | 46 ++++++++++++++++++++++++++++++++++++---
- include/linux/libata.h    |  1 +
- 2 files changed, 44 insertions(+), 3 deletions(-)
+CPU0                                CPU1
+ata_scsi_run_deferred_links()       __scsi_remove_device(sdev1)
+  blk_mq_run_hw_queues(q1, true)      sdev_state =3D SDEV_DEL
+    blk_mq_hw_queue_need_run(hctx1)   blk_mq_destroy_queue(q1)
+    -> true (request still queued)      (pending req fails in SDEV_DEL,
+                                         q_usage_counter hits 0)
+                                        blk_mq_cancel_work_sync(q1)
+                                        blk_mq_exit_queue(q1)
+                                      ata_scsi_sdev_destroy(sdev1)
+                                        spin_lock(ap->lock) (blocks)
+    blk_mq_delay_run_hw_queue(hctx1, 0)
+      kblockd_mod_delayed_work_on(...)
+  spin_unlock(ap->lock)
+                                        dev->sdev =3D NULL
+                                      put_device(&sdev1->sdev_gendev)
+                                        blk_put_queue(q1)
+                                          kfree(hctx1)
+  kblockd: blk_mq_run_work_fn(hctx1)  <-- use-after-free
 
-diff --git a/drivers/ata/libata-scsi.c b/drivers/ata/libata-scsi.c
-index cd3d9731d..e14ebf6a3 100644
---- a/drivers/ata/libata-scsi.c
-+++ b/drivers/ata/libata-scsi.c
-@@ -1831,6 +1831,37 @@ enum scsi_timeout_action ata_scsi_requeue_deferred_qc(struct ata_port *ap,
- 	return action;
- }
- 
-+/*
-+ * Run the queues of all PMP links other than @link, which just completed a
-+ * command, if the port is idle and a command was refused with ATA_DEFER_PORT.
-+ * Nothing else reruns them when a command completes on @link, so the refused
-+ * command would have to wait until blk-mq retries it after
-+ * BLK_MQ_RESOURCE_DELAY.
-+ *
-+ * Start with the link after @link. If no link has reserved the port through
-+ * excl_link, the first queue usually gets it, so a fixed order could starve the
-+ * last links.
-+ */
-+static void ata_scsi_run_deferred_links(struct ata_link *link)
-+{
-+	struct ata_port *ap = link->ap;
-+	struct scsi_device *sdev;
-+	int i, pmp;
-+
-+	if (likely(!(ap->pflags & ATA_PFLAG_PORT_DEFERRED)) ||
-+	    ap->nr_active_links)
-+		return;
-+
-+	ap->pflags &= ~ATA_PFLAG_PORT_DEFERRED;
-+
-+	for (i = 1; i < ap->nr_pmp_links; i++) {
-+		pmp = (link->pmp + i) % ap->nr_pmp_links;
-+		sdev = ap->pmp_link[pmp].device[0].sdev;
-+		if (sdev)
-+			blk_mq_run_hw_queues(sdev->request_queue, true);
-+	}
-+}
-+
- static void ata_scsi_schedule_deferred_qc(struct ata_link *link)
- {
- 	struct ata_queued_cmd *qc = link->deferred_qc;
-@@ -1838,6 +1869,8 @@ static void ata_scsi_schedule_deferred_qc(struct ata_link *link)
- 
- 	lockdep_assert_held(ap->lock);
- 
-+	ata_scsi_run_deferred_links(link);
-+
- 	/*
- 	 * If we have a deferred qc, then qc_defer() is defined and we can use
- 	 * this callback to determine if this qc is good to go, unless EH has
-@@ -1958,7 +1991,14 @@ static int ata_scsi_qc_issue(struct ata_port *ap, struct ata_queued_cmd *qc)
- 		ret = SCSI_MLQUEUE_DEVICE_BUSY;
- 		goto free_qc;
- 	case ATA_DEFER_PORT:
--		ret = SCSI_MLQUEUE_HOST_BUSY;
-+		/*
-+		 * Do not return SCSI_MLQUEUE_HOST_BUSY: until all active
-+		 * commands have completed in the SCSI layer, it would also
-+		 * block the link that is using the port and the queues run by
-+		 * ata_scsi_run_deferred_links().
-+		 */
-+		ap->pflags |= ATA_PFLAG_PORT_DEFERRED;
-+		ret = SCSI_MLQUEUE_DEVICE_BUSY;
- 		goto free_qc;
- 	default:
- 		WARN_ON_ONCE(1);
-@@ -2014,8 +2054,8 @@ static int ata_scsi_qc_issue(struct ata_port *ap, struct ata_queued_cmd *qc)
-  *	spin_lock_irqsave(host lock)
-  *
-  *	RETURNS:
-- *	0 on success, SCSI_ML_QUEUE_DEVICE_BUSY or SCSI_MLQUEUE_HOST_BUSY if the
-- *	command needs to be deferred.
-+ *	0 on success, SCSI_MLQUEUE_DEVICE_BUSY if the command needs to be
-+ *	deferred.
-  */
- static int ata_scsi_translate(struct ata_device *dev, struct scsi_cmnd *cmd,
- 			      ata_xlat_func_t xlat_func, struct ata_port *ap)
-diff --git a/include/linux/libata.h b/include/linux/libata.h
-index f2fd0899c..78ff0aff3 100644
---- a/include/linux/libata.h
-+++ b/include/linux/libata.h
-@@ -276,6 +276,7 @@ enum {
- 	ATA_PFLAG_PIO32		= (1 << 20),  /* 32bit PIO */
- 	ATA_PFLAG_PIO32CHANGE	= (1 << 21),  /* 32bit PIO can be turned on/off */
- 	ATA_PFLAG_EXTERNAL	= (1 << 22),  /* eSATA/external port */
-+	ATA_PFLAG_PORT_DEFERRED	= (1 << 23),  /* cmd refused, port was busy */
- 
- 	/* struct ata_queued_cmd flags */
- 	ATA_QCFLAG_ACTIVE	= (1 << 0), /* cmd not yet ack'd to scsi lyer */
+For comparison, scsi_end_request() pins q->q_usage_counter with
+percpu_ref_tryget_live() around scsi_run_queue_async() to prevent
+blk_mq_destroy_queue() from tearing down the queue concurrently.
 
-base-commit: 83264369f1ff6e6ae52d2fe3e9dda6d34a003b5d
--- 
-2.56.1
+[Severity: Medium]
+Won't looping over every other PMP link under ap->lock cause a wake storm
+and long IRQ-off hold times on port multipliers with more than two drives?
 
+On single-IRQ AHCI, sata_mv, and sata_sil24, ap->lock is the host-wide
+lock shared across all SATA ports.  Inside that IRQ-disabled critical
+section, blk_mq_run_hw_queue() takes hctx->queue->queue_lock on every idle
+PMP link and schedules kblockd work on every busy one.
+
+In addition, sata_pmp_qc_defer_cmd_switch() reserves ap->excl_link for one
+waiting link, and __ata_qc_complete() only clears it when that link
+completes.  Waking all other busy links sends the ineligible kblockd
+workers straight into ap->lock contention, command translation, and
+another ATA_DEFER_PORT rejection, which re-sets ATA_PFLAG_PORT_DEFERRED
+and repeats the broadcast on the next switch.  Checking ap->excl_link
+first, or tracking deferred links in a bitmask, would avoid waking idle
+and ineligible links.
+
+>  static void ata_scsi_schedule_deferred_qc(struct ata_link *link)
+>  {
+>  	struct ata_queued_cmd *qc =3D link->deferred_qc;
+> @@ -1838,6 +1869,8 @@ static void ata_scsi_schedule_deferred_qc(struct at=
+a_link *link)
+> =20
+>  	lockdep_assert_held(ap->lock);
+> =20
+> +	ata_scsi_run_deferred_links(link);
+> +
+>  	/*
+>  	 * If we have a deferred qc, then qc_defer() is defined and we can use
+>  	 * this callback to determine if this qc is good to go, unless EH has
+
+[Severity: Medium]
+Should ata_scsi_run_deferred_links() be skipped when
+ata_port_eh_scheduled(ap) is true?
+
+It is called before the ata_port_eh_scheduled(ap) check below.  When EH is
+pending or in progress (for example via ata_eh_finish() ->
+__ata_eh_qc_complete() -> ata_scsi_qc_complete()), ap->nr_active_links
+drops to zero and ata_scsi_run_deferred_links() clears
+ATA_PFLAG_PORT_DEFERRED and kicks all sibling PMP queues, causing spurious
+dispatches and requeue churn while EH is active.
+
+More broadly, reaching directly into sibling sdev->request_queue pointers
+and calling blk_mq_run_hw_queues() under ap->lock bypasses SCSI midlayer
+coordination (shost->host_lock, blk_get_queue(), and SDEV_DEL or
+SHOST_RECOVERY checks as in scsi_starved_list_run()).  Exposing a SCSI
+midlayer helper to restart deferred sibling queues would avoid breaking
+that layering.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261220124831.7363=
+59-1-kernel-2026@dreschner.net?part=3D1
