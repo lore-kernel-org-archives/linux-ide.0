@@ -1,96 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.195.37.255
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797721753;
-	b=bMJFWBoZCoZBVNng+ZF9uG5FoTzA+UgUduSCRfHZM4D3qXQdg/ujd0hOa28iAqIBSR1Z
-	 lFvYISrkliH4jd8QJUVUESUnidDBdUW4lunAGVsVKoHKwznwM8pdNNAPoxSmBeZj7f3Q2
-	 gYzuTZbFsxLObhexO+SzM/+rOu5xc56hOg+jd0LTXk2DY5KkYJax6Hr2bLXghDr8oEKGm
-	 CAP4p3udT7lPH9tvUcJkC2WsLpT1A4zPa22BnV8NzUzHwvxO9PV4hREXsyxtdyEpZEdzH
-	 patP78cFEkCVn7OuMru+lgxlMjd50lmH7ZFumq8/jOjO7QD5PsQgkwDxWRt2Z34YBbg==
+	t=1797770933;
+	b=C0Hqw1jaekQEs8sI4O49BSCi6ET8vjb8DccAWb7bBzWP4hgA2vhJsmNYxOn9eriz1yjl
+	 rvajJ14Qm/wBoLkILmVlAGf48stLvsBSjGpeZR1gYp3spfXup5ikEV0S5JReywcWO0e+a
+	 U7wEqvbx1SMSyhpA0kwkJ1kzH/lO5UQhZlJL8aeMJh3kTN+8umGicW8wdvCGB2g4ADm+0
+	 v5y3iGgcsSOKohFxghAZ/wryHAtnmMFx1NBd9NBFKtz9wBZ7VVKmpePk13nbFHPz6pWpX
+	 bhBMCRo+qjVARefjGarh3UXKji4A52FhgDZLBywWf/c9Uvhe9YhWj8Fl7hbtHCGpdew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797721753;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=q/51rRAJD2ITC9py3ycpkaz98KgMIYgppAnYlLhh7Mw=;
-	b=nXSuu4DfuwTglhZNrLDU05K9e+/Wr6Wy5pmPxnt8mpebGLLTHB8mXfcRR1R/7/+84vue
-	 pfKSqHcOHf8QvGxPIHqUdxJImbyh3cNSl5jUv9ocrcDV+/l32uAUIccMi3RbppPg0hfk4
-	 KgB35RWvdcrh/ThG8J6HH9rRveHBmFLMF/VtkUB+zwiYFVNlcfNqhMn7LbrpjX0ncPpwL
-	 5PmBi23rPsUHVBmld52Dj8p2ofDtAykp34bjT+VYKtWt+r5+D5A5KdUmVtbTpxO4RKYjD
-	 8GWG9kuYz+T6xz5TtRwvCuwSe7W9KHmm6zspkmmY4WoUlAopdBy5Q6dy42Bbzc7Gk7g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797770933;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=GHTK5dK5JM9lnYQtCdLgPfQyGudGMUfSwRmyR3Z+03g=;
+	b=rPPDagNMpp1Y4WmAQAxR7lKMiBA2j6VCBmTv3ORbIMsi7zhxMqK4dq0/0t6/wwjqZqZ+
+	 y/ELketT1aVf9b+IMnkH/Nu/1HIPdt2C2CSZqS3TZpHanBN5LcB3qx7GCVgn70Uo7u8jS
+	 6lspeA+fL4BN7DST2bL8OyfWF1dYI1l5EhalUlnSoUt+HYJdjTcY4B6/nvxcZqAEUh5t4
+	 U0wCw4rsueEf2QaStLg1TsAcCcND3DXaTHR7mXAo0dbVAL1CvozsR4yZVcyavPUu/k6qo
+	 HBk2lCeGg9vU92yZW6elxnfk7e6b2kvWNqyon4kX4x3Oa2irPysCiH/QlMp7cyNaJBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WkydVtrs;
-	arc=none smtp.remote-ip=74.125.224.45
-Received: from mail-yx1-f45.google.com (mail-yx1-f45.google.com [74.125.224.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=dreschner.net;
+	spf=pass smtp.mailfrom=dreschner.net;
+	dkim=pass header.d=dreschner.net header.i=@dreschner.net header.a=rsa-sha256 header.s=202602 header.b=Y2a5968K;
+	arc=none smtp.remote-ip=159.195.37.255
+Received: from server-g12.dreschner.net (server-g12.dreschner.net [159.195.37.255])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13070606A332
-	for <linux-ide@vger.kernel.org>; Sat, 19 Dec 2026 23:09:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13070606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16A28606A31A;
+	Sun, 20 Dec 2026 12:48:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16A28606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=dreschner.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dreschner.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WkydVtrs
-Received: by mail-yx1-f45.google.com with SMTP id 956f58d0204a3-67da564d9f2so2701984d50.1
-        for <linux-ide@vger.kernel.org>; Sat, 19 Dec 2026 15:09:12 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797721752; x=1798326552; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=q/51rRAJD2ITC9py3ycpkaz98KgMIYgppAnYlLhh7Mw=;
-        b=WkydVtrskULoRKlE4iZHjBxilxfWlqISY8njVhOyuB72wpZycO+GWSScFxzJSEu76k
-         8fp7P2x6J47pAx6muA/ZYto7Q08U3U2Q+78nPjvv2pzVi176FWQ33hZ46akMLL5zCByu
-         TKGMz4WlkbPRGKlF4gOo3BDNeGR4fTl15oX+I7/eyTbNJ/IMQDpXCNo5b3etFzD2RbkR
-         EHRG8Aex+iFmHbDptde9wAtXMxpPTY4P1uIEqMczM0pFm0ytn9WIJEfNRNxhtVNEiXBW
-         j90UutjPVDrXRm9qHuInC8gtAOTtMZrG4IBlzSoP+RLv7V2rmAXYPQ2/Sv/WTONz6uwR
-         Al/A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797721752; x=1798326552;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=q/51rRAJD2ITC9py3ycpkaz98KgMIYgppAnYlLhh7Mw=;
-        b=D9QF23VXuKLQolGRUEQtrdIQO+2CP4tpy0MyyrU+I9Six5JUtIxXcG0fKOFZI68de6
-         AYRYD0ZfYeez3UF12EhURMRe13zSh2fy7LRm0VYgWD/7kfOLxR+6Hc1ld7RqhkvdKSnF
-         AgyA1swYO/pGTx4Kw3FRp095yvD6fkRiASPV7rmL4j5xYzr+0EsvUZCU8E5pYp7P6Dhg
-         4PG79+uzeKC5+dY7xkNRkybSR9we0zuHNmtptlrzSxnrbZ/MjR835wt7l1/OHMCVK3rk
-         SLEeEwIvk2tb77Vjm8Rzf+abfnAWbVnaJCZwn1FZzUOuDjfw91hxI6JXq7GaCv6FkaZL
-         rj2g==
-X-Gm-Message-State: AB4q+uF5RcJHg/zLzBN0AcxvkZJt1xPdAjPJaEBct/RE7op5kimFSwQ9
-	q8UlatpxsExUHF3K0zX1yXOo9oojiLc9Bd3uEaf33G6pr6KrIR5RI24V
-X-Gm-Gg: AZFdTZf99t/YBZavjpoF8h5ey258Z1Ws3RDluQR9P5YT4m6g44SMbFLBB43BtbWNOtb
-	Qk/97TN3Pp/TPLw7RPLRn85W0u+0Ij+sxFsGDYh42KwtEDlPFzK70yCLkC0zo2GHoqtgCXYwsHl
-	uJIXPXN+bhg1yNdAhywWjfMCBnhW07VIIyU+Z3OnFYea9eWIRT3Z+W984yy8+mibCVBVZkbfNdx
-	DXriBiL3668eJidFy4/nWQmSvuV0Z0jONAP4gc64ZXWCv9K0XUCgddnOvOjUBUTAPsHeYHZ0v0n
-	RFRnge4xAAajzHezM7+6HESXDyXu4ItgO/Gujr95xytHxHsis1XRNGm2GoaXPGUd+0eRaKBCORl
-	Emw3ltL6nuouFjMbqSHJ4DtOS0JcO+2wy+Vo38KWV+HmEV/mLGe17/Pgc5G58ndBeLQmMFr3NK3
-	p5ysrfjXOdppZRsvjO1FhC88RCxk3tOYTnTTpVog/cxoHu8OXJxKyzh+gApm3LZJi8+xUFKEsbV
-	TrcnWqDceN6fTbHIfTY0BpR07wUKcORvjUT6LVZWx062m8fYC/ITOIAwNqDHITN1GS1urESt8Ya
-	f7yfBjrseXL9aQ/5lqZyugBaxTJLt5yMBSoUmYmpqz72QdVknqs/WQBqdkyLoBSv7IUq
-X-Received: by 2002:a05:690e:1202:b0:67c:11c9:2d10 with SMTP id 956f58d0204a3-681d9e7003emr1117755d50.89.1797721752071;
-        Sat, 19 Dec 2026 15:09:12 -0800 (PST)
-Received: from LinuxMachine.tail28ac97.ts.net ([2600:1700:42df:781f::1005])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-681d94bdc0bsm1069388d50.13.2026.12.19.15.09.11
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 15:09:11 -0800 (PST)
-From: Frank Vladmir MacBride III <frankvmacbride@gmail.com>
-To: Damien Le Moal <dlemoal@kernel.org>,
-	Niklas Cassel <cassel@kernel.org>
+	dkim=pass (4096-bit key, unprotected) header.d=dreschner.net header.i=@dreschner.net header.a=rsa-sha256 header.s=202602 header.b=Y2a5968K
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=dreschner.net;
+	s=202602; t=1797770924;
+	bh=j1xLlf9OW3BiR5vPm2R3PQA4sswmF2bCSAd3t+61Jio=;
+	h=From:To:Cc:Subject:Date:From;
+	b=Y2a5968K8h+TEwjbD/E0HaW9Bf7vos4A8K8JCjw0NWrPmP4RXWhxuED8T7QeChBSF
+	 8huAlOqO/jdWn9xye099MV5Qh2uc/86jubOMk4vYHzWRLaPFlOeECdc64OFNhCU53E
+	 hJM6bKvTr5grJR5wUZzc+19A3iNtXJDQuTkjJVhvQZnM8uNtGrbyfZQISLy5jm3UBQ
+	 Uq8GkV5/3+STZ6hR8s2W0bgUBn/GzACvk0ppM2zulRC7GnApf0A89+UkmshS2YuWjw
+	 JiuHwaeJfdest6Rx5RfC93xL/y/mkr6w/MhJTMejBk2nZK6EJmX8j5kGETcJEktGuf
+	 +mvMS/m0DDHbYae/GSWkg+S7lGG43wKJi7WcNC2PKN6cyHzv3hQ0xYsXu4JOQgMC6q
+	 Dzw3hsY+AxuuZinNJRYSg9iWeLRAhRUQHZZaFKvhG/5E6zHgZXqUO5qyEAUZ9WikR0
+	 RMLCIixNBnsCT5Pe7IIipmNOkaLn1m+wlNqHZd2auRk8WER4XQMS7YXLVSqjBhhI4/
+	 itNhhfnPuIK1DU/L1xeWqC7I8vjhfNFFIQGGjhaTc2KWL7qFWPZXu++eT1GgL420LH
+	 utJELvjVO6dbugai0Zl49E5OjFJ5TJJV9ybNybFV8IBZMqBJ3cfmUPFbtQ9A9IuUC1
+	 /0nIF1OVfMWohDrqDwGPT11o=
+Received: from tuxedo.lan.heidelberg.dreschner.net (p5dc2d0f4.dip0.t-ipconnect.de [93.194.208.244])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by server-g12.dreschner.net (Postfix) with ESMTPSA id 50E2E5F7F2;
+	Sun, 20 Dec 2026 13:48:44 +0100 (CET)
+From: David Dreschner <kernel-2026@dreschner.net>
+To: dlemoal@kernel.org,
+	cassel@kernel.org
 Cc: linux-ide@vger.kernel.org,
-	linux-scsi@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	John Garry <john.garry@linux.dev>,
-	Jason Yan <yanaijie@huawei.com>,
-	Mikael Pettersson <mikpelinux@gmail.com>,
-	Tejun Heo <tj@kernel.org>,
-	Frank Vladmir MacBride III <frankvmacbride@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH v2] ata: libata: move ATA_FLAG_SAS_HOST out of driver-reserved bits
-Date: Sat, 19 Dec 2026 18:08:45 -0500
-Message-ID: <20261219230845.568664-1-frankvmacbride@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	David Dreschner <kernel-2026@dreschner.net>
+Subject: [RFC PATCH] ata: libata-scsi: avoid stalls when switching between PMP links
+Date: Sun, 20 Dec 2026 13:48:31 +0100
+Message-ID: <20261220124831.736359-1-kernel-2026@dreschner.net>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-ide@vger.kernel.org
 List-Id: <linux-ide.vger.kernel.org>
 List-Post: <mailto:linux-ide@vger.kernel.org>
@@ -102,74 +74,156 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Bits 24 to 31 of ap->flags are reserved for flags that are private to
-the low-level drivers, but ATA_FLAG_SAS_HOST, which marks the ports
-that libsas creates, is defined as bit 24. Three drivers use that bit
-for a flag of their own:
+Behind a port multiplier with command-based switching, only one device can
+have active commands. libata refuses commands for the other devices with
+SCSI_MLQUEUE_HOST_BUSY. If several devices are busy, the port is then often
+idle although commands are waiting:
 
-  sata_sil24    SIL24_FLAG_PCIX_IRQ_WOC  SiI3124 in PCI-X mode
-  sata_promise  PDC_FLAG_GEN_II          second generation controllers
-  sata_svw      K2_FLAG_SATA_8_PORTS     8-port controllers
+ - When the port becomes idle, nothing reruns the queue of a refused
+   device. The SCSI layer does not put it on its starved list in this
+   case, so the command waits for the blk-mq retry, which takes 4 to 8 ms
+   with HZ=250.
+ - host_blocked applies to the whole port, so it also stops the device
+   that is using it.
 
-libata therefore treats the ports of these controllers as SAS ports
-instead of regular ATA ports.
+Rerun the queues of the other links when the port becomes idle, and return
+SCSI_MLQUEUE_DEVICE_BUSY to block only the refused device. Both changes are
+needed: each one alone was slower than the current code in one test.
 
-Move ATA_FLAG_SAS_HOST to bit 3, which has been unused since commit
-3696df309971 ("libata: remove ATA_FLAG_MMIO"), and leave the driver
-flags where they are. libsas sets the flag and libata tests it by name
-only, so nothing changes for SAS ports.
+4 KiB random reads per second on two SATA SSDs behind an ASM1092R:
 
-The collision was found with an LLM-based coding assistant (Claude
-Code).
+                     before           after
+  both, QD1     7383 + 7364     7437 + 7440
+  both, QD8     8861 + 8836   20675 + 21126
 
-Fixes: 5067c0469c64 ("ata: Add a new flag to destinguish sas controller")
-Fixes: 4f1a22ee7b57 ("libata: Improve ATA queued command allocation")
-Cc: stable@vger.kernel.org
-Reviewed-by: John Garry <john.garry@linux.dev>
-Signed-off-by: Frank Vladmir MacBride III <frankvmacbride@gmail.com>
+With a backport to 6.12, 500 synced writes to btrfs on a RAID1 of these
+SSDs take about 1 s instead of 4.5 s.
+
+Claude Code (claude-opus-5-5) found the cause and wrote the patch, the
+tests and this changelog.
+
+Signed-off-by: David Dreschner <kernel-2026@dreschner.net>
 ---
 
 Notes:
-    Changes in v2:
-    - Shortened the commit message as Damien asked. No change to the code.
-    - Added John's Reviewed-by.
+    RFC because I would like to know whether you agree with the approach.
     
-    Thank you both for the quick review.
+    Tested:
+     - On the SSDs above: 7.4.0-rc2 read-only, and a backport to 6.12.122 that
+       my server now runs with.
+     - In a VM with a simulated port multiplier: link errors, hot unplug, lost
+       commands and a hanging device. Also AHCI without a port multiplier.
     
-    Understood. I erred on the side of detail because it is a one-line
-    change to a shared header; the full description stays in v1 for anyone
-    who wants it.
+    Not tested: sata_sil24, sata_mv and the PATA drivers that return
+    ATA_DEFER_PORT. The new return value applies to them as well.
     
-    v1, which has the description of the failure (NCQ tag collisions and no
-    hotplug on sata_sil24 with SiI3726 port multipliers), the test results
-    and how the coding assistant was used:
-    https://lore.kernel.org/linux-ide/20261219034111.2047470-1-frankvmacbride@gmail.com/
+    Known limit: with three or more busy devices, one can miss its turn
+    several times.
+    
+    I also tried to keep the refused commands in libata, in the direction of
+    commit f233124fb36c ("ata: libata-scsi: do not use the deferred QC feature
+    on PMPs with CBS"). Their block layer timeouts keep running, so one hanging
+    device caused I/O errors on the healthy one.
+    
+    I reported the slow writes and ran the tests on my server. Claude Code did
+    the rest, including the VM tests.
 
- include/linux/libata.h | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/ata/libata-scsi.c | 46 ++++++++++++++++++++++++++++++++++++---
+ include/linux/libata.h    |  1 +
+ 2 files changed, 44 insertions(+), 3 deletions(-)
 
+diff --git a/drivers/ata/libata-scsi.c b/drivers/ata/libata-scsi.c
+index cd3d9731d..e14ebf6a3 100644
+--- a/drivers/ata/libata-scsi.c
++++ b/drivers/ata/libata-scsi.c
+@@ -1831,6 +1831,37 @@ enum scsi_timeout_action ata_scsi_requeue_deferred_qc(struct ata_port *ap,
+ 	return action;
+ }
+ 
++/*
++ * Run the queues of all PMP links other than @link, which just completed a
++ * command, if the port is idle and a command was refused with ATA_DEFER_PORT.
++ * Nothing else reruns them when a command completes on @link, so the refused
++ * command would have to wait until blk-mq retries it after
++ * BLK_MQ_RESOURCE_DELAY.
++ *
++ * Start with the link after @link. If no link has reserved the port through
++ * excl_link, the first queue usually gets it, so a fixed order could starve the
++ * last links.
++ */
++static void ata_scsi_run_deferred_links(struct ata_link *link)
++{
++	struct ata_port *ap = link->ap;
++	struct scsi_device *sdev;
++	int i, pmp;
++
++	if (likely(!(ap->pflags & ATA_PFLAG_PORT_DEFERRED)) ||
++	    ap->nr_active_links)
++		return;
++
++	ap->pflags &= ~ATA_PFLAG_PORT_DEFERRED;
++
++	for (i = 1; i < ap->nr_pmp_links; i++) {
++		pmp = (link->pmp + i) % ap->nr_pmp_links;
++		sdev = ap->pmp_link[pmp].device[0].sdev;
++		if (sdev)
++			blk_mq_run_hw_queues(sdev->request_queue, true);
++	}
++}
++
+ static void ata_scsi_schedule_deferred_qc(struct ata_link *link)
+ {
+ 	struct ata_queued_cmd *qc = link->deferred_qc;
+@@ -1838,6 +1869,8 @@ static void ata_scsi_schedule_deferred_qc(struct ata_link *link)
+ 
+ 	lockdep_assert_held(ap->lock);
+ 
++	ata_scsi_run_deferred_links(link);
++
+ 	/*
+ 	 * If we have a deferred qc, then qc_defer() is defined and we can use
+ 	 * this callback to determine if this qc is good to go, unless EH has
+@@ -1958,7 +1991,14 @@ static int ata_scsi_qc_issue(struct ata_port *ap, struct ata_queued_cmd *qc)
+ 		ret = SCSI_MLQUEUE_DEVICE_BUSY;
+ 		goto free_qc;
+ 	case ATA_DEFER_PORT:
+-		ret = SCSI_MLQUEUE_HOST_BUSY;
++		/*
++		 * Do not return SCSI_MLQUEUE_HOST_BUSY: until all active
++		 * commands have completed in the SCSI layer, it would also
++		 * block the link that is using the port and the queues run by
++		 * ata_scsi_run_deferred_links().
++		 */
++		ap->pflags |= ATA_PFLAG_PORT_DEFERRED;
++		ret = SCSI_MLQUEUE_DEVICE_BUSY;
+ 		goto free_qc;
+ 	default:
+ 		WARN_ON_ONCE(1);
+@@ -2014,8 +2054,8 @@ static int ata_scsi_qc_issue(struct ata_port *ap, struct ata_queued_cmd *qc)
+  *	spin_lock_irqsave(host lock)
+  *
+  *	RETURNS:
+- *	0 on success, SCSI_ML_QUEUE_DEVICE_BUSY or SCSI_MLQUEUE_HOST_BUSY if the
+- *	command needs to be deferred.
++ *	0 on success, SCSI_MLQUEUE_DEVICE_BUSY if the command needs to be
++ *	deferred.
+  */
+ static int ata_scsi_translate(struct ata_device *dev, struct scsi_cmnd *cmd,
+ 			      ata_xlat_func_t xlat_func, struct ata_port *ap)
 diff --git a/include/linux/libata.h b/include/linux/libata.h
-index f2fd0899c195..14ded0369f12 100644
+index f2fd0899c..78ff0aff3 100644
 --- a/include/linux/libata.h
 +++ b/include/linux/libata.h
-@@ -229,6 +229,7 @@ enum {
- 					    /* (doesn't imply presence) */
- 	ATA_FLAG_SATA		= (1 << 1),
- 	ATA_FLAG_NO_LPM		= (1 << 2), /* host not happy with LPM */
-+	ATA_FLAG_SAS_HOST	= (1 << 3), /* SAS host */
- 	ATA_FLAG_NO_LOG_PAGE	= (1 << 5), /* do not issue log page read */
- 	ATA_FLAG_NO_ATAPI	= (1 << 6), /* No ATAPI support */
- 	ATA_FLAG_PIO_DMA	= (1 << 7), /* PIO cmds via DMA */
-@@ -251,7 +252,6 @@ enum {
- 	ATA_FLAG_SW_ACTIVITY	= (1 << 22), /* driver supports sw activity
- 					      * led */
- 	ATA_FLAG_NO_DIPM	= (1 << 23), /* host not happy with DIPM */
--	ATA_FLAG_SAS_HOST	= (1 << 24), /* SAS host */
+@@ -276,6 +276,7 @@ enum {
+ 	ATA_PFLAG_PIO32		= (1 << 20),  /* 32bit PIO */
+ 	ATA_PFLAG_PIO32CHANGE	= (1 << 21),  /* 32bit PIO can be turned on/off */
+ 	ATA_PFLAG_EXTERNAL	= (1 << 22),  /* eSATA/external port */
++	ATA_PFLAG_PORT_DEFERRED	= (1 << 23),  /* cmd refused, port was busy */
  
- 	/* bits 24:31 of ap->flags are reserved for LLD specific flags */
- 
+ 	/* struct ata_queued_cmd flags */
+ 	ATA_QCFLAG_ACTIVE	= (1 << 0), /* cmd not yet ack'd to scsi lyer */
 
 base-commit: 83264369f1ff6e6ae52d2fe3e9dda6d34a003b5d
 -- 
-2.53.0
+2.56.1
 
