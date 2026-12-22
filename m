@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797983346;
-	b=H0b/AESQzITxVmcMEj79sEqmUHo71WjGTGYESPj0tDo2Z3dp3q/LI73X19UqQDYow09t
-	 6k06rikhiV/lq/HRO2OIRgwebydIUJNZbrT5hDHr166QC18Af18m3YKi7Fz9iC+KP2JDG
-	 ymOgwSpDFL7liwOuE/O6Ek+2RmqmZlgCn0au2Kdv+V93QMZbWMhvoC0b2ArueiGCA9i+q
-	 CVnSAv2cI7GPw7wbJqja1YgJHJWpaZv73++BCiLhsjBJb+iBILJNCyNJ2va91zSJ4uCuN
-	 pSgX3h6zgEgVoWhErmdyO2701vV9iYwbPlbRuVLWYilbfQmlz8wj+Z2ljO3Nz0FO02Q==
+	t=1797983926;
+	b=BSgBUFry3QNQy5jpKsp5glDuhkCMiKSmyKCZkCHxrpOnCFK494ka8MB2Pq5zrhICCxQx
+	 04YeEGgYmGl5SzNPPN3PGLEqSzW0r2izc6tKcaOSXDoF6/hAwjBgKfGp0NlPAc/KKh0Xz
+	 XSrEmV1j1l0OqdEwIuWDCLx2+BrIpbPQHsQhmfwHbfaegv59cq+0cl05Yso23Z4adFLW7
+	 L00Mb/m/iWGoa5x90l59ISfanceJnHdFMS+3fnyoHh91hHnBOaWoj6zE9KZjhIHQaAsC/
+	 6axsyKUnat1pHWFVLaJ7L5MqXHIpWnHdetRcdjOQuNKbd7K5bcVarSgDESWZwSBR/3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797983346;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797983926;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:Content-Language:From:Organization:
 	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=wZIOCFiTbQbGoJtuuOaQw4ldZpxo6J5UR7WCQrdG9jI=;
-	b=RJIAPrPlUkNwzumaitRfEuresGzQxXxBeV1A1ma4fPXrt/YEJx2fACKgmLckLsJxS72H
-	 bO+Z5tTx2hYdTLlmwwLfErBkC8A8H7i0SHV63qMsfOZYN+GtfayCzqKAwXg5oYBGnoSNO
-	 uV7dF2swSohs+5qW9fHG5SUiy+ZxWppreWtE8muitl4X3hCkt3DKZRy66A4nFzKoJzN7U
-	 LNSsm7iIMG4lyIkCEDpu5FieRt7AeOhqpeceeg8FCeDazG1CDCpkz1uwLhK9mQvM23t5g
-	 KBRjoXv9VI+DJTQ9nZYve/D96ijQxt4r3Yikp9ubD7QUKgL0lnjv+ngnKf9u+jrzxfQ==
+	bh=55WQiqtCi3feAz0vTLDhjm2zyYCKluZHyv8IOLWRlcY=;
+	b=tNYS3UAWe2fxbrI7iLcvjHdpO7WoNiCNQEaLW709U3RPlYBetR2GSmd5Qh1f5XAG9LSN
+	 eNg0/kzw+9t+4uSnYvEkwCyyk+dp8Q42iCdAPf8LsP8CC8av5cwgkPzxsexoWAbEGARyH
+	 2QIcTTcnc4/oe1req3zacXz/DTpVLfCCJW7qubNe8g54AX4X+ZOrY28BT5phX620pdSno
+	 aUiWf+PRmHwUAcM0dDl9zqc51/GSf8d8gizgJajMs0EXKLn1lZNi+PzHuP7e8ICbkFtCC
+	 dKcIaoK7dMAgTEQn40jxFRkDCwfkTBlh/AY/YWvNcPlxWgDxmv5IvVhoLMjn/1pJ/zw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="H2yLgmX/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X2c6sKL5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D5B2606A31A;
-	Tue, 22 Dec 2026 23:49:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FD43606A31A;
+	Tue, 22 Dec 2026 23:58:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H2yLgmX/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 364A21F000DA;
-	Tue, 22 Dec 2026 23:49:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X2c6sKL5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C85781F000DA;
+	Tue, 22 Dec 2026 23:58:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797983345;
-	bh=wZIOCFiTbQbGoJtuuOaQw4ldZpxo6J5UR7WCQrdG9jI=;
+	s=k20260515; t=1797983926;
+	bh=55WQiqtCi3feAz0vTLDhjm2zyYCKluZHyv8IOLWRlcY=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=H2yLgmX/P3uZqN77UUhh94fjkKk2zEjZz/518WK7eZDs0SZiMWormSNE7VI71fV4r
-	 ObIJE6Z80+CQ3pHVMBpv3pvWny7XA1Wxj7QQMcRMw6+JIWLbnpp/FdiW20qxrf6AGZ
-	 dD0fbpAj0x2qmaxYdBz9mQJgIvnXi3akse4/MmGc5gnorTk7z78LyVlp2X11q38Lvb
-	 DNHEMStUjAWPiqyFomVXzcko2vr1R/FoKEo8n7GPDsET/rxp6/I7G4BtdmvDW9TwD4
-	 JdxdRxRIBCUYOI7cv8oJQAJxWoUnAQm70A2VFtLJM3X/QDyeXCaZ+3TBrco9dx6cl9
-	 I/KddHt2UhWmw==
-Message-ID: <4b78591b-4e3f-4333-945c-3d6d8846ec46@kernel.org>
-Date: Wed, 23 Dec 2026 08:49:03 +0900
+	b=X2c6sKL5Xrl19Jg57rcoB9hSTp6Qu/HsdqQrRWYzz9j+0lXLGRcm2ZRwARGB22L2N
+	 2tctdziWlg9U1Suf8SBJk9OdlkLle3vAeND4QICnhQ5zIzVOZPv8oLcM+Fs3OrCFUc
+	 U+65NinMOI1Apyk5Sy1ZtUzzmUYl2XYmSyXYBWSjn5ZNELdUwe90WLUhJISlH+3xQn
+	 NWYucAE9225tEX72x0/c78Aqj5pCkC25XcK3ywWc1618tW/y0IlU0X3pK/U5k3UZmF
+	 p6hI6R8vd2P2xg1YMScP1w6dQkEwbZlOh8NaXlMq+xUdnkAGXL+EsLOqezKBuBsdhV
+	 1pX02vFgEcw0w==
+Message-ID: <6116a2c7-3ca8-4bf2-a763-2074f5fdb40e@kernel.org>
+Date: Wed, 23 Dec 2026 08:58:43 +0900
 X-Mailing-List: linux-ide@vger.kernel.org
 List-Id: <linux-ide.vger.kernel.org>
 List-Post: <mailto:linux-ide@vger.kernel.org>
@@ -52,75 +52,44 @@ List-Owner: <mailto:linux-ide+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH] ata: libata-scsi: avoid stalls when switching between
- PMP links
-To: David Dreschner <kernel-2026@dreschner.net>,
- sashiko-reviews@lists.linux.dev
-Cc: linux-ide@vger.kernel.org, cassel@kernel.org
-References: <20261220124831.736359-1-kernel-2026@dreschner.net>
- <sashiko-outbox-280362@kernel.org>
- <ce0eb0ef-4c80-4f91-9228-93b90a1483d4@dreschner.net>
+Subject: Re: [PATCH v2] ata: ahci_st: Resume host if asserting power-down
+ fails during suspend
+To: Lee Jones <lee@kernel.org>, Patrice Chotard
+ <patrice.chotard@foss.st.com>, Niklas Cassel <cassel@kernel.org>,
+ Philipp Zabel <p.zabel@pengutronix.de>,
+ Francesco Virlinzi <francesco.virlinzi@st.com>,
+ Alexandre Torgue <alexandre.torgue@st.com>, Tejun Heo <tj@kernel.org>,
+ linux-arm-kernel@lists.infradead.org, linux-ide@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org
+References: <20261216155845.2474435-1-lee@kernel.org>
 Content-Language: en-US
 From: Damien Le Moal <dlemoal@kernel.org>
 Organization: Western Digital Research
-In-Reply-To: <ce0eb0ef-4c80-4f91-9228-93b90a1483d4@dreschner.net>
+In-Reply-To: <20261216155845.2474435-1-lee@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 12/21/26 02:25, David Dreschner wrote:
-> Thanks. I have a v2 for these points and will send it once I know
-> whether the approach is OK.
+On 12/17/26 00:58, Lee Jones wrote:
+> In st_ahci_suspend(), if st_ahci_assert_pwrdwn() fails after
+> ahci_platform_suspend_host() succeeds, the error is returned without
+> deasserting the power-down reset control or resuming the host.  Because
+> syscfg_reset_program_hw() writes the power-down bit before polling the
+> acknowledge bit and does not clear it on timeout, resuming the host
+> without deasserting drv_data->pwr would leave the controller powered
+> down and unusable.
 > 
-> 1. Race with the removal of a device: right. It takes a removal through
->     the SCSI layer (echo 1 > /sys/block/sdX/device/delete), because on
->     hot unplug libata clears dev->sdev first. v2 holds a q_usage_counter
->     reference while it runs the queue. With an artificially widened race
->     window, KASAN reported a use-after-free with v1 and nothing with v2.
+> Deassert drv_data->pwr before returning when st_ahci_assert_pwrdwn()
+> fails.  If deassertion succeeds, reconfigure the OOB register (as
+> st_ahci_resume() does) and call ahci_platform_resume_host(); if
+> deassertion fails, log the error and return without accessing MMIO on
+> a powered-down controller.
 > 
-> 2. Wake-ups during EH: useless, but harmless, because
->     scsi_restart_operations() runs all queues afterwards. v2 skips them.
-> 
-> 3. Too many wake-ups: if a link has reserved the port (ap->excl_link),
->     v2 wakes only that link. In a VM, v1 and v2 are equally fast with two
->     and three devices.
-> 
-> While testing v2, I found a drawback of both versions that I had not
-> mentioned. A device with one small command at a time now gets one turn
-> per batch of the other device. Before, it could send many commands while
-> the other device waited for its retry. In a VM with a simulated port
-> multiplier, with 4 KiB reads (QD1) on one device and 256 KiB writes
-> (QD16) on the other:
-> 
->                          before       v2
->    reads per second        1889       83
->    longest read           52 ms    21 ms
->    writes              142 MB/s 294 MB/s
-> 
-> On my SSDs, with big reads on the other device, the small reads are then
-> about as slow as if both went to the same SSD: medians of 72 and 66 per
-> second on two SSDs, 67 and 64 on one (1 MiB reads, QD4).
-> 
-> Damien, Niklas: is that acceptable? And is it OK to run the queues from
-> libata, or would you prefer a helper in the SCSI layer?
+> Fixes: 761a8c2765df ("ahci: st: Invoke AHCI Platform Suspend/Resume")
+> Closes: https://sashiko.dev/#/bug/linux-56256f75-315b-4a3b-a3e8-41382524c28d
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Lee Jones <lee@kernel.org>
 
-Calling the block layer directly from libata is not great, to say the least.
-Given that the scsi layer tightly manages the queue reruns, that could also
-cause troubles. So I am not too warm to this.
-
-But more importantly, something is off here: scsi_end_request() calls
-scsi_run_queue_async() which calls either the requeue work if the host
-starved_list is not empty or blk_mq_run_hw_queues() otherwise.
-
-So if the host starved list is not empty, the queues for all devices with
-deferred commands should be restarted when a command complete on one of the
-devices. That is: scsi_requeue_run_queue() -> scsi_run_queue() ->
-scsi_starved_list_run() should run the queues for all devices that had starved
-commands on the starved list.
-
-That is clearly not happening, or happening too slowly? I think we need to dig
-into this as that should be the appropriate way to do what your patch is
-attempting. Since you have a working setup, could you try to figure out why the
-starved list is not doing its job?
+Applied to for-7.5-fixes. Thanks!
 
 -- 
 Damien Le Moal
