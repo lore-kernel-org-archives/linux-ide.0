@@ -1,47 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.195.37.255
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798024166;
-	b=Kxp5mi5o0rIeMt4FYI/eyC3wWM8XRPCTFEJbXGXBN0ma4VJ1S2aTb/EG6/jW1hYn4F13
-	 mhEOJOGiZA9xYDsdfI2fRr1De2v+wFxitlj403L3fNBNNOaC6yevT/++xBI/EGgmw7rHo
-	 tHFyupOOttonY3H2Hx/7jvjhPGYM5mfdC7HTyL4kFSecPHZcQ7hkGnkdBJRvZQHs2sKAv
-	 qYKAsTynxIQciyU4WB60OwBcyhlbXlCexY7zmxP7GoNi5IEVd+EjYoEkrULW8N2Eh9ruV
-	 xEHnm7VFmLxKFaeGyh5jylUZHFqiMO7wWqjRD7fGLb5HZMOgRcmh9APqkZozpafzCkQ==
+	t=1798104764;
+	b=OtvaxWl9sHoH8jImVLUEIKatAW+jrihcE/A/6W6CWClSV1u5ObEQQ9/B15FrU9Mo77GH
+	 NMrXY6QHeoGS408HqKJUJT6GcLCpVT3SIFIkxuhdit1/WyDbduymBR93urgHaOwQiPUH9
+	 A25yPwoHxrjSnslGHs2WPkIdvO16PYOvE1Z4DHrcMSQelXqhgr7u1cdicJq7ewxtyO97/
+	 LzMTX7CJJ+qYErFLVFe8YzWN9IjTflnIbpwLuJTpbhlXNmu2ZpPnfPyZfV5h4up4zkQoB
+	 BDkjbXQ0zo7GHU/kSNTeFbGGIrDFZJKFCPMJf1U60FRaLOSLJ6LaDDo6WboZhebXOyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798024166;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:Organization:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=JJwxP+WUMxEsaYaQjGmJr0aY1jI3SWZ8V9t3HSsfVDI=;
-	b=Wg6Mfl0ItuzPtN7cWSUUzyMq7j+ep2+N3b+zqeao2lOs97fz432V87pmYrYAFMjHA/Fk
-	 w0spilIjiuDTWxqQgK+nh0UEGEXUeSGiJsM2UHH7NaGZU8XSl5ulD7XHOa1N0oE2V7k6Y
-	 2WSokrrbFksc/6MduflMRAy8ERsk5THl3JiUHS8DMMP3hsYiWIWkUzYrEEiQdaV9mOqxn
-	 B7eeAxhZKxqKgyR9rW2mUeiYAc+GaJrqRwkUxCGQZJVI530Pg0BHNj5NPNKY/8LbEx7lv
-	 BLZbGWFWFqLenxGM5N6nzkxUx8Iak6e7FQ62a5ugSQ/v0TwgWHzubuau9xMwTs2wnsQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798104764;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=qOo0/Oi+tHRhVcXfOrEIkVzkhPhgs2tU8Ef/zchu3ck=;
+	b=cexKkAbNqnDtzIL7+opeLpj7P4j7YwcutfVyTRJ/b15uuUYl8y9PvyhEMSEE/Obox0VA
+	 q4CeUX7CW6ClUS9MLu/u11oyJPtjIzsiNYkh+Ry4NW1resHfxamad8LY7HVs6PwQqhDL6
+	 dyv4+ODNHHX1YdNsbfk971GkmFRPWTepemCNSt1sNvEE/r9ygEzaBlGHfwQYNvXAmTNYZ
+	 DbVfxS67mSZLO00ZBf7AA7pPwYjmfAynWCRJ0AwYl9AeyS7up+p9aJAA/o9vaX1tRwKne
+	 6H06YVLLMEQRH7Unz23/0G3s7UWba59XBTOAN40q4xdQgMOxqsDDUEsdnCpcqwSipdw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fRknpiBM;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=dreschner.net;
+	spf=pass smtp.mailfrom=dreschner.net;
+	dkim=pass header.d=dreschner.net header.i=@dreschner.net header.a=rsa-sha256 header.s=202602 header.b=MZfMvCwj;
+	arc=none smtp.remote-ip=159.195.37.255
+Received: from server-g12.dreschner.net (server-g12.dreschner.net [159.195.37.255])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0A52606A31A;
-	Wed, 23 Dec 2026 11:09:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 357AA606A31A
+	for <linux-ide@vger.kernel.org>; Thu, 24 Dec 2026 09:32:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 357AA606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=dreschner.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dreschner.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fRknpiBM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A58FB1F000D9;
-	Wed, 23 Dec 2026 11:09:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798024166;
-	bh=JJwxP+WUMxEsaYaQjGmJr0aY1jI3SWZ8V9t3HSsfVDI=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=fRknpiBMadFxGCK4wqf5FjNSYrUKybyvtxljXPyelLH/FAbbbKuG0vVnk5C2DZ/BE
-	 khnQQzVDABMueTCXI+wRBLIHZtjXPu+PzfdfWVR+piSs+HY1V5GN16QFMKjSrlyIbC
-	 gZ9u2TCexr3tV6JEZtE3vZdW22EP3WXuh5lnHvC+N8Zpl+S8e98YFWWP+h+B0pbWxh
-	 TwI2DyGJPIK2l8VfjadurKtBABIXu9va/GgLtLt2haiwpImylWHIfdFLeBziRGVvUK
-	 IaTDvVDoRG76dSaeTkCZrtTm29CyrdW2LVdwyyI6cRb4L/+k3H0J26RqBs9wqTchsL
-	 +sPJ+0Gc5/7wg==
-Message-ID: <883df9e0-6418-46da-a6db-d6369c71b338@kernel.org>
-Date: Wed, 23 Dec 2026 20:09:23 +0900
+	dkim=pass (4096-bit key) header.d=dreschner.net header.i=@dreschner.net header.a=rsa-sha256 header.s=202602 header.b=MZfMvCwj
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=dreschner.net;
+	s=202602; t=1798104755;
+	bh=dRh+UrbzxD+o0cXzBcai4mdhj7hJjb066ipWbyO/r8Y=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=MZfMvCwj9JfDwOZyzBhd+A+PMAEsVi+rgfznq65ll+xCSRiR2pcXt+tKn+t9R97mK
+	 dp1/Vd2Vr4IgjzCjv6JEWgwt+7QTA4O3Ko3mWrT/nFK+ulZeUKVo1qDXjhzjXOIk/1
+	 t97zoILChfT3NEzgIQ2WnqG6pyoLNWrzlsJQcf2Wp1rRigRzxRK8687EREIj9C1zQs
+	 W/6TTpu41kzVtRMrE1fE8Ui9MTntSld+1uCBybcF0OVlZ05OOHBgTBgbfsGsORKn5Z
+	 zvxlfChDiHEidU9Fh1Bwtcc1Dnjp4hynec+YDp6AgaDEO+xDySnaSL0uD+IjAWN3z5
+	 flrMMvxJC4+HZ4f/BMceWh5t5zCOT3L5/IMQt9ao3E493GUr1l+49J9SBjcDfrIsgO
+	 8vQ0iuDF56tikGtVhho5aSqQzzk5TF3GpGuy+o+S5xfYPR+NBLIbKxPJEtq0zPhPC6
+	 xjg+1bZboUbzG0nE0qH2nefLMAS4vJua22FkY9wCkhePgDkwY0Yuys7Ih5uOwgozkq
+	 H0ZK41oFp293wq6xG6Vpl9sGkbnrhYbf1fiFjaz7mAQbxDTsjT5gG/uKxNJ+JFl8sz
+	 MOLDcy732mrF0U0PRryM2t2pxdp7rE0gA225rBx8uAbfPs0zbDiid5JCttfHqzCiLT
+	 T4TgRrM+8X4tsA8x9R8/o6Ro=
+Received: from [192.168.100.143] (p5dc2d0f4.dip0.t-ipconnect.de [93.194.208.244])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by server-g12.dreschner.net (Postfix) with ESMTPSA id 5C37B5F7F2;
+	Thu, 24 Dec 2026 10:32:35 +0100 (CET)
+Message-ID: <0e2be5c0-9ae0-45ae-9be8-7c841b9b7c3f@dreschner.net>
+Date: Thu, 24 Dec 2026 10:32:34 +0100
 X-Mailing-List: linux-ide@vger.kernel.org
 List-Id: <linux-ide.vger.kernel.org>
 List-Post: <mailto:linux-ide@vger.kernel.org>
@@ -54,7 +68,7 @@ MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
 Subject: Re: [RFC PATCH] ata: libata-scsi: avoid stalls when switching between
  PMP links
-To: David Dreschner <david@dreschner.net>,
+To: Damien Le Moal <dlemoal@kernel.org>,
  David Dreschner <kernel-2026@dreschner.net>, sashiko-reviews@lists.linux.dev
 Cc: linux-ide@vger.kernel.org, cassel@kernel.org
 References: <20261220124831.736359-1-kernel-2026@dreschner.net>
@@ -62,53 +76,78 @@ References: <20261220124831.736359-1-kernel-2026@dreschner.net>
  <ce0eb0ef-4c80-4f91-9228-93b90a1483d4@dreschner.net>
  <4b78591b-4e3f-4333-945c-3d6d8846ec46@kernel.org>
  <206703ca-ee81-46ac-af2a-dc835a6803ae@dreschner.net>
-Content-Language: en-US
-From: Damien Le Moal <dlemoal@kernel.org>
-Organization: Western Digital Research
-In-Reply-To: <206703ca-ee81-46ac-af2a-dc835a6803ae@dreschner.net>
-Content-Type: text/plain; charset=UTF-8
+ <883df9e0-6418-46da-a6db-d6369c71b338@kernel.org>
+Content-Language: de-DE, en-US
+From: David Dreschner <kernel-2026@dreschner.net>
+In-Reply-To: <883df9e0-6418-46da-a6db-d6369c71b338@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-On 12/23/26 11:30, David Dreschner wrote:
-> There are two reasons:
-> 
-> 1. If ->queuecommand() returns SCSI_MLQUEUE_HOST_BUSY, scsi_queue_rq()
->     does not add the device to the starved list. So it has to wait for
->     the blk-mq retry.
-> 
-> 2. If I add it there, host_blocked stops scsi_starved_list_run(). It is
->     set again when the port is idle, but reserved for the waiting device
->     (ap->excl_link), and the other device sends a command.
-> 
-> With both fixed, the starved list does its job. For 2, I let
-> scsi_starved_list_run() ignore host_blocked if no command is active.
+Sorry, that was unclear. When libata refuses a device, it reserves the
+port for it (ap->excl_link). If the other device sends a command after
+the port became idle, but before the starved list is run, libata refuses
+it as well and host_blocked gets set again. scsi_starved_list_run() then
+does nothing, even with (1) fixed, and the port stays idle until the
+blk-mq retry.
 
-You completely lost me here. I understand (1), but nothing about (2). "If I add
-it there" -> Where is "there"? "It is set again when the port is idle" -> What
-is set again?
+The original patch avoids this, so I will send a v2 of it with your
+suggestions:
 
-> 4 KiB random reads per second on my two SSDs together, and the longest
-> read at QD8:
-> 
->                 original    only 1     1 + 2     my v2
->     QD1            14482     14763     14835     14823
->     QD8            18537      1182     32752     41798
->     QD32           20414      2599     38329     42043
->     longest      40.2 ms   32.1 ms    1.9 ms   16.2 ms
-> 
-> v2 is faster because it switches between the SSDs less often. The
-> drawback from my last mail is the same with v2 and 1 + 2.
-> 
-> I would prefer 1 + 2: it is slower than v2, but still much faster than
-> the original at QD8 and QD32, and its longest read is the shortest.
-> Should I send it as an RFC to linux-scsi? It affects all drivers that
-> refuse commands in ->queuecommand(), and I can only test libata.
+  - A small new function in scsi_lib.c runs the queue.
+    scsi_run_queue_async() does not always do that here, because a
+    command refused in ->queuecommand() does not set sdev->restarts.
+  - ata_for_each_link() replaces the manual loop.
+  - The new function holds a q_usage_counter reference, so
+    blk_mq_destroy_queue() waits for it.
 
-Not sure what v2 patch is. I only see your original patch, which I think is not
-bad if we can cleanup the queue run to call a scsi function
-(scsi_run_queue_async() ?) and use a proper ata_for_each_link() loop instead of
-the manual for loop. ANd this all needs to be safe against concurrent devie removal.
+I also found a bug in blk-mq that can stall such ports for 6 s or
+longer, even without my patch. I will send a fix to linux-block first.
 
--- 
-Damien Le Moal
-Western Digital Research
+Claude Code (claude-opus-5-6) did the analysis and drafted this mail.
+
+Merry Christmas and happy holidays!
+
+David
+
+On 12/23/26 12:09, Damien Le Moal wrote:
+> On 12/23/26 11:30, David Dreschner wrote:
+>> There are two reasons:
+>>
+>> 1. If ->queuecommand() returns SCSI_MLQUEUE_HOST_BUSY, scsi_queue_rq()
+>>      does not add the device to the starved list. So it has to wait for
+>>      the blk-mq retry.
+>>
+>> 2. If I add it there, host_blocked stops scsi_starved_list_run(). It is
+>>      set again when the port is idle, but reserved for the waiting device
+>>      (ap->excl_link), and the other device sends a command.
+>>
+>> With both fixed, the starved list does its job. For 2, I let
+>> scsi_starved_list_run() ignore host_blocked if no command is active.
+> 
+> You completely lost me here. I understand (1), but nothing about (2). "If I add
+> it there" -> Where is "there"? "It is set again when the port is idle" -> What
+> is set again?
+> 
+>> 4 KiB random reads per second on my two SSDs together, and the longest
+>> read at QD8:
+>>
+>>                  original    only 1     1 + 2     my v2
+>>      QD1            14482     14763     14835     14823
+>>      QD8            18537      1182     32752     41798
+>>      QD32           20414      2599     38329     42043
+>>      longest      40.2 ms   32.1 ms    1.9 ms   16.2 ms
+>>
+>> v2 is faster because it switches between the SSDs less often. The
+>> drawback from my last mail is the same with v2 and 1 + 2.
+>>
+>> I would prefer 1 + 2: it is slower than v2, but still much faster than
+>> the original at QD8 and QD32, and its longest read is the shortest.
+>> Should I send it as an RFC to linux-scsi? It affects all drivers that
+>> refuse commands in ->queuecommand(), and I can only test libata.
+> 
+> Not sure what v2 patch is. I only see your original patch, which I think is not
+> bad if we can cleanup the queue run to call a scsi function
+> (scsi_run_queue_async() ?) and use a proper ata_for_each_link() loop instead of
+> the manual for loop. ANd this all needs to be safe against concurrent devie removal.
+> 
+
