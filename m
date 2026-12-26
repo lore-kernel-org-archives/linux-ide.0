@@ -1,61 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.195.37.255
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=43.163.128.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798109000;
-	b=e2kvNU0Dqcl3+jXeIA5MQy8efkVpyc4/hQvizs5T+MxN2Ra6C7IAk1LSVFnVTU9Xt4qQ
-	 CbcsazCUr0CRfMnceLpjH8GFIh7fsYvwJQ9xuo10789Dg98TU077LWDNbh/MtDIQFZRS+
-	 /St/EIkJS4m9Bs4whWB947RQyV1ebpsfuCu+4oMB11MN6y61z1aNgaY+S+GxexW7h2Z7o
-	 Sy4gg4Mj0m3xfwueCYj2etYO0OynwbQnhaoh1KYtfVUmHuX69WW4F40N9nL6gQRsrn+Fz
-	 qY3SYFQNj+rA4szLotRpo8YVUmES8yBerwErzyoKjr/AraDPPNkYUFthGgyQNTs8kwQ==
+	t=1798264762;
+	b=FOqAPYQgRDZiefRYiazoewh5bc/izkwdUa6KvDCzjYY+h4T90XKRvKv9onRFTThuL5J5
+	 gMMSyKgC87sMl096ozIAQx6nWl7GlKf++YRyzy0o9allqqCvZ+8T9o6N4kIZBn027icDA
+	 PhYW4nO3rQDth8d48qT/2z+fYQofajzjQSLUcj2E6r8GKVQi5Hq/YCUmn0BqpzcSd2t6j
+	 IKMG3Iy64q1OT32czKPIJc+EH44vBUpgEUYkZ+e+robkGgEe+ND/w6CIZofnpOVJIy7iz
+	 V4fnQEHXlgzVQZ8pHLznLZV+vsruFsQkus0mx2q1ORiju06uPRhXtKJxpKhz3sfwUjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798109000;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=WCf2KkiIIphLsp8H0V12XEe+U7u05hyKMMBnTb8eO7E=;
-	b=MlHVOnk+G0wHrB8h6Pgk4mmBMMTzF5SBP+2NkYA8m5icn+LwmGKc05pG6pOK/JXuXWzg
-	 /26qQVkMUzySHUP+PIB3pQqGhqWPe1BXzS/IvXiVvtFG1jlwiPEnjVP34XPkuniHiT7Hz
-	 bVfxcUa9vI2HSZvK2BPlj8Vi01r8djuyDN1OQmj7QGk4ihpRJkyKm0Mmdgv0aeb/rkBM9
-	 pi7ozM9qEbrueOw/ngzEohmSHcmbruj3yCafJiyogPp1mrX17EpqR7C0fBO5f4n7tM1EO
-	 VHREOizfmtFacfkGKS0kLS7q/O/+OEZCiLe0AQUkfD5ynLguvcAH6XuMz/QPUVeXl9A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798264762;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=oxBt3VftWC0up8lqal7skWtjpbgHMU2NPOvqSSeElQU=;
+	b=GpIJsPUUdVJ2/dQr5jEWeI7QywPRwhF/a+wZuy2gi5lDmh1gYPRYAFhmfO6FuM2MFTN1
+	 BWFV+eMRgzd3hJQ7VR95n/AvRNhE4IADZ2FSnwSuNILBaXBDfe9RXqD+VAdoK53quXnmM
+	 IILEbbbAfh8t/aO0Tl6GTkRukEDdtIPReNJE095q5s9WYVkTgYOXn3PBWe1Pzscm1xSUU
+	 bVxNtbDDWO6bRMx5JyZAljefd11YqQlRrnfsbNox/5vC11GAExnVwiADD2vu37nP1cS1p
+	 kYddTx+5Qz03x8jqJLc88y/fifO7wi/4OG4oazlW0KHdD1q35b3r0AGl19QtPoIOcwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=dreschner.net;
-	spf=pass smtp.mailfrom=dreschner.net;
-	dkim=pass header.d=dreschner.net header.i=@dreschner.net header.a=rsa-sha256 header.s=202602 header.b=Ezp10kwk;
-	arc=none smtp.remote-ip=159.195.37.255
-Received: from server-g12.dreschner.net (server-g12.dreschner.net [159.195.37.255])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=RvBaDm5l;
+	arc=none smtp.remote-ip=43.163.128.53
+Received: from xmbghk7.mail.qq.com (xmbghk7.mail.qq.com [43.163.128.53])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28C40606A320;
-	Thu, 24 Dec 2026 10:43:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28C40606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=dreschner.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dreschner.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25E90606A31A;
+	Sat, 26 Dec 2026 05:59:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25E90606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key) header.d=dreschner.net header.i=@dreschner.net header.a=rsa-sha256 header.s=202602 header.b=Ezp10kwk
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=dreschner.net;
-	s=202602; t=1798108998;
-	bh=7PjLS3/qh6XJeVifC/gKWSfF6HGR9OvcOrjO2ljnm0Y=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=Ezp10kwkeoievfSoieP3myU2ZLa+AEvDrzIilW+faZUOwCW6+a2CFbe+IK7q8mauM
-	 1AWsIrh6R2FztVcI6Xwnm6ZmeEGj3lniOrhsP9M6Lcpx5f14YU4onCPCUY6R/8hDsE
-	 M+Uaa6f9TMnuE+z/CueVvMJaJh4ppVvMs4yFj2b3d+AIAt2Q8+jm+//zL59MsIWuQR
-	 ufp6J7Zz01Y88OdC6qoINo3yiQomt9RB2RVqw8Uj2s6ALXoKWY0Qn3CgyHnJSOOQBv
-	 nBplhrfrXFEfe3/VGfKGh8zhsEeSUuzeulAstzc/m8D9kEmVg/iwH/SnVC4PIdCJ8E
-	 Q/8a8hRIpo7q1Ne7/PkZfSt1NmXa/gdZ3SLifTsHvcNIej4bCb3gMucKJAf69YJ7uo
-	 zABc/yZOqa8QUqOkWpqjC/VtVu3v0j1e+9HK6KvwLc6bZE+3Ep6LyxFbfj8pl1rPFf
-	 4neTNK1cQQtjd5WjZLZAsTlaiLiME6ekX3R2ah6fnHTCdZ65uEO1jMKd3cb9316qC+
-	 ussEwRXc7/gzbp+3vKOGEn+WquQ3xancognKySdoLypOzyvMNnPIxeDXMyp2/luCZZ
-	 JKj8f69WXixpnijJryE+EggXej2tfWTHocWmNl2imTe+7U1GWAG0zEEOM4GOhR9aqB
-	 kA7m3+ZRYoEWcwM0/iDFmRmo=
-Received: from [192.168.100.143] (p5dc2d0f4.dip0.t-ipconnect.de [93.194.208.244])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by server-g12.dreschner.net (Postfix) with ESMTPSA id 2E3005F7F2;
-	Thu, 24 Dec 2026 11:43:18 +0100 (CET)
-Message-ID: <85e19e38-d64d-47c7-ac3d-e88013d92299@dreschner.net>
-Date: Thu, 24 Dec 2026 11:43:17 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=RvBaDm5l
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1798264751; bh=oxBt3VftWC0up8lqal7skWtjpbgHMU2NPOvqSSeElQU=;
+	h=From:To:Cc:Subject:Date;
+	b=RvBaDm5l7S4HSisCF5S6tO8dbySml8PQY6xov2K4IPU5gqtCl5b24Qyj0au0cxT0j
+	 4KwptGb4IXmih82WYX0Hbecr/Orf2hDWQHUw3IZqFewm73NEUA3LOypQD9T0soaXhv
+	 8024Ke2lIIbZAEeYXkwlU1CBYE8bDfKS4RhNBFXw=
+Received: from DTEASUS ([240e:604:311:b457:ce38:64fc:a408:efe4])
+	by newxmesmtplogicsvrszc43-0.qq.com (NewEsmtp) with SMTP
+	id EC9354CB; Sat, 26 Dec 2026 13:59:09 +0800
+X-QQ-mid: xmsmtpt1798264749ta8v8hsba
+Message-ID: <tencent_70F833E919DE54BCEC23AF3DB188D0306F07@qq.com>
+X-QQ-XMAILINFO: OVFdYp27KdlJxhtOtDtJp0jIgC5qKPzAWfmXaixgLnL6YuGnAodXn5bUGaZDPh
+	 KuZr4dOUjycFAGHpD+jKiMNgtelFwH/VSEfZYeLT7TlCWR7I2hXx6hm8B7/VqeFSkjMSbem3I3cg
+	 6oTOSWQaJxCQDnjhRw6mFPqQJFzS/16nlR5+FNF4laywrcoyc4NCrHdD60dc+L97SnhKpzMtlRe0
+	 fVLRSqf3TJMiop9IXFgNw2xR0Coz7V4s5dj/8pP+lyq/bSbZsZSu0A2R9ApiDXQVCu+VLHpaCk6z
+	 WwDcJtqHYjgzA+Ecgk6NuFFiCY7VBqqI733JnrbkidWNPj8iVF9AgVro4ESgiSudqed7jtd/JrVE
+	 xuo6jQnphpLRGkWWfQhfeTlutq6qMJqTZm8M83S83w4HWswaQ5yW4mUpqcpLCLl1uBx5yqph9LHH
+	 te3e+0GEirrjnIC1trm0zH+d1LPghyExpVzIdH3hUsyrXqzU1pZ7lBfdo2RHIDZ3tmD1SXJm5PZH
+	 ObCLOGDizQ0p0GCZVfXujapZ+cXtp82YIp9tkO/Bx+EnPzIyjDJt7F+9+iHkyZrQXsXoxRN8+jGH
+	 Jtbbs22CbD/MTl4GtarM/9kLlWFcx/ZFwaagC+oXx+REQ7r6npbav0ZB2toyQMwONrg3NBi2nkIM
+	 upzldZlGx5Yza2IgFT0kbDJ9NiAwDpCG8m7wGCaddXWBz+dj4VNKVE4O+HmzjQEeNkXk3O7t4XhV
+	 IprWHvPljh0yMUtURaTOGM/5e2IKpcpATFsTlSXjqezhKXDrOKeSiAouOKhsLuVskQHA+PvEs1vD
+	 LBh2dph/Dx5MvgpjgAkkqO1WDGA7289yTfMVttUlhCjC4q//1st474T9nWVHa0mM9mEKOH0h44SV
+	 Oe7VU8y9MxluQ18XasAawk+uT2dKGJ6pE+wTN1VPYpCGt6F9932Sbz7AOUrux80jRqIOBpKMxR1j
+	 RorDpMg82o6kYX1Ex597OiOXO0cON8s1pRz8aXzchFV7qbQ7MmXW0Pz3h7zzEPh/e6AtAvh82fFi
+	 gSY+TrFyK0o9qEc2byDtCdsojj3+rLUI0XsYEXXStMiXpdBBKinMuHzx6I6rXWK/q08eElNq6iOG
+	 NOO3HBkKDzyRJ9N3lmuHsAZVHTmJ500PUW3JB6lXnKwAAoilE=
+X-QQ-XMRINFO: MSVp+SPm3vtSI1QTLgDHQqIV1w2oNKDqfg==
+From: Yang Zi <2959243019@qq.com>
+To: Damien Le Moal <dlemoal@kernel.org>
+Cc: Niklas Cassel <cassel@kernel.org>,
+	linux-ide@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	2959243019@qq.com
+Subject: [PATCH v2] ata: pata_pdc2027x: fix division by zero in pdc_adjust_pll
+Date: Sat, 26 Dec 2026 13:59:03 +0800
+X-OQ-MSGID: <20261226055903.875724-1-2959243019@qq.com>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: linux-ide@vger.kernel.org
 List-Id: <linux-ide.vger.kernel.org>
 List-Post: <mailto:linux-ide@vger.kernel.org>
@@ -65,42 +79,49 @@ List-Unsubscribe: <mailto:linux-ide+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ide+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 2/2] ata: libata-scsi: avoid stalls when switching
- between PMP links
-To: sashiko-reviews@lists.linux.dev,
- David Dreschner <kernel-2026@dreschner.net>
-Cc: linux-ide@vger.kernel.org, linux-scsi@vger.kernel.org,
- dlemoal@kernel.org, cassel@kernel.org
-References: <20261224094406.3659364-1-kernel-2026@dreschner.net>
- <20261224094406.3659364-3-kernel-2026@dreschner.net>
- <sashiko-outbox-287172@kernel.org>
-Content-Language: de-DE, en-US
-From: David Dreschner <kernel-2026@dreschner.net>
-In-Reply-To: <sashiko-outbox-287172@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-Thanks. This answers both reviews. Claude Code (claude-opus-5-6)
-checked the points in the source, tested them in a VM and drafted
-this mail.
+pdc_adjust_pll() divides pout_required by pll_clock_khz before checking
+that pll_clock_khz is within the valid range. If the PLL input clock is
+less than 1000 Hz, pll_clock_khz is 0 and the division triggers a
+divide-by-zero error.
 
-1. device_blocked below 0: right, 13 to 44 times per 1.5 million
-    commands. v3 no longer clears it: libata sets max_device_blocked
-    to 1 and does not need that. The speed is the same. 7 to 14 cases
-    remain, because scsi_finish_command() has the same race.
+Move the sanity check ahead of the division so the invalid input is
+rejected before the ratio is computed.
 
-2. Lost wake-up: right, but the command then only waits for the
-    delayed retry, as it does without the patch. With the race window
-    widened to 300 us, nothing hung.
+Fixes: 669a5db411d8 ("[libata] Add a bunch of PATA drivers.")
+Reviewed-by: Damien Le Moal <dlemoal@kernel.org>
+Signed-off-by: Yang Zi <2959243019@qq.com>
+---
+Changes in v2:
+- Add Fixes tag.
+- Collect Reviewed-by from Damien Le Moal.
 
-3. Waking only ap->excl_link: with three devices, that was not
-    faster, so I would like to keep it simple and wake all links.
+ drivers/ata/pata_pdc2027x.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-4. Second attempt: right, but the patch is still faster. With one
-    read at a time on two devices, they did 5,927 and 5,924 reads per
-    second (without the patch: 5,258 and 5,164).
+diff --git a/drivers/ata/pata_pdc2027x.c b/drivers/ata/pata_pdc2027x.c
+index d1d1cfb22e27..c4cff4eafbe8 100644
+--- a/drivers/ata/pata_pdc2027x.c
++++ b/drivers/ata/pata_pdc2027x.c
+@@ -517,7 +517,7 @@ static void pdc_adjust_pll(struct ata_host *host, long pll_clock, unsigned int b
+ 	u16 pll_ctl;
+ 	long pll_clock_khz = pll_clock / 1000;
+ 	long pout_required = board_idx? PDC_133_MHZ:PDC_100_MHZ;
+-	long ratio = pout_required / pll_clock_khz;
++	long ratio;
+ 	int F, R;
+ 
+ 	/* Sanity check */
+@@ -527,6 +527,8 @@ static void pdc_adjust_pll(struct ata_host *host, long pll_clock, unsigned int b
+ 		return;
+ 	}
+ 
++	ratio = pout_required / pll_clock_khz;
++
+ 	dev_dbg(host->dev, "pout_required is %ld\n", pout_required);
+ 
+ 	/* Show the current clock value of PLL control register
+-- 
+2.98.0
 
-Damien, Niklas: I will wait for your comments before I send v3.
-
-David
